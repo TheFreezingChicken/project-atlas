@@ -1,0 +1,5 @@
+# Ignore project-specific documentation.
+# Preserve the directory hierarchy and its placeholders.
+/project-atlas/**/*
+!/project-atlas/**/
+!/project-atlas/**/.gitkeep
