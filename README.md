@@ -8,6 +8,7 @@ A reusable template for building a living atlas of software projects, mapping th
 - `project-atlas/application-design/overview/` — What the application offers.
 - `project-atlas/application-design/ui/` — What the user experiences.
 - `project-atlas/application-design/internals/` — How the system operates.
+- `project-atlas/recent-history/` — What has recently been done, organized by historical branch contexts and timestamps.
 
 ## Usage
 

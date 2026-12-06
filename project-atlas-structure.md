@@ -2,31 +2,33 @@
 
 ## Purpose
 
-The Project Atlas is a structured, continuously maintained body of descriptive knowledge about a software project. It provides human developers and AI agents with a shared reference for understanding what the application is, what it offers, how it is designed, and how its development is organized, without requiring them to inspect the source code directly.
+The Project Atlas is a structured, continuously maintained body of descriptive knowledge about a software project. It provides human developers and AI agents with a shared reference for understanding what the application is, what it offers, how it is designed, how its development is organized, and what work has recently been carried out, without requiring them to inspect the source code directly.
 
-The Project Atlas is distinct from source code documentation, generated API references, public documentation websites, and operational instructions for AI agents. Its focus is the project itself: its intended functionality, design, internal organization, and development plan.
+The Project Atlas is distinct from source code documentation, generated API references, public documentation websites, and operational instructions for AI agents. Its focus is the project itself: its intended functionality, design, internal organization, development plan, and recent work history.
 
 ## Root structure
 
-The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains two main directories:
+The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three main directories:
 
 ```text
 project-atlas/
 ├── development-plan/
-└── application-design/
-    ├── overview/
-    ├── ui/
-    └── internals/
+├── application-design/
+│   ├── overview/
+│   ├── ui/
+│   └── internals/
+└── recent-history/
 ```
 
 | Directory | Purpose |
 | --- | --- |
 | `development-plan/` | Defines the chronological sequence of development phases and subphases. |
 | `application-design/` | Describes the intended application, including its functionality, user interface, and internal technical design. |
+| `recent-history/` | Records recently completed units of work and their historical branch contexts, independently of Git commit granularity. |
 
-Both directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially within the Application Design.
+All three directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially within the Application Design.
 
-Directory and file names use descriptive English names in `kebab-case`, subject to the numbering convention defined for the Development Plan.
+Directory and file names use descriptive English names in `kebab-case`, subject to the numbering convention defined for the Development Plan and the branch-path and timestamp conventions defined for the Recent History.
 
 ## Project-specific exceptions
 
@@ -313,6 +315,86 @@ The Application Design and Development Plan must remain coherent with one anothe
 
 When consulting the Application Design, use the relevant Development Plan phases to contextualize design elements that are not yet implemented. Where implementation status matters, verify it using the available development and implementation information rather than assuming that a documented design is already operational.
 
+## Recent History
+
+The `recent-history/` directory provides a concise retrospective record of work actually carried out on the project. Its primary purpose is to help AI agents recover recent development context across tasks and sessions, while also providing human developers with a convenient way to revisit individual steps of work.
+
+The Recent History complements, rather than replaces, the Development Plan and Application Design. The Development Plan describes what is planned to be done, the Application Design describes what the application is intended to be, and the Recent History describes what has actually been done.
+
+### Branch hierarchy
+
+Organize the history into directories representing Git branches and their historical derivation relationships. A root branch is represented directly under `recent-history/`. A branch derived from another branch is represented within the directory corresponding to its parent branch.
+
+The full branch name is appended to the parent branch's history path. Slashes within a branch name are interpreted directly as directory separators, without escaping or special encoding. No structural distinction is required between a directory boundary originating from a slash in a branch name and one originating from a branch derivation relationship. The directory tree is intended for practical navigation, not for unambiguous reconstruction of the Git commit graph.
+
+For example, if `feature/authentication` is derived from `core`, `login` is derived from `feature/authentication`, and `codex/fix-validation` is derived from `login`, the history may be organized as follows:
+
+```text
+recent-history/
+└── core/
+    ├── 2026-12-06T09-00-00Z.md
+    └── feature/
+        └── authentication/
+            ├── 2026-12-06T10-00-00Z.md
+            └── login/
+                ├── 2026-12-06T11-00-00Z.md
+                └── codex/
+                    └── fix-validation/
+                        └── 2026-12-06T12-00-00Z.md
+```
+
+Unlike the Development Plan, a Recent History directory may contain both Markdown entries and subdirectories representing subsequent branch paths.
+
+### History entries and timestamps
+
+Whenever a unit of work is carried out, create a brief Markdown entry in the history directory corresponding to the branch and derivation context in which that work took place.
+
+Name each entry using the UTC date and time at which it is written, in the filename-safe ISO 8601-derived format `YYYY-MM-DDTHH-mm-ssZ.md`. Hyphens replace the time-component colons for filesystem compatibility, and the trailing `Z` denotes UTC.
+
+For example:
+
+```text
+2026-12-06T09-30-00Z.md
+2026-12-06T10-15-00Z.md
+2026-12-06T14-25-38Z.md
+```
+
+These names support chronological sorting within a directory and reduce the likelihood of naming conflicts when independent branches are merged. Timestamp collisions are still possible; do not overwrite an existing history entry to resolve one.
+
+Each entry should briefly describe the work actually performed, including relevant changes or context that would help someone resume or understand the work. Entries may document implementation, design, documentation, or other project activities. No mandatory internal heading structure or metadata schema is imposed. Avoid reproducing source-code diffs or session transcripts, and use relevant cross-references where helpful.
+
+History entries are independent of Git commits. A unit of work may correspond to multiple commits, several units may be included in one commit, and work may be documented even if it does not produce a commit. No mandatory commit hash association is required. This separation allows individual work steps to remain available even when Git commits are squashed, provided the history files themselves are preserved.
+
+### Rebases and historical branch contexts
+
+The hierarchy represents historical branch contexts rather than only the current Git branch topology. When a branch is rebased onto a different parent branch, retain the entries at their original paths and create subsequent entries under the path corresponding to the new derivation context.
+
+For example, if `authentication` initially derives from `core` and is subsequently rebased onto `development`, which itself derives from `core`, both contexts can coexist:
+
+```text
+recent-history/
+└── core/
+    ├── authentication/
+    │   ├── 2026-12-06T09-30-00Z.md
+    │   └── 2026-12-06T10-15-00Z.md
+    └── development/
+        └── authentication/
+            ├── 2026-12-06T14-00-00Z.md
+            └── 2026-12-06T15-30-00Z.md
+```
+
+Do not move, duplicate, or rewrite earlier entries solely to reflect a rebase. Deleting a Git branch does not automatically require deleting its corresponding history. Subsequent entries follow the current derivation context, while earlier entries retain their original historical context.
+
+### Maintenance and retention
+
+During ordinary development, maintain the Recent History by appending new entries rather than rewriting earlier ones. It is not intended to serve as a permanent, exhaustive archive of all project activities. Older or no longer relevant entries may be removed when appropriate, and no universal retention period is imposed.
+
+The reusable template ignores project-specific Atlas contents by default. Projects that need Recent History to persist across clones, merges, and squashes must configure their version-control rules accordingly. Removing tracked history entries reduces their presence in the current working tree but does not by itself remove their earlier versions from Git's stored history.
+
+### Navigation
+
+To recover recent work context, begin with the relevant branch's history directory and consult entries in timestamp order, prioritizing the most recent entries when resuming work. Consult earlier derivation paths after a rebase and related branch directories when relevant. Use the Development Plan, Application Design, and source code to establish planned work, intended behavior, or actual implementation where additional context is needed.
+
 ## Cross-references
 
 The directories of the Project Atlas have distinct responsibilities, but they are not isolated knowledge domains. Documents may reference other documents anywhere within the Project Atlas when doing so helps clarify a relationship, provide additional context, or avoid unnecessary duplication.
@@ -323,6 +405,7 @@ Cross-references may connect:
 - Different Application Design perspectives, such as a UI document referring to an authentication mechanism in the Internals.
 - Development Plan phases to the Application Design documents that define the functionality being developed.
 - Application Design documents to the Development Plan phases relevant to their realization.
+- Recent History entries to relevant Development Plan phases, Application Design documents, or other history entries.
 
 Use descriptive Markdown links with relative paths when linking to other Project Atlas documents. Links should identify the referenced subject clearly and remain valid when the repository is accessed from another environment.
 
@@ -341,6 +424,7 @@ The appropriate entry point depends on the information being sought:
 | How a particular development phase is defined | Its numbered entry within `development-plan/` |
 | General context for a composite development phase | Its `00-overview.md`, if present |
 | How a design element relates to its planned realization | The relevant Application Design documents and Development Plan phases together |
+| What work has recently been carried out and how to recover its context | `recent-history/`, following the relevant historical branch paths and timestamps |
 
 For a general introduction to an unfamiliar project, begin with the Application Design's Overview, then consult the Development Plan or the relevant design perspectives according to the task at hand.
 
