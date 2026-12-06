@@ -28,6 +28,14 @@ Both directories use hierarchical structures composed primarily of subdirectorie
 
 Directory and file names use descriptive English names in `kebab-case`, subject to the numbering convention defined for the Development Plan.
 
+## Project-specific exceptions
+
+The repository root contains a [project-exceptions.md](project-exceptions.md) document intended to record project-specific exceptions to this structural specification. The file is empty in the reusable template.
+
+Consult this document before applying the conventions or navigating the Project Atlas. It may explicitly override, modify, or exempt the current project from individual rules defined in this specification. Where a documented exception conflicts with this specification, the exception takes precedence within its stated scope. All unaffected rules remain applicable.
+
+An empty exceptions document indicates that no project-specific exceptions have been defined. Keep project-specific deviations in this document rather than modifying the reusable structural specification solely to accommodate them.
+
 ## Development Plan
 
 The `development-plan/` directory describes the process through which the application is developed. Its hierarchy represents a chronological decomposition of development work into phases and increasingly specific subphases.
