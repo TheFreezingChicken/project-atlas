@@ -2,4 +2,4 @@
 # Preserve the directory hierarchy and its placeholders.
 /project-atlas/**/*
 !/project-atlas/**/
-!/project-atlas/**/.gitkeep
+!/project-atlas/**/.gitkeepdir
