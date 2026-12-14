@@ -8,7 +8,7 @@ The Project Atlas is distinct from source code documentation, generated API refe
 
 ## Root structure
 
-The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three main directories:
+The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three main directories and may also contain `CUSTOMIZE.md`:
 
 ```text
 project-atlas/
@@ -17,7 +17,8 @@ project-atlas/
 │   ├── overview/
 │   ├── ui/
 │   └── internals/
-└── recent-history/
+├── recent-history/
+└── CUSTOMIZE.md (optional)
 ```
 
 | Directory | Purpose |
@@ -30,13 +31,13 @@ All three directories use hierarchical structures composed primarily of subdirec
 
 Directory and file names use descriptive English names in `kebab-case`, subject to the numbering convention defined for the Development Plan and the branch-path and timestamp conventions defined for the Recent History.
 
-## Project-specific exceptions
+## Project-specific customizations and exceptions
 
-The repository root contains a [project-exceptions.md](project-exceptions.md) document intended to record project-specific exceptions to this structural specification. The file is empty in the reusable template.
+The optional `project-atlas/CUSTOMIZE.md` document describes how the project customizes the base Project Atlas structure and conventions. It sits alongside `development-plan/`, `application-design/`, and `recent-history/`.
 
-Consult this document before applying the conventions or navigating the Project Atlas. It may explicitly override, modify, or exempt the current project from individual rules defined in this specification. Where a documented exception conflicts with this specification, the exception takes precedence within its stated scope. All unaffected rules remain applicable.
+Use this file to document additions and project-specific conventions that supplement this specification, such as a recurring document type or a naming convention within a particular directory. It can also record explicit exceptions that modify, override, or waive a rule of this specification for the project.
 
-An empty exceptions document indicates that no project-specific exceptions have been defined. Keep project-specific deviations in this document rather than modifying the reusable structural specification solely to accommodate them.
+If present, consult `CUSTOMIZE.md` before applying the conventions or navigating the Project Atlas. Where an exception conflicts with this specification, it takes precedence within that scope. If `CUSTOMIZE.md` is absent or empty, this specification applies as written.
 
 ## Development Plan
 
@@ -273,7 +274,7 @@ Internals may contain detailed technical descriptions wherever necessary to expl
 
 The Overview, UI, and Internals may describe the same feature from different perspectives without duplicating the full contents of one another. The appropriate destination for a piece of information is determined by the perspective of that information, not by the feature to which it belongs.
 
-For example, the following descriptions illustrate how the same feature can be documented across all three perspectives. The particular behaviors are illustrative, not requirements for projects using the Project Atlas.
+For example, the following descriptions illustrate how the same feature can be documented across all three perspectives. The particular behaviors are illustrative and impose no requirements on the Project Atlas.
 
 #### Account authentication
 
@@ -389,7 +390,7 @@ Do not move, duplicate, or rewrite earlier entries solely to reflect a rebase. D
 
 During ordinary development, maintain the Recent History by appending new entries rather than rewriting earlier ones. It is not intended to serve as a permanent, exhaustive archive of all project activities. Older or no longer relevant entries may be removed when appropriate, and no universal retention period is imposed.
 
-The reusable template ignores project-specific Atlas contents by default. Projects that need Recent History to persist across clones, merges, and squashes must configure their version-control rules accordingly. Removing tracked history entries reduces their presence in the current working tree but does not by itself remove their earlier versions from Git's stored history.
+Projects that need Recent History to persist across clones, merges, and squashes must configure their version-control rules to track history entries. Removing tracked history entries reduces their presence in the current working tree but does not by itself remove their earlier versions from Git's stored history.
 
 ### Navigation
 
@@ -407,7 +408,7 @@ Cross-references may connect:
 - Application Design documents to the Development Plan phases relevant to their realization.
 - Recent History entries to relevant Development Plan phases, Application Design documents, or other history entries.
 
-Use descriptive Markdown links with relative paths when linking to other Project Atlas documents. Links should identify the referenced subject clearly and remain valid when the repository is accessed from another environment.
+Use descriptive Markdown links with relative paths when linking to other Project Atlas documents. Links should identify the referenced subject clearly and remain valid when the Project Atlas is accessed from another environment.
 
 Cross-references supplement the hierarchical structure without changing the responsibility of the linked documents or the execution order of the Development Plan.
 
