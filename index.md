@@ -51,7 +51,7 @@ Directory and file names use descriptive English names in `kebab-case`, subject 
 
 The optional `project-atlas/CUSTOMIZE.md` document describes how the project customizes the base Project Atlas structure and conventions. It sits alongside `application-design/`, `development-plan/`, and `recent-history/`.
 
-Use this file to document additions and project-specific conventions that supplement this specification, such as a recurring document type or a naming convention within a particular directory. It can also record explicit exceptions that modify, override, or waive a rule of this specification for the project.
+The file can be used to document additions and project-specific conventions that supplement this specification, such as a recurring document type or a naming convention within a particular directory. It can also record explicit exceptions that modify, override, or waive a rule of this specification for the project.
 
 When present, `CUSTOMIZE.md` is the first reference for applying conventions and navigating the Project Atlas. Where an exception conflicts with this specification, it takes precedence within that scope. If `CUSTOMIZE.md` is absent or empty, this specification applies as written.
 
@@ -172,7 +172,7 @@ Its documents should answer questions such as:
 - How is information structured, stored, retrieved, and managed?
 - How do internal components and external systems communicate and exchange information?
 
-Descriptions should take the system as the primary frame of reference. The system, its components, services, data, and events are the primary subjects of the description. Where applicable, describe the causal relationships between incoming stimuli, internal processing, and resulting operations or communications. This perspective also includes static structures and relationships that exist independently of any particular event.
+Descriptions should take the system as the primary frame of reference. The system, its components, services, data, and events are the primary subjects of the description. Where applicable, descriptions explain the causal relationships between incoming stimuli, internal processing, and resulting operations or communications. This perspective also includes static structures and relationships that exist independently of any particular event.
 
 Appropriate subjects include:
 
@@ -226,13 +226,13 @@ When a subject crosses multiple perspectives, each document should describe the 
 
 The Application Design is a living description of the application and must be kept up to date as the application's design evolves. Changes to functionality, interface behavior, data structures, or internal mechanisms should be reflected in the relevant design documents.
 
-The Application Design describes the intended application, which may include functionality or technical mechanisms that have not yet been implemented. It must not be restricted to the application's currently implemented state.
+The scope of the Application Design is limited to the intended design and the application's established current design. The intended design takes precedence wherever the two differ and may include functionality or technical mechanisms that are still pending. The Atlas's record of implementation history comes solely from contemporaneous entries in [Recent History](#recent-history). Descriptions of past or superseded implementations of the application are excluded from the Application Design.
 
-A difference between the Application Design and the current implementation is therefore not necessarily an inconsistency: it may simply indicate that the corresponding development phase has not yet been reached.
+During each development phase, the Application Design serves as the blueprint for implementing planned work. Established design decisions that emerge during implementation are added when they have yet to be documented.
 
-The Application Design and Development Plan must remain coherent with one another. The former describes what the application is intended to be; the latter describes the chronological process through which that design is realized.
+The Application Design and Development Plan must remain coherent with one another. The Application Design describes what the application is intended to be. The Development Plan describes the chronological process through which that design is realized.
 
-The relevant Development Plan phases provide context for design elements that are still pending.
+Where a phase calls for a temporary implementation, the temporary approach is described in the relevant Development Plan phase. The intended design defines the target for that work. The relevant Development Plan phases also provide context for design elements that are still pending.
 
 ## Development Plan
 
@@ -318,7 +318,9 @@ The example illustrates the independent numbering of sibling entries, the distin
 
 ### Maintenance and navigation
 
-The Development Plan is a chronological reference, not a continuously rewritten description of the application. Upcoming phases may be refined as development requirements evolve, but already completed phases should generally retain their original structure and descriptions, preserving the historical sequence of development.
+The Development Plan is a chronological reference for the work needed to realize the intended application. Upcoming phases may be refined as development requirements evolve.
+
+The Development Plan may be pruned as phases are completed. Retention of a completed phase is recommended only while the source code still contains temporary implementations introduced by that phase. Removal is recommended once the affected source code has reached a stable state that substantially matches the relevant Application Design.
 
 The following conventions apply when navigating the Development Plan.
 
@@ -332,7 +334,7 @@ The numeric order expresses the planned sequence of work; it does not, by itself
 
 ## Recent History
 
-The `recent-history/` directory provides a concise retrospective record of work actually carried out on the project. Its primary purpose is to help AI agents recover recent development context across tasks and sessions, while also providing human developers with a convenient way to revisit individual steps of work.
+The `recent-history/` directory preserves development context across tasks and sessions. Its entries are written as work takes place or upon completion of a unit of work. Over time, these entries form the Atlas's historical record, which is limited to work documented at the time.
 
 The Recent History complements the Application Design and Development Plan. The Application Design describes the intended application, the Development Plan lays out the work to realize it, and the Recent History records the work carried out.
 
@@ -378,7 +380,7 @@ For example:
 2026_12_06, 14_25_38Z (+01_00 = 15_25_38), fix login, add password reset.md
 ```
 
-Sorting by filename orders entries chronologically by their UTC timestamps across all local offsets. In the unlikely event that multiple entries would have the same filename, give each entry a distinct uppercase letter, starting with `A` and continuing in alphabetical order. This includes renaming any existing entry with the unsuffixed filename. Either entry in a two-way collision may receive `A`. Insert a space and the assigned letter immediately after the closing parenthesis, before the comma.
+Sorting by filename orders entries chronologically by their UTC timestamps across all local offsets. In the unlikely event that multiple entries would have the same filename, each entry receives a distinct uppercase letter, starting with `A` and continuing in alphabetical order. This includes any existing entry with the unsuffixed filename. Either entry in a two-way collision may receive `A`. A space and the assigned letter appear immediately after the closing parenthesis, before the comma.
 
 A two-way collision produces these filenames.
 
@@ -463,6 +465,14 @@ The Application Design's Overview is the starting point for an unfamiliar projec
 The Project Atlas provides the descriptive and design context needed to interpret the project. Source code and other available implementation evidence establish which design elements are operational and how they behave.
 
 ## Instructions for AI agents
+
+### Editing the specification
+
+Read this entire file before editing the Project Atlas specification. Use the existing section hierarchy and Markdown conventions to place and format changes.
+
+Write specification text in impersonal, AI-agnostic language. Use declarative statements that describe the relevant component, behavior, or rule. For example, write “Phase entries use two-digit sequential prefixes.” Place instructions that specifically address AI agents within this section.
+
+Prefer editing the Project Atlas specification in the Project Atlas repository or a clone of it, and use [`CUSTOMIZE.md`](#project-specific-customizations-and-exceptions) for project-specific conventions and exceptions when Project Atlas serves as another project's documentation framework.
 
 ### Using the Project Atlas
 
