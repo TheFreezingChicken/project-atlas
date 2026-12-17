@@ -334,7 +334,7 @@ The numeric order expresses the planned sequence of work; it does not, by itself
 
 ## Recent History
 
-The `recent-history/` directory preserves development context across tasks and sessions. Its entries are written as work takes place or upon completion of a unit of work. Over time, these entries form the Atlas's historical record, which is limited to work documented at the time.
+The `recent-history/` directory preserves development context across tasks and sessions. Its entries are written as work takes place or upon completion of a unit of work. Over time, these entries form the Atlas's historical record of work performed.
 
 The Recent History complements the Application Design and Development Plan. The Application Design describes the intended application, the Development Plan lays out the work to realize it, and the Recent History records the work carried out.
 
@@ -391,7 +391,9 @@ A two-way collision produces these filenames.
 
 ### History entry content
 
-Each entry should briefly describe the work actually performed, including relevant changes or context that would help someone resume or understand the work. Entries may document implementation, design, documentation, or other project activities. No mandatory internal heading structure or metadata schema is imposed. Entries should omit source-code diffs and session transcripts and include relevant cross-references where helpful.
+Each entry records only work already performed at the time of writing. It should briefly describe what was done, its purpose if known, and any relevant changes or context that would help someone understand or resume the work. Entries may document implementation, design, documentation, or other project activities. No mandatory internal heading structure or metadata schema is imposed. Entries should omit source-code diffs and session transcripts and include relevant cross-references where helpful.
+
+Descriptions of planned work belong in the [Development Plan](#development-plan). When planned work is relevant to a history entry, a reference to the corresponding Development Plan phase provides the details. An entry may briefly identify a pending task when the work recorded in that entry laid the groundwork for it.
 
 History entries are independent of Git commits. A unit of work may correspond to multiple commits, several units may be included in one commit, and work may be documented even if it does not produce a commit. No mandatory commit hash association is required. This separation allows individual work steps to remain available even when Git commits are squashed, provided the history files themselves are preserved.
 
@@ -399,9 +401,9 @@ History entries are independent of Git commits. A unit of work may correspond to
 
 The hierarchy represents historical branch contexts in addition to the current Git branch topology. When a branch is rebased onto a different parent branch, existing entries stay at their original paths, and subsequent entries are added under the path corresponding to the new derivation context.
 
-Two history entries are strongly recommended for a rebase or any other operation that changes branch hierarchy or history. The first is written before the operation under the original branch path and describes the intended change, including its target where applicable. The second is written after the operation under the resulting branch path and describes the completed change, including the original branch context.
+Two history entries are strongly recommended for a rebase or any other operation that changes branch hierarchy or history. The first is written before the operation under the original branch path and records the preparation already performed, with the operation and its target mentioned briefly where relevant to that preparation. The second is written after the operation under the resulting branch path and describes the completed change, including the original branch context.
 
-In the example below, `authentication` initially derives from `core` and is rebased onto `development`, which itself derives from `core`. The `rebasing` entry can say “rebase onto `development`” in its body, and the `rebased` entry can say “rebased from `core`.”
+In the example below, `authentication` initially derives from `core` and is rebased onto `development`, which itself derives from `core`. The `prepare rebase` entry can say “Recorded `core` as the original parent and identified `development` as the rebase target.” The `rebased` entry can say “Rebased onto `development` from `core`.”
 
 ```text
 recent-history/
@@ -409,7 +411,7 @@ recent-history/
     ├── authentication/
     │   ├── 2026_12_06, 09_30_00Z (+01_00 = 10_30_00), add login endpoint.md
     │   ├── 2026_12_06, 10_15_00Z (+01_00 = 11_15_00), store session tokens.md
-    │   └── 2026_12_06, 10_45_00Z (+01_00 = 11_45_00), rebasing.md
+    │   └── 2026_12_06, 10_45_00Z (+01_00 = 11_45_00), prepare rebase.md
     └── development/
         └── authentication/
             ├── 2026_12_06, 13_45_00Z (+01_00 = 14_45_00), rebased.md
@@ -421,7 +423,9 @@ A rebase alone leaves earlier entries intact and exclusively at their original p
 
 ### Maintenance and retention
 
-During ordinary development, the Recent History is maintained by appending new entries. Older or no longer relevant entries may be removed when appropriate, and each project determines its retention needs.
+During ordinary development, the Recent History is maintained by appending new entries. Once written, an entry preserves the record of its original unit of work. Its content may be amended only to document work from that same unit that was originally omitted. Work performed later is recorded in a new entry. Planned work is documented in the Development Plan.
+
+Older or no longer relevant entries may be removed when appropriate, and each project determines its retention needs. AI agents should follow the procedure in [Recording completed requests](#recording-completed-requests) when adding or amending history entries.
 
 Projects that need Recent History to persist across clones, merges, and squashes must configure their version-control rules to track history entries. Removing tracked history entries reduces their presence in the current working tree but does not by itself remove their earlier versions from Git's stored history.
 
@@ -470,7 +474,11 @@ The Project Atlas provides the descriptive and design context needed to interpre
 
 Read this entire file before editing the Project Atlas specification. Use the existing section hierarchy and Markdown conventions to place and format changes.
 
-Write specification text in impersonal, AI-agnostic language. Use declarative statements that describe the relevant component, behavior, or rule. For example, write “Phase entries use two-digit sequential prefixes.” Place instructions that specifically address AI agents within this section.
+Write the body of the specification in impersonal, AI-agnostic language. Use declarative statements that describe the relevant component, behavior, or rule. For example, write “Phase entries use two-digit sequential prefixes.”
+
+When a rule or procedure applies specifically to AI agents, refer to them in the third person and link to the relevant instructions. For example, write “AI agents should follow the procedure in [Recording completed requests](#recording-completed-requests) when adding or amending history entries.”
+
+Write instructions for AI agents as direct imperatives. For example, write “Prefix phase entries with two-digit sequential numbers.” Keep the two styles separate by placing all instructions addressed to AI agents within [Instructions for AI agents](#instructions-for-ai-agents).
 
 Prefer editing the Project Atlas specification in the Project Atlas repository or a clone of it, and use [`CUSTOMIZE.md`](#project-specific-customizations-and-exceptions) for project-specific conventions and exceptions when Project Atlas serves as another project's documentation framework.
 
@@ -498,6 +506,8 @@ Use the [Recent History](#recent-history) to recover recent development context 
 
 After completing each user request for the project, automatically create one Markdown entry for that request in the [Recent History](#recent-history). Follow the [branch hierarchy](#branch-hierarchy) and [filename conventions](#history-entry-filenames). Use the instant the requested work was completed for the UTC timestamp and include the system's local time and offset for that same instant.
 
-Briefly summarize all completed steps in terms of what changed and how. Omit lists of modified files, line numbers, code snippets, and diffs. Git can provide those details where changes are tracked.
+Follow the [history entry content rules](#history-entry-content). Briefly summarize only the work already performed, including what changed, how, and its purpose if known. Refer to the relevant Development Plan phase for details of planned work. Mention a pending task in passing only if the completed work prepared for it. Omit lists of modified files, line numbers, code snippets, and diffs. Git can provide those details where changes are tracked.
+
+Follow the [maintenance and retention rules](#maintenance-and-retention). Preserve the content of existing entries. Amend an entry only to add omitted work from the unit of work it originally recorded. Record work performed later in a new entry and keep descriptions of planned work in the Development Plan.
 
 For a login screen redesign, an entry could say, “Moved the email and password fields into a single column and added a visible label above each field.”
