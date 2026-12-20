@@ -273,6 +273,23 @@ The `00` prefix is reserved for this purpose. An overview is not an executable d
 
 Overview documents are optional and may appear at any depth of the hierarchy.
 
+### Status sections
+
+Every Markdown document in the Development Plan starts with a document title followed by `## Status` as its first section. This applies to terminal phase documents and to every `00-overview.md`, including the root overview when present.
+
+The Status section briefly summarizes what has been completed, what is in progress, and what remains within the scope of the document. It records the current state at the level of detail appropriate to the phase or overview. A single sentence such as “Implementation has not started” is sufficient when no implementation work has been completed and none is in progress.
+
+For example, a terminal phase document could begin as follows.
+
+```markdown
+# Build the Settings Interface
+
+## Status
+
+The settings screen is in place. Editing preferences is in progress.
+Resetting preferences remains pending.
+```
+
 ### Homogeneous directory contents
 
 Each directory must contain **either phase directories or terminal phase Markdown documents, never a mixture of the two**. The optional `00-overview.md` document is the sole exception to this rule.
@@ -330,7 +347,7 @@ The following conventions apply when navigating the Development Plan.
 4. Terminal phase documents describe specific development work.
 5. Relevant Application Design documents explain the features, interfaces, data structures, and technical behavior on which phases depend.
 
-The numeric order expresses the planned sequence of work; it does not, by itself, indicate whether a phase has been completed.
+The numeric order expresses the planned sequence of work. Each document's [Status section](#status-sections) records current progress.
 
 ## Recent History
 
@@ -480,7 +497,7 @@ When a rule or procedure applies specifically to AI agents, refer to them in the
 
 Write instructions for AI agents as direct imperatives. For example, write “Prefix phase entries with two-digit sequential numbers.” Keep the two styles separate by placing all instructions addressed to AI agents within [Instructions for AI agents](#instructions-for-ai-agents).
 
-Prefer editing the Project Atlas specification in the Project Atlas repository or a clone of it, and use [`CUSTOMIZE.md`](#project-specific-customizations-and-exceptions) for project-specific conventions and exceptions when Project Atlas serves as another project's documentation framework.
+Prefer editing the Project Atlas specification in the Project Atlas repository or a clone of it (even as a submodule), and use [`CUSTOMIZE.md`](#project-specific-customizations-and-exceptions) for project-specific conventions and exceptions when Project Atlas serves as another project's documentation framework.
 
 ### Using the Project Atlas
 
@@ -501,6 +518,8 @@ If the requested work falls outside the scope of the current Development Plan ph
 ### Development context and implementation status
 
 Use the [Recent History](#recent-history) to recover recent development context across tasks and sessions. When implementation status matters, verify it using the available development and implementation evidence.
+
+Update the [Status section](#status-sections) of each affected Development Plan document when work starts, is completed, or otherwise changes state. Update any enclosing overview whose progress summary changes as a result.
 
 ### Recording completed requests
 
