@@ -18,38 +18,30 @@ limitations under the License.
 
 ## Purpose
 
-The Project Atlas is a structured, continuously maintained body of descriptive knowledge about a software project. It covers what the application offers, how it is designed, how its development is organized, and what work has recently been carried out.
+The Project Atlas is a structured, continuously maintained body of knowledge about a software project. It covers what the application offers, how it is designed, which conventions govern the project's contents, how development is planned, which ideas are under consideration, and what work has recently been carried out.
 
 The Atlas serves a distinct purpose alongside source code documentation, generated API references, and public documentation websites. It complements these resources by providing project context independently of the source code.
 
 ## Root structure
 
-The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three main directories and may also contain `CUSTOMIZE.md`:
+The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three required directories and may also contain `project-conventions/` and `CUSTOMIZE.md`.
 
-```text
-project-atlas/
-├── application-design/
-│   ├── overview/
-│   ├── ui/
-│   └── internals/
-├── development-plan/
-├── recent-history/
-└── CUSTOMIZE.md (optional)
-```
+![Project Atlas root with Application Design, optional Project Conventions, Development Plan with optional Ideas, Recent History, and optional CUSTOMIZE.md](assets/svg/project-atlas.svg)
 
 | Directory | Purpose |
 | --- | --- |
 | `application-design/` | Describes the intended application, including its functionality, user interface, and internal technical design. |
-| `development-plan/` | Defines the chronological sequence of development phases and subphases. |
+| `project-conventions/` | Defines the conventions governing source code, resources, and other project files. |
+| `development-plan/` | Defines the order, scope, and constraints of numbered development phases and subphases. The optional `ideas/` directory holds possibilities outside that sequence. |
 | `recent-history/` | Records recently completed units of work and their historical branch contexts, independently of Git commit granularity. |
 
-All three directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially within the Application Design.
+The directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents generally describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially within the Application Design.
 
 Directory and file names use descriptive English names in `kebab-case`, subject to the numbering convention defined for the Development Plan and the branch-path and entry filename conventions defined for the Recent History.
 
 ## Project-specific customizations and exceptions
 
-The optional `project-atlas/CUSTOMIZE.md` document describes how the project customizes the base Project Atlas structure and conventions. It sits alongside `application-design/`, `development-plan/`, and `recent-history/`.
+The optional `project-atlas/CUSTOMIZE.md` document defines customizations and exceptions for the Project Atlas itself. [Project Conventions](#project-conventions) govern the software project documented by the Atlas.
 
 The file can be used to document additions and project-specific conventions that supplement this specification, such as a recurring document type or a naming convention within a particular directory. It can also record explicit exceptions that modify, override, or waive a rule of this specification for the project.
 
@@ -67,14 +59,9 @@ The Application Design uses descriptive, unnumbered directory and file names. Su
 
 The default top-level structure consists of three directories:
 
-```text
-application-design/
-├── overview/
-├── ui/
-└── internals/
-```
+![Application Design contains overview, ui, and internals](assets/svg/application-design.svg)
 
-Each directory describes a different perspective of the same application, as defined below. Its internal hierarchy loosely mirrors how the application elements it documents are grouped and nested, whether they belong to the user interface, data model, application logic, or another part of the application.
+Each directory describes a different perspective of the same application, as defined below. Its internal hierarchy groups related elements according to the logical abstractions appropriate to that perspective. Sibling directories may represent different kinds of abstractions, and the depth of each branch depends on the subject.
 
 ### Descriptive perspectives
 
@@ -154,6 +141,16 @@ Descriptions should be limited to what users can perceive, interact with, or und
 
 References to internal mechanisms are permitted when necessary to explain observable behavior, but they should remain limited to the relevant interface consequence. Detailed explanations of those mechanisms should be provided in the corresponding Internals documents.
 
+#### Organizing interface descriptions
+
+UI directories commonly represent logical groupings that users recognize as coherent parts of the interface. A directory may represent a screen, a navigation destination or an entire navigation area, a section of a screen, a group of shared components, or an interaction that spans several screens. Any such abstraction can group related descriptions. A single document may suffice for a simple screen.
+
+For example, the following hierarchy places a screen, an editing environment, a navigation area, a workflow, and shared components alongside one another.
+
+![UI organized by screen, editor and toolbar, settings, onboarding, and shared components](assets/svg/ui.svg)
+
+The hierarchy need not mirror navigation routes, the component tree, or the source code layout. [Cross-references](#cross-references) connect descriptions across branches and levels of abstraction. For example, both `editor/toolbar/formatting.md` and `settings/appearance.md` may link to `shared/color-picker.md`. Each describes where the picker appears and what the selection affects, while the shared document describes the picker itself.
+
 ### Internals
 
 **Path:** `project-atlas/application-design/internals/`
@@ -230,34 +227,72 @@ The scope of the Application Design is limited to the intended design and the ap
 
 During each development phase, the Application Design serves as the blueprint for implementing planned work. Established design decisions that emerge during implementation are added when they have yet to be documented.
 
-The Application Design and Development Plan must remain coherent with one another. The Application Design describes what the application is intended to be. The Development Plan describes the chronological process through which that design is realized.
+The Application Design and the numbered [Development Plan](#development-plan) should normally correspond in both directions. Each pending element of the intended application should be covered by one or more phases. Each phase that introduces or changes application behavior or structure should have a corresponding description in the Application Design. This correspondence concerns the work and its intended outcome. A single phase may draw on several design documents, and several phases may realize different parts of a single design.
+
+The two descriptions may be drafted in either order and may temporarily be incomplete. A phase may also explicitly [defer a decision](#phase-scope-and-deferred-decisions) until execution. Established design remains in the Application Design after completed phases are removed. Work confined to project organization or tooling may refer to [Project Conventions](#project-conventions) or be fully described by the phase itself.
+
+An unexplained gap in either direction often indicates that a proposal belongs in [Ideas](#ideas). AI agents should follow [Reconciling design and planned work](#reconciling-design-and-planned-work) when the intended placement is unclear.
 
 Where a phase calls for a temporary implementation, the temporary approach is described in the relevant Development Plan phase. The intended design defines the target for that work. The relevant Development Plan phases also provide context for design elements that are still pending.
 
+## Project Conventions
+
+The optional `project-conventions/` directory defines the rules that govern the organization, naming, formatting, and contents of the files used to build and maintain the project. These rules apply both across files and within individual files.
+
+Conventions are stated impersonally as requirements for the project, independently of when they were established or how consistently existing files follow them. For example, “Each module keeps its localized strings in a dedicated resources directory.” The requirement applies even if some modules still store strings elsewhere. Existing inconsistencies do not change the convention or establish exceptions.
+
+### Scope and organization
+
+The directory may cover as few or as many subjects as the project requires. Descriptive, unnumbered files and subdirectories may be freely combined by subject. No particular document, subdivision, or template is required.
+
+Appropriate subjects include:
+
+- Repository layout, division into modules and packages, internal module structure, dependency boundaries, and rules for creating files and modules.
+- Names of files, directories, and code elements.
+- Distribution of responsibilities across source files, classes, and functions, and the grouping and ordering of declarations within a file.
+- Code formatting, programming practices, comments, and documentation, including rules specific to a language, platform, or framework.
+- Placement and organization of resources, including images, icons, fonts, translations, and other assets.
+- Placement and organization of tests and generated files.
+- Organization and contents of configuration files, build scripts, debugging configurations, and files used by development tools.
+
+For example, a project may document only its source code and resource conventions.
+
+![Project Conventions with formatting and documentation under source-code, alongside resources.md](assets/svg/project-conventions.svg)
+
+Where the directory is absent or leaves a subject uncovered, common conventions for the project type, language, platform, and framework apply. Consistent local practice can guide the choice among applicable conventions. AI agents should follow [Applying project conventions](#applying-project-conventions).
+
 ## Development Plan
 
-The `development-plan/` directory describes the work needed to realize the intended application documented in the Application Design. Its hierarchy represents a chronological decomposition of development work into phases and increasingly specific subphases.
+The numbered entries in `development-plan/` define the intended order, scope, and constraints of development work. The sequence extends as far as implementation is reasonably anticipated, the objectives and boundaries of each phase are sufficiently clear, and its position in the sequence is meaningful. This planning horizon depends on the work rather than a fixed period of time. Later phases may be less detailed than imminent ones.
+
+### Phase scope and deferred decisions
+
+A phase identifies the work eligible for implementation at that point in the sequence. It may specify which parts of the intended design are to be completed, implemented partially, simulated, prepared for later use, or left untouched. A complete design may therefore extend beyond the scope of the current phase. AI agents follow the authorization rules in [Implementation scope](#implementation-scope).
+
+A phase may identify questions to analyze and decisions to make during execution, including details of the Application Design or Project Conventions. For example, a phase may call for selecting a persistence mechanism once the preceding phases establish the application's data access requirements. The choice remains open until that point. The resulting decision belongs in the relevant Internals document. Similarly, a phase introducing localized resources may provide for defining their organization in Project Conventions.
+
+### Ideas
+
+The optional `development-plan/ideas/` directory holds possibilities outside the numbered sequence. It may contain rough notes, brainstorming, potential features, technical directions, competing or mutually incompatible proposals, open questions, and detailed ideas whose implementation has yet to be planned. Inclusion alone establishes no design decision, priority, commitment, or authorization to implement.
+
+Internal organization is entirely free within the general Atlas naming conventions. Related material may be grouped by subject, but even unrelated fragments may share a document. Files and directories may coexist at any depth. Phase numbering, chronological order, directory overviews, Status sections, and restrictions on mixing entry types do not apply anywhere in this subtree. There is no required format, level of detail, or review process.
+
+As proposals become concrete, settled decisions are recorded in the relevant design or convention documents and planned work in numbered phases. Remaining alternatives may stay in Ideas.
 
 ### Hierarchy and naming
 
-Every ordinary directory or Markdown document in the Development Plan represents a development phase or subphase:
+The numbered hierarchy represents development phases and subphases:
 
 - A directory represents a composite phase that groups multiple subordinate phases or subphases.
 - A Markdown document represents a terminal phase or subphase, describing the development work at the most specific level of the plan.
 
 All phase entries are prefixed with a two-digit sequential number, followed by a hyphen and a descriptive name. Numbering starts at `01` and increments by one within each directory, regardless of the nesting depth. Each directory therefore has its own independent sequence.
 
-```text
-01-<phase-name>/
-02-<phase-name>/
-```
+![Numbered phase directories, 01-&lt;phase-name&gt;/ and 02-&lt;phase-name&gt;/](assets/svg/phase-directories.svg)
 
 or:
 
-```text
-01-<subphase-name>.md
-02-<subphase-name>.md
-```
+![Numbered subphase documents, 01-&lt;subphase-name&gt;.md and 02-&lt;subphase-name&gt;.md](assets/svg/subphase-files.svg)
 
 The numeric prefix represents the intended chronological execution order among sibling entries. It is not a globally unique identifier, a priority score, or a numbering scheme shared across different directories.
 
@@ -265,7 +300,7 @@ The planned sequence follows the numbered entries at each level and places a com
 
 ### Directory overviews
 
-Any directory within the Development Plan, including `development-plan/` itself, may contain a special Markdown document named `00-overview.md`.
+The `development-plan/` root and each numbered phase directory may contain a special Markdown document named `00-overview.md`.
 
 This document describes the containing directory and the phase or collection of phases it represents as a whole. It may provide general context, objectives, scope, or other information that applies across its subordinate entries.
 
@@ -275,7 +310,7 @@ Overview documents are optional and may appear at any depth of the hierarchy.
 
 ### Status sections
 
-Every Markdown document in the Development Plan starts with a document title followed by `## Status` as its first section. This applies to terminal phase documents and to every `00-overview.md`, including the root overview when present.
+Each terminal phase document and each `00-overview.md`, including the root overview when present, starts with a document title followed by `## Status` as its first section. Progress summaries cover only the numbered plan.
 
 The Status section briefly summarizes what has been completed, what is in progress, and what remains within the scope of the document. It records the current state at the level of detail appropriate to the phase or overview. A single sentence such as “Implementation has not started” is sufficient when no implementation work has been completed and none is in progress.
 
@@ -292,18 +327,13 @@ Resetting preferences remains pending.
 
 ### Homogeneous directory contents
 
-Each directory must contain **either phase directories or terminal phase Markdown documents, never a mixture of the two**. The optional `00-overview.md` document is the sole exception to this rule.
-
-Consequently, a directory may contain:
-
-- Numbered subdirectories, optionally accompanied by `00-overview.md`.
-- Numbered Markdown documents, optionally accompanied by `00-overview.md`.
+At each level, numbered entries must be **either phase directories or terminal phase Markdown documents, never a mixture of the two**. Either form may coexist with the optional `00-overview.md` and, at the root alone, the optional `ideas/` directory.
 
 This restriction applies independently to each directory. Different branches may have different depths, and one directory may contain terminal phases while another contains composite phases.
 
 The restriction preserves the chronological readability of the numbered plan in file managers and repository explorers that display directories separately from files. Mixing phase directories and phase documents among siblings could cause the displayed order to contradict the intended execution order, regardless of their numeric prefixes.
 
-The position of `00-overview.md` in such interfaces does not affect the chronology because it is contextual documentation rather than a phase.
+The displayed positions of `00-overview.md` and `ideas/` have no effect on the chronology.
 
 If a phase needs to coexist with composite phases, it must be represented by a directory with its own terminal phase document rather than by a Markdown document directly alongside the other phase directories.
 
@@ -311,35 +341,17 @@ If a phase needs to coexist with composite phases, it must be represented by a d
 
 The following illustrative Development Plan represents three major phases of a mobile application project: user interface development, backend development, and online connectivity.
 
-```text
-development-plan/
-├── 00-overview.md
-├── 01-user-interface/
-│   ├── 00-overview.md
-│   ├── 01-application-layout.md
-│   └── 02-navigation.md
-├── 02-backend/
-│   ├── 01-data-models.md
-│   └── 02-business-logic.md
-└── 03-online-connectivity/
-    ├── 00-overview.md
-    ├── 01-remote-services/
-    │   ├── 01-api-integration.md
-    │   └── 02-data-exchange.md
-    └── 02-synchronization/
-        ├── 01-local-remote-sync.md
-        └── 02-conflict-resolution.md
-```
+![Development Plan with three numbered phases for user interface, backend, and online connectivity, alongside unnumbered ideas](assets/svg/development-plan.svg)
 
 The example illustrates the independent numbering of sibling entries, the distinction between composite and terminal phases, the optional presence of overview documents, and the possibility of branches with different nesting depths. The specific phases and subphases are project-dependent and are not part of the standard structure.
 
 ### Maintenance and navigation
 
-The Development Plan is a chronological reference for the work needed to realize the intended application. Upcoming phases may be refined as development requirements evolve.
+The numbered sequence grows as more work becomes concrete. Upcoming phases may be refined as requirements evolve. Ideas are consulted separately and do not constitute a final phase.
 
 The Development Plan may be pruned as phases are completed. Retention of a completed phase is recommended only while the source code still contains temporary implementations introduced by that phase. Removal is recommended once the affected source code has reached a stable state that substantially matches the relevant Application Design.
 
-The following conventions apply when navigating the Development Plan.
+The following conventions apply when navigating the numbered plan.
 
 1. The directory's `00-overview.md`, if present, provides the overall context.
 2. Numbered phase entries are read in ascending order.
@@ -347,13 +359,13 @@ The following conventions apply when navigating the Development Plan.
 4. Terminal phase documents describe specific development work.
 5. Relevant Application Design documents explain the features, interfaces, data structures, and technical behavior on which phases depend.
 
-The numeric order expresses the planned sequence of work. Each document's [Status section](#status-sections) records current progress.
+The numeric order expresses the planned sequence of work. [Status sections](#status-sections) in terminal phases and overviews record current progress.
 
 ## Recent History
 
 The `recent-history/` directory preserves development context across tasks and sessions. Its entries are written as work takes place or upon completion of a unit of work. Over time, these entries form the Atlas's historical record of work performed.
 
-The Recent History complements the Application Design and Development Plan. The Application Design describes the intended application, the Development Plan lays out the work to realize it, and the Recent History records the work carried out.
+Recent History records work carried out, including changes to the Application Design, Project Conventions, and Development Plan. For example, an entry may record the adoption of a naming convention and identify which existing files were brought into compliance.
 
 ### Branch hierarchy
 
@@ -365,19 +377,9 @@ For example, `feature/login|fallback` is represented as `feature~login_fallback`
 
 For example, if `feature/authentication` is derived from `core`, `login` is derived from `feature/authentication`, and `codex/fix-validation` is derived from `login`, the history may be organized as follows:
 
-```text
-recent-history/
-└── core/
-    ├── 2026_12_06, 09_00_00Z (+01_00 = 10_00_00), set up project.md
-    └── feature~authentication/
-        ├── 2026_12_06, 10_00_00Z (+01_00 = 11_00_00), add authentication.md
-        └── login/
-            ├── 2026_12_06, 11_00_00Z (+01_00 = 12_00_00), build login screen.md
-            └── codex~fix-validation/
-                └── 2026_12_06, 12_00_00Z (+01_00 = 13_00_00), fix login validation.md
-```
+![Recent History from core through feature~authentication, login, and codex~fix-validation, each with a timestamped entry](assets/svg/branch-hierarchy.svg)
 
-Unlike the Development Plan, a Recent History directory may contain both Markdown entries and subdirectories representing subsequent branch paths.
+A Recent History directory may contain both Markdown entries and subdirectories representing subsequent branch paths.
 
 Each unit of work is recorded in a brief Markdown entry under the history directory corresponding to the branch and derivation context in which that work took place.
 
@@ -391,20 +393,13 @@ One or more short titles follow the local time field, with `.md` at the end of t
 
 For example:
 
-```text
-2026_12_06, 09_30_00Z (+01_00 = 10_30_00), update login screen.md
-2026_12_06, 10_15_00Z (-03_30 = 06_45_00), fix login validation.md
-2026_12_06, 14_25_38Z (+01_00 = 15_25_38), fix login, add password reset.md
-```
+![Three timestamped Markdown filenames with local offsets and one or more titles](assets/svg/history-filenames.svg)
 
 Sorting by filename orders entries chronologically by their UTC timestamps across all local offsets. In the unlikely event that multiple entries would have the same filename, each entry receives a distinct uppercase letter, starting with `A` and continuing in alphabetical order. This includes any existing entry with the unsuffixed filename. Either entry in a two-way collision may receive `A`. A space and the assigned letter appear immediately after the closing parenthesis, before the comma.
 
 A two-way collision produces these filenames.
 
-```text
-2026_12_06, 14_25_38Z (+01_00 = 15_25_38) A, fix login, add password reset.md
-2026_12_06, 14_25_38Z (+01_00 = 15_25_38) B, fix login, add password reset.md
-```
+![Identical history filenames distinguished by A and B after the local time](assets/svg/filename-collision.svg)
 
 ### History entry content
 
@@ -422,19 +417,7 @@ Two history entries are strongly recommended for a rebase or any other operation
 
 In the example below, `authentication` initially derives from `core` and is rebased onto `development`, which itself derives from `core`. The `prepare rebase` entry can say “Recorded `core` as the original parent and identified `development` as the rebase target.” The `rebased` entry can say “Rebased onto `development` from `core`.”
 
-```text
-recent-history/
-└── core/
-    ├── authentication/
-    │   ├── 2026_12_06, 09_30_00Z (+01_00 = 10_30_00), add login endpoint.md
-    │   ├── 2026_12_06, 10_15_00Z (+01_00 = 11_15_00), store session tokens.md
-    │   └── 2026_12_06, 10_45_00Z (+01_00 = 11_45_00), prepare rebase.md
-    └── development/
-        └── authentication/
-            ├── 2026_12_06, 13_45_00Z (+01_00 = 14_45_00), rebased.md
-            ├── 2026_12_06, 14_00_00Z (+01_00 = 15_00_00), fix login.md
-            └── 2026_12_06, 15_30_00Z (+01_00 = 16_30_00), add password reset.md
-```
+![Recent History preserves authentication entries under core and records subsequent entries under development/authentication](assets/svg/rebase.svg)
 
 A rebase alone leaves earlier entries intact and exclusively at their original paths. Deleting a Git branch does not automatically require deleting its corresponding history.
 
@@ -457,10 +440,13 @@ The directories of the Project Atlas have distinct responsibilities, but they ar
 Cross-references may connect:
 
 - Documents within the same thematic area or development phase.
+- UI descriptions at different levels of abstraction, such as a workflow and a shared dialog used during one of its steps.
 - Different Application Design perspectives, such as a UI document referring to an authentication mechanism in the Internals.
 - Development Plan phases to the Application Design documents that define the functionality being developed.
 - Application Design documents to the Development Plan phases relevant to their realization.
-- Recent History entries to relevant Development Plan phases, Application Design documents, or other history entries.
+- Development Plan phases to the Project Conventions governing the affected files.
+- Ideas to related designs, phases, conventions, or other possibilities without implying that an idea has been adopted.
+- Recent History entries to relevant phases, designs, conventions, or other history entries.
 
 Cross-references to other Project Atlas documents use descriptive Markdown links with relative paths. Links should identify the referenced subject clearly and remain valid when the Project Atlas is accessed from another environment.
 
@@ -475,8 +461,11 @@ The appropriate entry point depends on the information being sought:
 | What the application offers, which problems it solves, and what prospective users can expect | `application-design/overview/` |
 | What users see, how they interact with the interface, and what observable responses occur | `application-design/ui/` |
 | How the system receives and responds to inputs or events, manages data, and communicates | `application-design/internals/` |
-| In what order functionality is intended to be developed | `development-plan/` |
-| How a particular development phase is defined | Its numbered entry within `development-plan/` |
+| How source code, resources, configuration, build, and debugging files are organized, named, and formatted | `project-conventions/`, when present |
+| Which customizations and exceptions apply to the Atlas itself | `CUSTOMIZE.md`, when present |
+| What work is planned and in what order | Numbered entries in `development-plan/` |
+| What a phase covers, what it limits or excludes, and which decisions it defers until execution | Its numbered entry and relevant enclosing overviews |
+| Which possibilities are under consideration outside the numbered plan | `development-plan/ideas/`, when present |
 | General context for a composite development phase | Its `00-overview.md`, if present |
 | How a design element relates to its planned realization | The relevant Application Design documents and Development Plan phases together |
 | What work has recently been carried out and how to recover its context | `recent-history/`, following the relevant historical branch paths and timestamps |
@@ -497,7 +486,7 @@ When a rule or procedure applies specifically to AI agents, refer to them in the
 
 Write instructions for AI agents as direct imperatives. For example, write “Prefix phase entries with two-digit sequential numbers.” Keep the two styles separate by placing all instructions addressed to AI agents within [Instructions for AI agents](#instructions-for-ai-agents).
 
-Prefer editing the Project Atlas specification in the Project Atlas repository or a clone of it (even as a submodule), and use [`CUSTOMIZE.md`](#project-specific-customizations-and-exceptions) for project-specific conventions and exceptions when Project Atlas serves as another project's documentation framework.
+Prefer editing the Project Atlas specification in the Project Atlas repository or a clone of it (even as a submodule). When Project Atlas serves as another project's documentation framework, use [`CUSTOMIZE.md`](#project-specific-customizations-and-exceptions) for that project's changes to the Atlas itself.
 
 ### Using the Project Atlas
 
@@ -505,11 +494,31 @@ If present, consult `CUSTOMIZE.md` before applying the conventions or navigating
 
 When investigating a specific subject, navigate the corresponding directory hierarchy by its descriptive names and follow relevant cross-references. There is no requirement to read the entire Project Atlas sequentially unless the task calls for a comprehensive understanding of the project.
 
+### Applying project conventions
+
+Consult the relevant [Project Conventions](#project-conventions) before creating or changing project files. Follow documented rules even where existing files are inconsistent. Do not infer exceptions or rewrite conventions to match existing files unless the user explicitly directs you to do so. For uncovered subjects, follow common conventions for the project type and technology in use.
+
+State conventions impersonally without recounting their origins or qualifying them according to current compliance.
+
+When the user first defines project conventions, whether partially or in full, treat documenting the rules and adapting existing files as separate tasks. If the user has left the timing open, you may ask whether they want existing files brought into compliance now. Limit changes to the work the user has authorized.
+
+### Reconciling design and planned work
+
+Check for [correspondence between design and planned work](#maintenance-and-relationship-to-the-development-plan) when adding or revising either description. Allow the user to describe them in either order across several messages. Account for completed work, temporary measures, organizational tasks, and explicitly deferred decisions before treating a missing counterpart as a gap.
+
+If the user's intent remains unclear, ask whether they intend to supply the missing description or would prefer to keep the proposal in [Ideas](#ideas). Do not invent the missing design or phase, move material automatically, or treat an idea as an approved decision or authorization to implement it.
+
 ### Implementation scope
 
 Begin or continue implementation only within the scope explicitly authorized by the user. This applies to work documented in either the Application Design or the Development Plan. The user may authorize one or more phases, subphases, or specific parts of them. Once the authorized work is complete, wait for the user to authorize any further work, including the next phase or the remainder of a partially authorized phase.
 
 Use the user's request to determine the authorized scope and the [Application Design](#application-design) to establish intended behavior. Use the relevant [Development Plan](#development-plan) entries to determine where the work fits in the planned sequence, and follow that sequence within the authorized scope.
+
+Respect the phase's limits even when the Application Design describes a more complete result. Leave excluded work pending and preserve any required temporary or partial behavior.
+
+### Resolving deferred decisions
+
+Identify [decisions explicitly deferred](#phase-scope-and-deferred-decisions) to the authorized work. Treat these as questions to resolve during execution. Analyze them at the specified point and decide only within the discretion the user has granted. Ask the user when a choice requires their input. Record settled decisions in the relevant Application Design or Project Conventions documents and reflect progress in the phase and affected overviews.
 
 ### Discrepancies with the plan or design
 
@@ -519,7 +528,7 @@ If the requested work falls outside the scope of the current Development Plan ph
 
 Use the [Recent History](#recent-history) to recover recent development context across tasks and sessions. When implementation status matters, verify it using the available development and implementation evidence.
 
-Update the [Status section](#status-sections) of each affected Development Plan document when work starts, is completed, or otherwise changes state. Update any enclosing overview whose progress summary changes as a result.
+Update the [Status section](#status-sections) of each affected terminal phase document when work starts, is completed, or otherwise changes state. Update any enclosing overview whose progress summary changes as a result. Do not apply phase status requirements to Ideas.
 
 ### Recording completed requests
 

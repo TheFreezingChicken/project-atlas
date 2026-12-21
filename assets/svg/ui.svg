@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="359" height="512" viewBox="0 0 359 512" role="img" aria-labelledby="title description">
+  <title id="title">UI organized by screen, editor and toolbar, settings, onboarding, and shared components</title>
+  <desc id="description">ui/
+├── home.md
+├── editor/
+│   ├── toolbar/
+│   │   ├── formatting.md
+│   │   └── insertion.md
+│   └── canvas.md
+├── settings/
+│   ├── appearance.md
+│   └── account.md
+├── onboarding/
+│   ├── welcome.md
+│   └── initial-configuration.md
+└── shared/
+    └── color-picker.md</desc>
+  <style>
+    .panel { fill: #f8fafd; stroke: #dae2ed }
+    .guides { stroke: #adc0d6 }
+    text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 15px; fill: #344563 }
+    .directory { font-weight: bold; fill: #152e50 }
+    .badge { fill: #dbf4ee }
+    .optional { font: bold 12px Arial, sans-serif; fill: #12655a }
+    @media (prefers-color-scheme: dark) {
+      .panel { fill: #161e2c; stroke: #36445a }
+      .guides { stroke: #516782 }
+      text { fill: #d3def0 }
+      .directory { fill: #f1f6ff }
+      .badge { fill: #16423f }
+      .optional { fill: #96efda }
+    }
+  </style>
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#75ceff"/>
+      <stop offset="1" stop-color="#3892ee"/>
+    </linearGradient>
+    <g id="folder">
+      <path fill="#2874ce" d="M1 6a3 3 0 0 1 3-3h4.8c2.2 0 2.5 2.6 4.7 2.6H20a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3Z"/>
+      <rect x="3" y="7" width="18" height="9" rx="1.5" fill="#e1f4ff"/>
+      <path fill="url(#blue)" stroke="#2382da" stroke-width=".6" d="M2.8 9h18.4c1.6 0 2.4 1 2.2 2.5l-.8 7a3 3 0 0 1-3 2.6H4.4a3 3 0 0 1-3-2.6l-.8-7C.4 10 1.2 9 2.8 9Z"/>
+    </g>
+    <g id="file" stroke-linejoin="round">
+      <path fill="#f3efff" stroke="#9580df" d="M6 1.5h8l6 6V20a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 20V4A2.5 2.5 0 0 1 6 1.5Z"/>
+      <path fill="#b9a7f6" d="M13.5 1.5V6a2 2 0 0 0 2 2H20Z"/>
+      <rect x="2" y="10" width="19.5" height="10" rx="2.5" fill="#7352ce"/>
+      <path d="M5.5 17v-4l2.7 3 2.7-3v4m4.8-4v4m-2-2 2 2 2-2" stroke="white" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect class="panel" x=".5" y=".5" width="358" height="511" rx="14"/>
+  <g class="guides" fill="none" stroke-width="1.5" stroke-linecap="round">
+    <path d="M32 46V442 M32 58q0 6 6 6h10 M32 90q0 6 6 6h10 M32 250q0 6 6 6h10 M32 346q0 6 6 6h10 M32 442q0 6 6 6h10"/>
+    <path d="M64 110V218 M64 122q0 6 6 6h10 M64 218q0 6 6 6h10"/>
+    <path d="M96 142V186 M96 154q0 6 6 6h10 M96 186q0 6 6 6h10"/>
+    <path d="M64 270V314 M64 282q0 6 6 6h10 M64 314q0 6 6 6h10"/>
+    <path d="M64 366V410 M64 378q0 6 6 6h10 M64 410q0 6 6 6h10"/>
+    <path d="M64 462V474 M64 474q0 6 6 6h10"/>
+  </g>
+  <g transform="translate(20 20)">
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="17">ui/</text>
+  </g>
+  <g transform="translate(52 52)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">home.md</text>
+  </g>
+  <g transform="translate(52 84)">
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="17">editor/</text>
+  </g>
+  <g transform="translate(84 116)">
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="17">toolbar/</text>
+  </g>
+  <g transform="translate(116 148)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">formatting.md</text>
+  </g>
+  <g transform="translate(116 180)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">insertion.md</text>
+  </g>
+  <g transform="translate(84 212)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">canvas.md</text>
+  </g>
+  <g transform="translate(52 244)">
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="17">settings/</text>
+  </g>
+  <g transform="translate(84 276)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">appearance.md</text>
+  </g>
+  <g transform="translate(84 308)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">account.md</text>
+  </g>
+  <g transform="translate(52 340)">
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="17">onboarding/</text>
+  </g>
+  <g transform="translate(84 372)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">welcome.md</text>
+  </g>
+  <g transform="translate(84 404)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">initial-configuration.md</text>
+  </g>
+  <g transform="translate(52 436)">
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="17">shared/</text>
+  </g>
+  <g transform="translate(84 468)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">color-picker.md</text>
+  </g>
+</svg>

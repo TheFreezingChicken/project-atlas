@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="280" height="96" viewBox="0 0 280 96" role="img" aria-labelledby="title description">
+  <title id="title">Numbered phase directories, 01-&lt;phase-name&gt;/ and 02-&lt;phase-name&gt;/</title>
+  <desc id="description">01-&lt;phase-name&gt;/
+02-&lt;phase-name&gt;/</desc>
+  <style>
+    .panel { fill: #f8fafd; stroke: #dae2ed }
+    .guides { stroke: #adc0d6 }
+    text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 15px; fill: #344563 }
+    .directory { font-weight: bold; fill: #152e50 }
+    .badge { fill: #dbf4ee }
+    .optional { font: bold 12px Arial, sans-serif; fill: #12655a }
+    @media (prefers-color-scheme: dark) {
+      .panel { fill: #161e2c; stroke: #36445a }
+      .guides { stroke: #516782 }
+      text { fill: #d3def0 }
+      .directory { fill: #f1f6ff }
+      .badge { fill: #16423f }
+      .optional { fill: #96efda }
+    }
+  </style>
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#75ceff"/>
+      <stop offset="1" stop-color="#3892ee"/>
+    </linearGradient>
+    <g id="folder">
+      <path fill="#2874ce" d="M1 6a3 3 0 0 1 3-3h4.8c2.2 0 2.5 2.6 4.7 2.6H20a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3Z"/>
+      <rect x="3" y="7" width="18" height="9" rx="1.5" fill="#e1f4ff"/>
+      <path fill="url(#blue)" stroke="#2382da" stroke-width=".6" d="M2.8 9h18.4c1.6 0 2.4 1 2.2 2.5l-.8 7a3 3 0 0 1-3 2.6H4.4a3 3 0 0 1-3-2.6l-.8-7C.4 10 1.2 9 2.8 9Z"/>
+    </g>
+  </defs>
+  <rect class="panel" x=".5" y=".5" width="279" height="95" rx="14"/>
+  <g transform="translate(20 20)">
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="17">01-&lt;phase-name&gt;/</text>
+  </g>
+  <g transform="translate(20 52)">
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="17">02-&lt;phase-name&gt;/</text>
+  </g>
+</svg>
