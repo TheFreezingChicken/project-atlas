@@ -12,7 +12,7 @@ The [structural specification](index.md) defines the following directories under
 - `project-atlas/project-conventions/` (optional) — Rules for organizing, naming, and formatting source code, resources, and other project files.
 - `project-atlas/development-plan/` — Numbered development phases and subphases defining the order, scope, and constraints of planned work.
 - `project-atlas/development-plan/ideas/` (optional) — Freely organized notes, alternatives, and possibilities outside the planned sequence.
-- `project-atlas/recent-history/` — What has recently been done, organized by historical branch contexts and timestamps.
+- `project-atlas/recent-history/` — Recent changes to the project or its repository, organized by historical branch contexts and timestamps.
 
 ## Recommended Usage
 

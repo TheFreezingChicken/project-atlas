@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="687" height="384" viewBox="0 0 687 384" role="img" aria-labelledby="title description">
-  <title id="title">Recent History preserves authentication entries under core and records subsequent entries under development/authentication</title>
+  <title id="title">Recent History preserves authentication entries under main and records subsequent entries under development/authentication</title>
   <desc id="description">recent-history/
-└── core/
+└── main/
     ├── authentication/
     │   ├── 2026_12_06, 09_30_00Z (+01_00 = 10_30_00), add login endpoint.md
     │   ├── 2026_12_06, 10_15_00Z (+01_00 = 11_15_00), store session tokens.md
-    │   └── 2026_12_06, 10_45_00Z (+01_00 = 11_45_00), prepare rebase.md
+    │   └── 2026_12_06, 10_45_00Z (+01_00 = 11_45_00), update imports.md
     └── development/
         └── authentication/
             ├── 2026_12_06, 13_45_00Z (+01_00 = 14_45_00), rebased.md
@@ -58,7 +58,7 @@
   </g>
   <g transform="translate(46 52)">
     <use xlink:href="#folder"/>
-    <text class="directory" x="34" y="16">core/</text>
+    <text class="directory" x="34" y="16">main/</text>
   </g>
   <g transform="translate(72 84)">
     <use xlink:href="#folder"/>
@@ -74,7 +74,7 @@
   </g>
   <g transform="translate(98 180)">
     <use xlink:href="#file"/>
-    <text x="34" y="16">2026_12_06, 10_45_00Z (+01_00 = 11_45_00), prepare rebase.md</text>
+    <text x="34" y="16">2026_12_06, 10_45_00Z (+01_00 = 11_45_00), update imports.md</text>
   </g>
   <g transform="translate(72 212)">
     <use xlink:href="#folder"/>

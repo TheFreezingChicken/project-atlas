@@ -33,7 +33,7 @@ The Project Atlas is located in the `project-atlas/` directory at the root of th
 | `application-design/` | Describes the intended application, including its functionality, user interface, and internal technical design. |
 | `project-conventions/` | Defines the conventions governing source code, resources, and other project files. |
 | `development-plan/` | Defines the order, scope, and constraints of numbered development phases and subphases. The optional `ideas/` directory holds possibilities outside that sequence. |
-| `recent-history/` | Records recently completed units of work and their historical branch contexts, independently of Git commit granularity. |
+| `recent-history/` | Records changes to the project or its repository in their historical branch contexts. |
 
 The directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents generally describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially within the Application Design.
 
@@ -363,9 +363,15 @@ The numeric order expresses the planned sequence of work. [Status sections](#sta
 
 ## Recent History
 
-The `recent-history/` directory preserves development context across tasks and sessions. Its entries are written as work takes place or upon completion of a unit of work. Over time, these entries form the Atlas's historical record of work performed.
+The `recent-history/` directory preserves development context across tasks and sessions. Entries record changes as they are made or when the corresponding unit of work is complete.
 
-Recent History records work carried out, including changes to the Application Design, Project Conventions, and Development Plan. For example, an entry may record the adoption of a naming convention and identify which existing files were brought into compliance.
+### What qualifies for an entry
+
+A unit of work qualifies only if it changes the project's contents or structure, the repository's branch topology, or existing commit history. Project changes include edits to source code, resources, configuration, tests, and documentation, including the Application Design, Project Conventions, and Development Plan. Writing a history entry cannot itself justify an entry.
+
+Read-only inspections, status checks, verification runs, analysis, and discussions that leave the project and repository unchanged are excluded. For example, reviewing a design alone produces no entry. Revising the design document as a result of that review qualifies.
+
+Ordinary commits and pushes that simply append or publish work on an existing branch receive no separate entry. The underlying project change is recorded once. A Git operation qualifies in its own right when it changes which branches exist or how they relate to one another, or rewrites existing commits. Examples include creating or deleting a branch, merging divergent branches, amending a commit, and pushing a rewritten history that replaces earlier commits on the remote.
 
 ### Branch hierarchy
 
@@ -375,13 +381,13 @@ Each Git branch name is represented by a single directory name. Slashes within t
 
 For example, `feature/login|fallback` is represented as `feature~login_fallback` when a supported filesystem disallows `|` in directory names.
 
-For example, if `feature/authentication` is derived from `core`, `login` is derived from `feature/authentication`, and `codex/fix-validation` is derived from `login`, the history may be organized as follows:
+For example, if `feature/authentication` is derived from `main`, `login` is derived from `feature/authentication`, and `codex/fix-validation` is derived from `login`, the history may be organized as follows:
 
-![Recent History from core through feature~authentication, login, and codex~fix-validation, each with a timestamped entry](assets/svg/branch-hierarchy.svg)
+![Recent History from main through feature~authentication, login, and codex~fix-validation, each with a timestamped entry](assets/svg/branch-hierarchy.svg)
 
 A Recent History directory may contain both Markdown entries and subdirectories representing subsequent branch paths.
 
-Each unit of work is recorded in a brief Markdown entry under the history directory corresponding to the branch and derivation context in which that work took place.
+Each qualifying unit of work is recorded in a brief Markdown entry under the history directory corresponding to the branch and derivation context in which that work took place.
 
 ### History entry filenames
 
@@ -403,7 +409,7 @@ A two-way collision produces these filenames.
 
 ### History entry content
 
-Each entry records only work already performed at the time of writing. It should briefly describe what was done, its purpose if known, and any relevant changes or context that would help someone understand or resume the work. Entries may document implementation, design, documentation, or other project activities. No mandatory internal heading structure or metadata schema is imposed. Entries should omit source-code diffs and session transcripts and include relevant cross-references where helpful.
+Each entry records only work already performed at the time of writing. It should briefly describe what was done, its purpose if known, and any relevant changes or context that would help someone understand or resume the work. No mandatory internal heading structure or metadata schema is imposed. Entries should omit source-code diffs and session transcripts and include relevant cross-references where helpful.
 
 Descriptions of planned work belong in the [Development Plan](#development-plan). When planned work is relevant to a history entry, a reference to the corresponding Development Plan phase provides the details. An entry may briefly identify a pending task when the work recorded in that entry laid the groundwork for it.
 
@@ -413,11 +419,11 @@ History entries are independent of Git commits. A unit of work may correspond to
 
 The hierarchy represents historical branch contexts in addition to the current Git branch topology. When a branch is rebased onto a different parent branch, existing entries stay at their original paths, and subsequent entries are added under the path corresponding to the new derivation context.
 
-Two history entries are strongly recommended for a rebase or any other operation that changes branch hierarchy or history. The first is written before the operation under the original branch path and records the preparation already performed, with the operation and its target mentioned briefly where relevant to that preparation. The second is written after the operation under the resulting branch path and describes the completed change, including the original branch context.
+An entry for a completed rebase records the original and resulting branch contexts under the resulting branch path. A separate entry under the original path is appropriate only when preparation independently [qualifies for an entry](#what-qualifies-for-an-entry). Identifying the current parent and the intended target alone requires no entry.
 
-In the example below, `authentication` initially derives from `core` and is rebased onto `development`, which itself derives from `core`. The `prepare rebase` entry can say “Recorded `core` as the original parent and identified `development` as the rebase target.” The `rebased` entry can say “Rebased onto `development` from `core`.”
+In the example below, `authentication` initially derives from `main`. The `update imports` entry records changes to imports made in preparation for the new module layout. After the rebase, the `rebased` entry under `development/authentication/` can say “Rebased `authentication` from `main` onto `development`.”
 
-![Recent History preserves authentication entries under core and records subsequent entries under development/authentication](assets/svg/rebase.svg)
+![Recent History preserves authentication entries under main and records subsequent entries under development/authentication](assets/svg/rebase.svg)
 
 A rebase alone leaves earlier entries intact and exclusively at their original paths. Deleting a Git branch does not automatically require deleting its corresponding history.
 
@@ -425,13 +431,27 @@ A rebase alone leaves earlier entries intact and exclusively at their original p
 
 During ordinary development, the Recent History is maintained by appending new entries. Once written, an entry preserves the record of its original unit of work. Its content may be amended only to document work from that same unit that was originally omitted. Work performed later is recorded in a new entry. Planned work is documented in the Development Plan.
 
-Older or no longer relevant entries may be removed when appropriate, and each project determines its retention needs. AI agents should follow the procedure in [Recording completed requests](#recording-completed-requests) when adding or amending history entries.
+Outside the [main branch publication rules](#publishing-to-the-main-branch), each project determines when older or irrelevant entries may be removed. AI agents should follow the procedure in [Recording completed requests](#recording-completed-requests) when adding or amending history entries.
 
 Projects that need Recent History to persist across clones, merges, and squashes must configure their version-control rules to track history entries. Removing tracked history entries reduces their presence in the current working tree but does not by itself remove their earlier versions from Git's stored history.
 
+### Publishing to the main branch
+
+Before a commit is pushed to the project's main branch, regardless of its name, its `recent-history/` snapshot should contain only entries documenting the work that produced the changes introduced by that commit. Entries already published in earlier commits on the main branch should be removed from the outgoing snapshot. Earlier commits retain their original entries.
+
+This rule applies separately to each main branch commit, including when several are pushed together. Relevance depends on the work that contributed to the result, regardless of the source branches, original commit boundaries, or method of integration. Prior publication on a different branch alone does not disqualify an entry.
+
+The outgoing snapshot may retain, combine, or split entries to reflect the work included in each resulting commit. Unrelated work and discarded changes that did not contribute to the result are excluded. Intermediate steps that contributed to the result remain relevant even when their effects are no longer visible in the final diff. These adjustments apply only to the outgoing copies. Original entries in published commits remain intact.
+
+For example, a source branch may contain entries for a login fix and a settings redesign. A cherry-pick that brings only the login fix to the main branch should include the relevant login entries and omit the settings entries. If a single source entry covers both changes, the destination entry should describe only the work carried over. The source branch's entry remains intact.
+
+A squash merge may bring together a temporary implementation, its permanent replacement, and the removal of the temporary code. All three entries may remain in the resulting commit because they document successive steps toward the same outcome.
+
+AI agents should follow [Preparing main branch commits](#preparing-main-branch-commits).
+
 ### Navigation
 
-The relevant branch's history directory is the starting point for recovering recent work context. Entries are ordered by the UTC timestamps at the start of their filenames, and the most recent entries are the primary reference when work resumes. Earlier derivation paths after a rebase and related branch directories may provide additional context. The Development Plan, Application Design, and source code provide context for planned work, intended behavior, and actual implementation, respectively.
+The relevant branch's history directory is the starting point for recovering recent work context. Entries are ordered by the UTC timestamps at the start of their filenames, and the most recent entries are the primary reference when work resumes. Earlier main branch commits preserve the entries published with each change. Earlier derivation paths after a rebase and related branch directories may provide additional context. The Development Plan, Application Design, and source code provide context for planned work, intended behavior, and actual implementation, respectively.
 
 ## Cross-references
 
@@ -468,7 +488,7 @@ The appropriate entry point depends on the information being sought:
 | Which possibilities are under consideration outside the numbered plan | `development-plan/ideas/`, when present |
 | General context for a composite development phase | Its `00-overview.md`, if present |
 | How a design element relates to its planned realization | The relevant Application Design documents and Development Plan phases together |
-| What work has recently been carried out and how to recover its context | `recent-history/`, following the relevant historical branch paths and timestamps |
+| What changed recently in the project or repository and how to recover the context | `recent-history/`, following the relevant historical branch paths and timestamps |
 
 The Application Design's Overview is the starting point for an unfamiliar project. The Development Plan and the relevant design perspectives provide further context according to the task.
 
@@ -532,10 +552,23 @@ Update the [Status section](#status-sections) of each affected terminal phase do
 
 ### Recording completed requests
 
-After completing each user request for the project, automatically create one Markdown entry for that request in the [Recent History](#recent-history). Follow the [branch hierarchy](#branch-hierarchy) and [filename conventions](#history-entry-filenames). Use the instant the requested work was completed for the UTC timestamp and include the system's local time and offset for that same instant.
+Apply the [entry criteria](#what-qualifies-for-an-entry) to the actual outcome of each request. Skip the entry entirely if nothing qualifies. For a request combining changes with checks, record only the changes. Do not add entries for routine commits or pushes of work already recorded.
+
+Automatically create one Markdown entry for each qualifying unit of work in [Recent History](#recent-history). Follow the [branch hierarchy](#branch-hierarchy) and [filename conventions](#history-entry-filenames). Use the instant the change was completed for the UTC timestamp and include the system's local time and offset for that same instant.
 
 Follow the [history entry content rules](#history-entry-content). Briefly summarize only the work already performed, including what changed, how, and its purpose if known. Refer to the relevant Development Plan phase for details of planned work. Mention a pending task in passing only if the completed work prepared for it. Omit lists of modified files, line numbers, code snippets, and diffs. Git can provide those details where changes are tracked.
 
 Follow the [maintenance and retention rules](#maintenance-and-retention). Preserve the content of existing entries. Amend an entry only to add omitted work from the unit of work it originally recorded. Record work performed later in a new entry and keep descriptions of planned work in the Development Plan.
 
 For a login screen redesign, an entry could say, “Moved the email and password fields into a single column and added a visible label above each field.”
+
+### Preparing main branch commits
+
+> [!CAUTION]
+> **Never rewrite published Git history to prepare or correct Recent History entries.** This applies to every branch, including source branches. If compliance would require replacing a published commit, **stop before pushing**, explain the conflict to the user, and ask how to proceed. Do not force-push, even with `--force-with-lease`.
+
+Apply the [main branch publication rules](#publishing-to-the-main-branch) when assembling each commit destined for the main branch. Compare its changes with the preceding main branch state and inspect the entire outgoing `recent-history/` tree, including nested branch paths. Consult relevant source entries even if the integration did not carry them over automatically.
+
+Exclude work already published on the main branch and work unrelated to the result. Preserve relevant intermediate steps. Where necessary, combine or split entries in the outgoing snapshot while leaving the originals intact. Do not create an entry solely for this cleanup.
+
+Before pushing, verify each outgoing main branch commit individually. A cleanup in a later commit leaves the earlier snapshot unchanged.
