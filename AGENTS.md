@@ -12,6 +12,10 @@ Write instructions for AI agents as direct imperatives. For example, write “Pr
 
 Prefer editing the Project Atlas specification in the Project Atlas repository or a clone of it (even as a submodule). When Project Atlas serves as another project's documentation framework, use [`CUSTOMIZE.md`](index.md#project-specific-customizations-and-exceptions) for that project's specific changes to the Atlas itself.
 
+## Markdown lists
+
+In the specification and README, always start the description of a titled bullet on the line below its title. Use an explicit `<br>` after the title, including in lists inside table cells. Keep the title and description in the same list item.
+
 ## SVG diagrams
 
 In `assets/svg/`, display directories before files at every hierarchy level. Sort each group lexicographically, ignoring case, independently of the specification's presentation order. Exclude trailing slashes and optional labels from comparisons. Keep each subtree with its parent.

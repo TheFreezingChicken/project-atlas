@@ -40,7 +40,7 @@ The Project Atlas is located in the `project-atlas/` directory at the root of th
 
 | Directory | Purpose |
 | --- | --- |
-| `application-design/` | Describes the currently intended application.<ul><li>`overview/` — What the application offers.</li><li>`ui/` — What users see and how they interact with the application.</li><li>`internals/` — How the system operates.</li></ul> |
+| `application-design/` | Describes the currently intended application.<ul><li>`overview/`<br>What the application offers.</li><li>`ui/`<br>What users see and how they interact with the application.</li><li>`internals/`<br>How the system operates.</li></ul> |
 | `development-plan/` | Defines the order, scope, and constraints of numbered development phases and subphases. |
 | `project-conventions/` | Defines the conventions governing source code, resources, and other project files. |
 | `work-log/` | Records project and repository changes in their historical branch contexts, excluding Scratchpad changes. |
