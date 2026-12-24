@@ -18,13 +18,13 @@ limitations under the License.
 
 ## Purpose
 
-The Project Atlas is a structured, continuously maintained body of knowledge about a software project. It covers what the application offers, how it is designed, how development is planned, what work has been carried out, which questions and alternatives are under consideration, and which conventions govern the project's contents.
+The Project Atlas is a structured, continuously maintained body of knowledge about a software project. It covers what the application offers, how it is designed, how development is planned, which conventions govern the project's contents, what work has been carried out, and which questions and alternatives are under consideration.
 
 The Atlas serves a distinct purpose alongside source code documentation, generated API references, and public documentation websites. It complements these resources by providing project context independently of the source code.
 
 ## Root structure
 
-The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three required directories and may also contain `_scratchpad/`, `project-conventions/`, and `CUSTOMIZE.md`.
+The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three required directories and may also contain `project-conventions/`, `_scratchpad/`, and `CUSTOMIZE.md`.
 
 ![Project Atlas root with optional Scratchpad, Application Design, Development Plan, optional Project Conventions, Work Log, and optional CUSTOMIZE.md](assets/svg/project-atlas.svg)
 
@@ -32,9 +32,9 @@ The Project Atlas is located in the `project-atlas/` directory at the root of th
 | --- | --- |
 | `application-design/` | Describes the currently intended application.<ul><li>`overview/` — What the application offers.</li><li>`ui/` — What users see and how they interact with the application.</li><li>`internals/` — How the system operates.</li></ul> |
 | `development-plan/` | Defines the order, scope, and constraints of numbered development phases and subphases. |
-| `work-log/` | Records changes to the project or its repository in their historical branch contexts. |
-| `_scratchpad/` | Holds exploratory notes, drafts, open questions, and alternatives. |
 | `project-conventions/` | Defines the conventions governing source code, resources, and other project files. |
+| `work-log/` | Records project and repository changes in their historical branch contexts, excluding Scratchpad changes. |
+| `_scratchpad/` | Holds exploratory notes, drafts, open questions, and alternatives with timestamps for individual ideas. |
 
 The directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents generally describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially within the Application Design.
 
@@ -320,17 +320,45 @@ The following conventions apply when navigating the numbered plan.
 
 The numeric order expresses the planned sequence of work. [Status sections](#status-sections) in terminal phases and overviews record current progress.
 
+## Project Conventions
+
+The optional `project-conventions/` directory defines the rules that govern the organization, naming, formatting, and contents of the files used to build and maintain the project. These rules apply both across files and within individual files.
+
+Conventions are stated impersonally as requirements for the project, independently of when they were established or how consistently existing files follow them. For example, “Each module keeps its localized strings in a dedicated resources directory.” The requirement applies even if some modules still store strings elsewhere. Existing inconsistencies do not change the convention or establish exceptions.
+
+### Scope and organization
+
+The directory may cover as few or as many subjects as the project requires. Descriptive, unnumbered files and subdirectories may be freely combined by subject. No particular document, subdivision, or template is required.
+
+Appropriate subjects include:
+
+- Repository layout, division into modules and packages, internal module structure, dependency boundaries, and rules for creating files and modules.
+- Names of files, directories, and code elements.
+- Distribution of responsibilities across source files, classes, and functions, and the grouping and ordering of declarations within a file.
+- Code formatting, programming practices, comments, and documentation, including rules specific to a language, platform, or framework.
+- Placement and organization of resources, including images, icons, fonts, translations, and other assets.
+- Placement and organization of tests and generated files.
+- Organization and contents of configuration files, build scripts, debugging configurations, and files used by development tools.
+
+For example, a project may document only its source code and resource conventions.
+
+![Project Conventions with a source-code directory containing documentation.md and formatting.md, alongside resources.md](assets/svg/project-conventions.svg)
+
+Where the directory is absent or leaves a subject uncovered, common conventions for the project type, language, platform, and framework apply. Consistent local practice can guide the choice among applicable conventions. AI agents should follow [Applying project conventions](#applying-project-conventions).
+
 ## Work Log
 
 The `work-log/` directory preserves development context across tasks and sessions. Entries record changes as they are made or when the corresponding unit of work is complete.
 
 ### What qualifies for an entry
 
-A unit of work qualifies only if it changes the project's contents or structure, the repository's branch topology, or existing commit history. Project changes include edits to source code, resources, configuration, tests, and documentation, including the Application Design, Development Plan, Scratchpad, and Project Conventions. Writing a log entry cannot itself justify an entry.
+A unit of work qualifies only if it changes the project's contents or structure, the repository's branch topology, or existing commit history. Project changes include edits to source code, resources, configuration, tests, and documentation such as the Application Design, Development Plan, and Project Conventions. Writing a log entry cannot itself justify an entry.
+
+Changes to the [Scratchpad](#scratchpad) are excluded from the Work Log. Each idea carries its own [timestamps](#idea-timestamps). When a task also changes other parts of the project, only the independently qualifying work is recorded. For example, adopting a proposed layout in the Application Design qualifies, while revising the exploratory note does not.
 
 Read-only inspections, status checks, verification runs, analysis, and discussions that leave the project and repository unchanged are excluded. For example, reviewing a design alone produces no entry. Revising the design document as a result of that review qualifies.
 
-Ordinary commits and pushes that simply append or publish work on an existing branch receive no separate entry. The underlying project change is recorded once. A Git operation qualifies in its own right when it changes which branches exist or how they relate to one another, or rewrites existing commits. Examples include creating or deleting a branch, merging divergent branches, amending a commit, and pushing a rewritten history that replaces earlier commits on the remote.
+Ordinary commits and pushes that simply append or publish work on an existing branch receive no separate entry. The underlying project change is recorded once. A Git operation qualifies in its own right when it changes which branches exist or how they relate to one another, or rewrites existing commits. Examples include creating or deleting a branch, merging divergent branches, amending a commit, and pushing a rewritten history that replaces earlier commits on the remote. Operations performed solely to integrate Scratchpad changes are subject to the same exclusion as the notes themselves.
 
 ### Branch hierarchy
 
@@ -396,7 +424,7 @@ Projects that need the Work Log to persist across clones, merges, and squashes m
 
 ### Publishing to the main branch
 
-Before a commit is pushed to the project's main branch, regardless of its name, its `work-log/` snapshot should contain only entries documenting the work that produced the changes introduced by that commit. Entries already published in earlier commits on the main branch should be removed from the outgoing snapshot. Earlier commits retain their original entries.
+Before a commit is pushed to the project's main branch, regardless of its name, its `work-log/` snapshot should contain only entries documenting the work that produced the changes introduced by that commit. Entries already published in earlier commits on the main branch should be removed from the outgoing snapshot. Earlier commits retain their original entries. The main branch snapshot for an update devoted solely to the Scratchpad therefore contains no Work Log entries.
 
 This rule applies separately to each main branch commit, including when several are pushed together. Relevance depends on the work that contributed to the result, regardless of the source branches, original commit boundaries, or method of integration. Prior publication on a different branch alone does not disqualify an entry.
 
@@ -418,49 +446,31 @@ The optional `project-atlas/_scratchpad/` directory holds exploratory material a
 
 The Scratchpad may contain rough notes, brainstorming, open questions, experiments, drafts, or detailed proposals. Mutually incompatible alternatives can coexist. For example, a single note might compare two navigation layouts, sketch a possible naming convention, and list questions about both.
 
-Internal organization is entirely free within the general Atlas naming conventions. Files and directories may coexist at any depth. Related material may be grouped by subject, and unrelated fragments may share a document. No template, minimum level of detail, status tracking, or review process is required.
+Internal organization is entirely free within the general Atlas naming conventions. Files and directories may coexist at any depth. Related material may be grouped by subject, and unrelated fragments may share a document. The placement of [idea timestamps](#idea-timestamps) is flexible. No template, minimum level of detail, status tracking, or review process is required.
 
 ![Scratchpad with collaboration notes, miscellaneous thoughts, and open questions](assets/svg/scratchpad.svg)
 
 Scratchpad material carries no authority over the Application Design, Development Plan, or Project Conventions. Inclusion establishes no priority, commitment, or authorization to implement. Once a decision is made, the relevant Atlas documents describe the outcome. For example, a selected layout belongs in the UI description, its planned implementation in a development phase, and any adopted naming rule in Project Conventions. Other alternatives may remain in the Scratchpad.
 
-## Project Conventions
+### Idea timestamps
 
-The optional `project-conventions/` directory defines the rules that govern the organization, naming, formatting, and contents of the files used to build and maintain the project. These rules apply both across files and within individual files.
+Each idea in a Scratchpad Markdown document includes its creation timestamp and, once revised, the timestamp of its latest revision. A document devoted to one idea may place these timestamps at the top. In a collection, they appear alongside each idea so that editing one leaves the others' timestamps unchanged.
 
-Conventions are stated impersonally as requirements for the project, independently of when they were established or how consistently existing files follow them. For example, “Each module keeps its localized strings in a dedicated resources directory.” The requirement applies even if some modules still store strings elsewhere. Existing inconsistencies do not change the convention or establish exceptions.
+Timestamps use ISO 8601 in UTC. For example, a revised note might read as follows.
 
-### Scope and organization
+```markdown
+### Shared workspaces
 
-The directory may cover as few or as many subjects as the project requires. Descriptive, unnumbered files and subdirectories may be freely combined by subject. No particular document, subdivision, or template is required.
+Created: 2026-12-06T09:30:00Z · Updated: 2026-12-08T14:15:00Z
 
-Appropriate subjects include:
+Could guests comment on a shared workspace without joining it?
+```
 
-- Repository layout, division into modules and packages, internal module structure, dependency boundaries, and rules for creating files and modules.
-- Names of files, directories, and code elements.
-- Distribution of responsibilities across source files, classes, and functions, and the grouping and ordering of declarations within a file.
-- Code formatting, programming practices, comments, and documentation, including rules specific to a language, platform, or framework.
-- Placement and organization of resources, including images, icons, fonts, translations, and other assets.
-- Placement and organization of tests and generated files.
-- Organization and contents of configuration files, build scripts, debugging configurations, and files used by development tools.
-
-For example, a project may document only its source code and resource conventions.
-
-![Project Conventions with a source-code directory containing documentation.md and formatting.md, alongside resources.md](assets/svg/project-conventions.svg)
-
-Where the directory is absent or leaves a subject uncovered, common conventions for the project type, language, platform, and framework apply. Consistent local practice can guide the choice among applicable conventions. AI agents should follow [Applying project conventions](#applying-project-conventions).
-
-## Project-specific customizations and exceptions
-
-The optional `project-atlas/CUSTOMIZE.md` document defines customizations and exceptions for the Project Atlas itself. [Project Conventions](#project-conventions) govern the software project documented by the Atlas.
-
-The file can be used to document additions and project-specific conventions that supplement this specification, such as a recurring document type or a naming convention within a particular directory. It can also record explicit exceptions that modify, override, or waive a rule of this specification for the project.
-
-When present, `CUSTOMIZE.md` is the first reference for applying conventions and navigating the Project Atlas. Where an exception conflicts with this specification, it takes precedence within that scope. If `CUSTOMIZE.md` is absent or empty, this specification applies as written.
+The timestamps reflect edits to the idea itself, independently of when the file is committed, moved, or merged. AI agents should follow [Maintaining the Scratchpad](#maintaining-the-scratchpad).
 
 ## Cross-references
 
-Documents anywhere in the Project Atlas, including `CUSTOMIZE.md`, may reference one another to clarify relationships, provide context, or avoid duplication.
+Any Atlas document may link to any other, within or across sections, to clarify relationships, provide context, or avoid duplication. This includes Work Log entries, Scratchpad notes, and `CUSTOMIZE.md`.
 
 Cross-references may connect:
 
@@ -469,14 +479,22 @@ Cross-references may connect:
 - Different Application Design perspectives, such as a UI document referring to an authentication mechanism in the Internals.
 - Development Plan phases to the Application Design documents that define the functionality being developed.
 - Application Design documents to the Development Plan phases relevant to their realization.
+- Project Conventions to the development phases in which those conventions apply.
 - Work Log entries to relevant phases, designs, conventions, or other log entries.
 - Scratchpad notes to related designs, phases, conventions, or alternatives. A reference to a proposal does not imply its adoption.
-- Project Conventions to the development phases in which those conventions apply.
 - Exceptions in `CUSTOMIZE.md` to examples of their application in the Atlas.
 
 Cross-references to other Project Atlas documents use descriptive Markdown links with relative paths. Links should identify the referenced subject clearly and remain valid when the Project Atlas is accessed from another environment.
 
 Cross-references supplement the hierarchical structure without changing the responsibility of the linked documents or the execution order of the Development Plan.
+
+## Project-specific customizations and exceptions
+
+The optional `project-atlas/CUSTOMIZE.md` document defines customizations and exceptions for the Project Atlas itself. [Project Conventions](#project-conventions) govern the software project documented by the Atlas.
+
+Customizations and exceptions may apply to any part of the Atlas, including relationships across sections. The file can document additions such as a recurring document type, a naming convention within a particular directory, or a requirement to link related documents. It can also record explicit exceptions that modify, override, or waive a rule of this specification for the project.
+
+When present, `CUSTOMIZE.md` is the first reference for applying conventions and navigating the Project Atlas. Where an exception conflicts with this specification, it takes precedence within that scope. If `CUSTOMIZE.md` is absent or empty, this specification applies as written.
 
 ## Navigation guide
 
@@ -491,9 +509,10 @@ The appropriate entry point depends on the information being sought:
 | What a phase covers, what it limits or excludes, and which decisions it defers until execution | Its numbered entry and relevant enclosing overviews |
 | General context for a composite development phase | Its `00-overview.md`, if present |
 | How a design element relates to its planned realization | The relevant Application Design documents and Development Plan phases together |
-| What changed in the project or repository and how to recover the context | `work-log/`, following the [branch paths and timestamps](#lookup) |
-| Where to find exploratory notes, drafts, and unresolved questions | `_scratchpad/`, when present |
 | How source code, resources, configuration, build, and debugging files are organized, named, and formatted | `project-conventions/`, when present |
+| What changed in the project or repository and how to recover the context | `work-log/`, following the [branch paths and timestamps](#lookup) |
+| Where to find exploratory material and when an idea was created or revised | [Idea timestamps](#idea-timestamps) in `_scratchpad/` Markdown documents, when present |
+| How documents in different sections relate to one another | [Cross-references](#cross-references) in the relevant documents |
 | Which customizations and exceptions apply to the Atlas itself | `CUSTOMIZE.md`, when present |
 
 For an unfamiliar project, the starting point is `CUSTOMIZE.md` when present, followed by the Application Design's Overview. The Development Plan and the relevant design perspectives provide further context according to the task.
@@ -507,8 +526,6 @@ The Project Atlas provides the descriptive and design context needed to interpre
 If present, consult `CUSTOMIZE.md` before applying the conventions or navigating the Project Atlas.
 
 When investigating a specific subject, navigate the corresponding directory hierarchy by its descriptive names and follow relevant cross-references. There is no requirement to read the entire Project Atlas sequentially unless the task calls for a comprehensive understanding of the project.
-
-Treat [Scratchpad](#scratchpad) material as exploratory. Do not infer approval or authorization from its presence or from links to it. Preserve notes unless the user authorizes their removal. Neither age nor the leading underscore makes them disposable.
 
 ### Applying project conventions
 
@@ -548,7 +565,7 @@ Update the [Status section](#status-sections) of each affected terminal phase do
 
 ### Recording completed requests
 
-Apply the [entry criteria](#what-qualifies-for-an-entry) to the actual outcome of each request. Skip the entry entirely if nothing qualifies. For a request combining changes with checks, record only the changes. Do not add entries for routine commits or pushes of work already recorded.
+Apply the [entry criteria](#what-qualifies-for-an-entry) to the actual outcome of each request. Skip the entry entirely if nothing qualifies. Exclude Scratchpad edits and Git operations performed solely to integrate them, even when the same request includes other work. Record only the qualifying changes. Do not add entries for routine commits or pushes of work already recorded.
 
 Automatically create one Markdown entry for each qualifying unit of work in the [Work Log](#work-log). Follow the [branch hierarchy](#branch-hierarchy) and [filename conventions](#log-entry-filenames). Use the instant the change was completed for the UTC timestamp and include the system's local time and offset for that same instant.
 
@@ -557,6 +574,20 @@ Follow the [log entry content rules](#log-entry-content). Briefly summarize only
 Follow the [maintenance and retention rules](#maintenance-and-retention). Preserve the content of existing entries. Amend an entry only to add omitted work from the unit of work it originally recorded. Record work performed later in a new entry and keep descriptions of planned work in the Development Plan.
 
 For a login screen redesign, an entry could say, “Moved the email and password fields into a single column and added a visible label above each field.”
+
+### Maintaining the Scratchpad
+
+Treat [Scratchpad](#scratchpad) material as exploratory. Do not infer approval or authorization from its presence or from links to it. Preserve notes unless the user authorizes their removal. Neither age nor the leading underscore makes them disposable.
+
+Add a [creation timestamp](#idea-timestamps) to each new idea. When revising an idea, preserve its creation time and set its latest revision time. Leave the timestamps of other ideas in the same file unchanged. If an older note has no reliable creation time, leave it unknown. Do not use the time of a file move, commit, or merge as a substitute.
+
+When practical, propose a separate commit for Scratchpad changes, preferably on a dedicated branch based on the project's main branch. Discuss the changes with the user first. Confirm which notes are final for this update and whether the user wants to integrate them immediately. Finalizing the wording of a note does not authorize implementation of the idea.
+
+Do not start this workflow automatically. Identify the actual main branch and current working branch, explain the proposed sequence, and obtain the user's approval for the Git operations before proceeding.
+
+1. Isolate the agreed Scratchpad changes from unrelated work and commit them separately on the agreed branch.
+2. Integrate the update into the main branch as soon as the notes are finalized, following the [main branch publication rules](#publishing-to-the-main-branch).
+3. Once integration is confirmed, rebase the current work onto the updated main branch if the user approved that step. If this would rewrite published commits, stop and discuss the consequences and alternatives with the user before proceeding.
 
 ### Preparing main branch commits
 
