@@ -22,6 +22,16 @@ The Project Atlas is a structured, continuously maintained body of knowledge abo
 
 The Atlas serves a distinct purpose alongside source code documentation, generated API references, and public documentation websites. It complements these resources by providing project context independently of the source code.
 
+## Terminology
+
+The following conventions apply throughout this specification and in discussions about the Project Atlas.
+
+| Term | Usual meaning |
+| --- | --- |
+| Project Atlas specification | The rules and conventions defined in this Markdown document (`index.md`). |
+| Project Atlas or Atlas | The documentation maintained for the project at hand in `project-atlas/`. Depending on the context, the name may also refer to the specification itself. |
+| Main branch | The primary branch of a Git repository, whatever its name. The branch name `main` in examples is illustrative. |
+
 ## Root structure
 
 The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three required directories and may also contain `project-conventions/`, `_scratchpad/`, and `CUSTOMIZE.md`.
@@ -424,7 +434,7 @@ Projects that need the Work Log to persist across clones, merges, and squashes m
 
 ### Publishing to the main branch
 
-Before a commit is pushed to the project's main branch, regardless of its name, its `work-log/` snapshot should contain only entries documenting the work that produced the changes introduced by that commit. Entries already published in earlier commits on the main branch should be removed from the outgoing snapshot. Earlier commits retain their original entries. The main branch snapshot for an update devoted solely to the Scratchpad therefore contains no Work Log entries.
+Before a commit is pushed to the project's [main branch](#terminology), its `work-log/` snapshot should contain only entries documenting the work that produced the changes introduced by that commit. Entries already published in earlier commits on the main branch should be removed from the outgoing snapshot. Earlier commits retain their original entries. The main branch snapshot for an update devoted solely to the Scratchpad therefore contains no Work Log entries.
 
 This rule applies separately to each main branch commit, including when several are pushed together. Relevance depends on the work that contributed to the result, regardless of the source branches, original commit boundaries, or method of integration. Prior publication on a different branch alone does not disqualify an entry.
 
@@ -522,6 +532,8 @@ The Project Atlas provides the descriptive and design context needed to interpre
 ## Instructions for AI agents
 
 ### Using the Project Atlas
+
+Use the [terminology](#terminology) and the context of the request to distinguish between the specification and the project's own Atlas. If the distinction matters and the intended meaning remains unclear, ask the user which one they mean before proceeding.
 
 If present, consult `CUSTOMIZE.md` before applying the conventions or navigating the Project Atlas.
 
