@@ -438,28 +438,6 @@ Cross-references to other Project Atlas documents use descriptive Markdown links
 
 Cross-references supplement the hierarchical structure without changing the responsibility of the linked documents or the execution order of the Development Plan.
 
-## Navigation guide
-
-The appropriate entry point depends on the information being sought:
-
-| Information needed | Entry point |
-| --- | --- |
-| What the application offers, which problems it solves, and what prospective users can expect | `application-design/overview/` |
-| What users see, how they interact with the interface, and what observable responses occur | `application-design/ui/` |
-| How the system receives and responds to inputs or events, manages data, and communicates | `application-design/internals/` |
-| What work is planned and in what order | Numbered entries in `development-plan/` |
-| What a phase covers, what it limits or excludes, and which decisions it defers until execution | Its numbered entry and relevant enclosing overviews |
-| Which possibilities are under consideration outside the numbered plan | `development-plan/ideas/`, when present |
-| General context for a composite development phase | Its `00-overview.md`, if present |
-| How a design element relates to its planned realization | The relevant Application Design documents and Development Plan phases together |
-| What changed in the project or repository and how to recover the context | `work-log/`, following the relevant historical branch paths and timestamps |
-| How source code, resources, configuration, build, and debugging files are organized, named, and formatted | `project-conventions/`, when present |
-| Which customizations and exceptions apply to the Atlas itself | `CUSTOMIZE.md`, when present |
-
-The Application Design's Overview is the starting point for an unfamiliar project. The Development Plan and the relevant design perspectives provide further context according to the task.
-
-The Project Atlas provides the descriptive and design context needed to interpret the project. Source code and other available implementation evidence establish which design elements are operational and how they behave.
-
 ## Project Conventions
 
 The optional `project-conventions/` directory defines the rules that govern the organization, naming, formatting, and contents of the files used to build and maintain the project. These rules apply both across files and within individual files.
@@ -493,6 +471,28 @@ The optional `project-atlas/CUSTOMIZE.md` document defines customizations and ex
 The file can be used to document additions and project-specific conventions that supplement this specification, such as a recurring document type or a naming convention within a particular directory. It can also record explicit exceptions that modify, override, or waive a rule of this specification for the project.
 
 When present, `CUSTOMIZE.md` is the first reference for applying conventions and navigating the Project Atlas. Where an exception conflicts with this specification, it takes precedence within that scope. If `CUSTOMIZE.md` is absent or empty, this specification applies as written.
+
+## Navigation guide
+
+The appropriate entry point depends on the information being sought:
+
+| Information needed | Entry point |
+| --- | --- |
+| What the application offers, which problems it solves, and what prospective users can expect | `application-design/overview/` |
+| What users see, how they interact with the interface, and what observable responses occur | `application-design/ui/` |
+| How the system receives and responds to inputs or events, manages data, and communicates | `application-design/internals/` |
+| What work is planned and in what order | Numbered entries in `development-plan/` |
+| What a phase covers, what it limits or excludes, and which decisions it defers until execution | Its numbered entry and relevant enclosing overviews |
+| Which possibilities are under consideration outside the numbered plan | `development-plan/ideas/`, when present |
+| General context for a composite development phase | Its `00-overview.md`, if present |
+| How a design element relates to its planned realization | The relevant Application Design documents and Development Plan phases together |
+| What changed in the project or repository and how to recover the context | `work-log/`, following the relevant historical branch paths and timestamps |
+| How source code, resources, configuration, build, and debugging files are organized, named, and formatted | `project-conventions/`, when present |
+| Which customizations and exceptions apply to the Atlas itself | `CUSTOMIZE.md`, when present |
+
+The Application Design's Overview is the starting point for an unfamiliar project. The Development Plan and the relevant design perspectives provide further context according to the task.
+
+The Project Atlas provides the descriptive and design context needed to interpret the project. Source code and other available implementation evidence establish which design elements are operational and how they behave.
 
 ## Instructions for AI agents
 
