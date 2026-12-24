@@ -10,8 +10,8 @@ The [structural specification](index.md) defines the following directories under
 - `project-atlas/application-design/ui/` — What the user experiences.
 - `project-atlas/application-design/internals/` — How the system operates.
 - `project-atlas/development-plan/` — Numbered development phases and subphases defining the order, scope, and constraints of planned work.
-- `project-atlas/development-plan/ideas/` (optional) — Freely organized notes, alternatives, and possibilities outside the planned sequence.
 - `project-atlas/work-log/` — Changes to the project or its repository, organized by historical branch contexts and timestamps.
+- `project-atlas/_scratchpad/` (optional) — Freely organized notes, drafts, open questions, and alternatives about any aspect of the project.
 - `project-atlas/project-conventions/` (optional) — Rules for organizing, naming, and formatting source code, resources, and other project files.
 
 ## Recommended Usage

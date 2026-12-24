@@ -10,7 +10,7 @@ When a rule or procedure applies specifically to AI agents, refer to them in the
 
 Write instructions for AI agents as direct imperatives. For example, write “Prefix phase entries with two-digit sequential numbers.” Keep the two styles separate by placing all instructions addressed to AI agents within [Instructions for AI agents](index.md#instructions-for-ai-agents).
 
-Prefer editing the Project Atlas specification in the Project Atlas repository or a clone of it (even as a submodule). When Project Atlas serves as another project's documentation framework, use [`CUSTOMIZE.md`](index.md#project-specific-customizations-and-exceptions) for that project's changes to the Atlas itself.
+Prefer editing the Project Atlas specification in the Project Atlas repository or a clone of it (even as a submodule). When Project Atlas serves as another project's documentation framework, use [`CUSTOMIZE.md`](index.md#project-specific-customizations-and-exceptions) for that project's specific changes to the Atlas itself.
 
 ## SVG diagrams
 
