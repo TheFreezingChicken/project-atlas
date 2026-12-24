@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="736" viewBox="0 0 400 736" role="img" aria-labelledby="title description">
   <title id="title">Development Plan with three numbered phases for user interface, backend, and online connectivity, alongside unnumbered ideas</title>
   <desc id="description">development-plan/
-├── 00-overview.md
 ├── 01-user-interface/
 │   ├── 00-overview.md
 │   ├── 01-application-layout.md
@@ -10,18 +9,19 @@
 │   ├── 01-data-models.md
 │   └── 02-business-logic.md
 ├── 03-online-connectivity/
-│   ├── 00-overview.md
 │   ├── 01-remote-services/
 │   │   ├── 01-api-integration.md
 │   │   └── 02-data-exchange.md
-│   └── 02-synchronization/
-│       ├── 01-local-remote-sync.md
-│       └── 02-conflict-resolution.md
-└── ideas/
-    ├── collaboration/
-    │   ├── real-time-editing.md
-    │   └── shared-workspaces.md
-    └── miscellaneous.md</desc>
+│   ├── 02-synchronization/
+│   │   ├── 01-local-remote-sync.md
+│   │   └── 02-conflict-resolution.md
+│   └── 00-overview.md
+├── ideas/
+│   ├── collaboration/
+│   │   ├── real-time-editing.md
+│   │   └── shared-workspaces.md
+│   └── miscellaneous.md
+└── 00-overview.md</desc>
   <style>
     .panel { fill: #f8fafd; stroke: #dae2ed }
     .guides { stroke: #adc0d6 }
@@ -57,101 +57,101 @@
   </defs>
   <rect class="panel" x=".5" y=".5" width="399" height="735" rx="14"/>
   <g class="guides" fill="none" stroke-width="1.5" stroke-linecap="round">
-    <path d="M32 46V570 M32 58q0 6 6 6h10 M32 90q0 6 6 6h10 M32 218q0 6 6 6h10 M32 314q0 6 6 6h10 M32 570q0 6 6 6h10"/>
-    <path d="M64 110V186 M64 122q0 6 6 6h10 M64 154q0 6 6 6h10 M64 186q0 6 6 6h10"/>
-    <path d="M64 238V282 M64 250q0 6 6 6h10 M64 282q0 6 6 6h10"/>
-    <path d="M64 334V474 M64 346q0 6 6 6h10 M64 378q0 6 6 6h10 M64 474q0 6 6 6h10"/>
-    <path d="M96 398V442 M96 410q0 6 6 6h10 M96 442q0 6 6 6h10"/>
-    <path d="M96 494V538 M96 506q0 6 6 6h10 M96 538q0 6 6 6h10"/>
-    <path d="M64 590V698 M64 602q0 6 6 6h10 M64 698q0 6 6 6h10"/>
-    <path d="M96 622V666 M96 634q0 6 6 6h10 M96 666q0 6 6 6h10"/>
+    <path d="M32 46V698 M32 58q0 6 6 6h10 M32 186q0 6 6 6h10 M32 282q0 6 6 6h10 M32 538q0 6 6 6h10 M32 698q0 6 6 6h10"/>
+    <path d="M64 78V154 M64 90q0 6 6 6h10 M64 122q0 6 6 6h10 M64 154q0 6 6 6h10"/>
+    <path d="M64 206V250 M64 218q0 6 6 6h10 M64 250q0 6 6 6h10"/>
+    <path d="M64 302V506 M64 314q0 6 6 6h10 M64 410q0 6 6 6h10 M64 506q0 6 6 6h10"/>
+    <path d="M96 334V378 M96 346q0 6 6 6h10 M96 378q0 6 6 6h10"/>
+    <path d="M96 430V474 M96 442q0 6 6 6h10 M96 474q0 6 6 6h10"/>
+    <path d="M64 558V666 M64 570q0 6 6 6h10 M64 666q0 6 6 6h10"/>
+    <path d="M96 590V634 M96 602q0 6 6 6h10 M96 634q0 6 6 6h10"/>
   </g>
   <g transform="translate(20 20)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">development-plan/</text>
   </g>
   <g transform="translate(52 52)">
-    <use xlink:href="#file"/>
-    <text x="34" y="17">00-overview.md</text>
-  </g>
-  <g transform="translate(52 84)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">01-user-interface/</text>
   </g>
-  <g transform="translate(84 116)">
+  <g transform="translate(84 84)">
     <use xlink:href="#file"/>
     <text x="34" y="17">00-overview.md</text>
   </g>
-  <g transform="translate(84 148)">
+  <g transform="translate(84 116)">
     <use xlink:href="#file"/>
     <text x="34" y="17">01-application-layout.md</text>
   </g>
-  <g transform="translate(84 180)">
+  <g transform="translate(84 148)">
     <use xlink:href="#file"/>
     <text x="34" y="17">02-navigation.md</text>
   </g>
-  <g transform="translate(52 212)">
+  <g transform="translate(52 180)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">02-backend/</text>
   </g>
-  <g transform="translate(84 244)">
+  <g transform="translate(84 212)">
     <use xlink:href="#file"/>
     <text x="34" y="17">01-data-models.md</text>
   </g>
-  <g transform="translate(84 276)">
+  <g transform="translate(84 244)">
     <use xlink:href="#file"/>
     <text x="34" y="17">02-business-logic.md</text>
   </g>
-  <g transform="translate(52 308)">
+  <g transform="translate(52 276)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">03-online-connectivity/</text>
   </g>
-  <g transform="translate(84 340)">
-    <use xlink:href="#file"/>
-    <text x="34" y="17">00-overview.md</text>
-  </g>
-  <g transform="translate(84 372)">
+  <g transform="translate(84 308)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">01-remote-services/</text>
   </g>
-  <g transform="translate(116 404)">
+  <g transform="translate(116 340)">
     <use xlink:href="#file"/>
     <text x="34" y="17">01-api-integration.md</text>
   </g>
-  <g transform="translate(116 436)">
+  <g transform="translate(116 372)">
     <use xlink:href="#file"/>
     <text x="34" y="17">02-data-exchange.md</text>
   </g>
-  <g transform="translate(84 468)">
+  <g transform="translate(84 404)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">02-synchronization/</text>
   </g>
-  <g transform="translate(116 500)">
+  <g transform="translate(116 436)">
     <use xlink:href="#file"/>
     <text x="34" y="17">01-local-remote-sync.md</text>
   </g>
-  <g transform="translate(116 532)">
+  <g transform="translate(116 468)">
     <use xlink:href="#file"/>
     <text x="34" y="17">02-conflict-resolution.md</text>
   </g>
-  <g transform="translate(52 564)">
+  <g transform="translate(84 500)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">00-overview.md</text>
+  </g>
+  <g transform="translate(52 532)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">ideas/</text>
   </g>
-  <g transform="translate(84 596)">
+  <g transform="translate(84 564)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">collaboration/</text>
   </g>
-  <g transform="translate(116 628)">
+  <g transform="translate(116 596)">
     <use xlink:href="#file"/>
     <text x="34" y="17">real-time-editing.md</text>
   </g>
-  <g transform="translate(116 660)">
+  <g transform="translate(116 628)">
     <use xlink:href="#file"/>
     <text x="34" y="17">shared-workspaces.md</text>
   </g>
-  <g transform="translate(84 692)">
+  <g transform="translate(84 660)">
     <use xlink:href="#file"/>
     <text x="34" y="17">miscellaneous.md</text>
+  </g>
+  <g transform="translate(52 692)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">00-overview.md</text>
   </g>
 </svg>

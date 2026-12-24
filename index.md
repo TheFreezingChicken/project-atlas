@@ -26,7 +26,7 @@ The Atlas serves a distinct purpose alongside source code documentation, generat
 
 The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three required directories and may also contain `project-conventions/` and `CUSTOMIZE.md`.
 
-![Project Atlas root with optional CUSTOMIZE.md, Application Design, Development Plan with optional Ideas, optional Project Conventions, and Work Log](assets/svg/project-atlas.svg)
+![Project Atlas root with Application Design, Development Plan with optional Ideas, optional Project Conventions, Work Log, and optional CUSTOMIZE.md](assets/svg/project-atlas.svg)
 
 | Directory | Purpose |
 | --- | --- |
@@ -139,7 +139,7 @@ UI directories commonly represent logical groupings that users recognize as cohe
 
 For example, the following hierarchy places a screen, an editing environment, a navigation area, a workflow, and shared components alongside one another.
 
-![UI organized by editor and toolbar, home screen, onboarding, settings, and shared components](assets/svg/ui.svg)
+![UI organized by editor and toolbar, onboarding, settings, shared components, and the home screen](assets/svg/ui.svg)
 
 The hierarchy need not mirror navigation routes, the component tree, or the source code layout. [Cross-references](#cross-references) connect descriptions across branches and levels of abstraction. For example, both `editor/toolbar/formatting.md` and `settings/appearance.md` may link to `shared/color-picker.md`. Each describes where the picker appears and what the selection affects, while the shared document describes the picker itself.
 
@@ -460,7 +460,7 @@ Appropriate subjects include:
 
 For example, a project may document only its source code and resource conventions.
 
-![Project Conventions with resources.md and a source-code directory containing documentation.md and formatting.md](assets/svg/project-conventions.svg)
+![Project Conventions with a source-code directory containing documentation.md and formatting.md, alongside resources.md](assets/svg/project-conventions.svg)
 
 Where the directory is absent or leaves a subject uncovered, common conventions for the project type, language, platform, and framework apply. Consistent local practice can guide the choice among applicable conventions. AI agents should follow [Applying project conventions](#applying-project-conventions).
 

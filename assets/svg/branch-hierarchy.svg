@@ -2,13 +2,13 @@
   <title id="title">Work Log from main through feature~authentication, login, and codex~fix-validation, each with a timestamped entry</title>
   <desc id="description">work-log/
 └── main/
-    ├── 2026_12_06, 09_00_00Z (+01_00 = 10_00_00), set up project.md
-    └── feature~authentication/
-        ├── 2026_12_06, 10_00_00Z (+01_00 = 11_00_00), add authentication.md
-        └── login/
-            ├── 2026_12_06, 11_00_00Z (+01_00 = 12_00_00), build login screen.md
-            └── codex~fix-validation/
-                └── 2026_12_06, 12_00_00Z (+01_00 = 13_00_00), fix login validation.md</desc>
+    ├── feature~authentication/
+    │   ├── login/
+    │   │   ├── codex~fix-validation/
+    │   │   │   └── 2026_12_06, 12_00_00Z (+01_00 = 13_00_00), fix login validation.md
+    │   │   └── 2026_12_06, 11_00_00Z (+01_00 = 12_00_00), build login screen.md
+    │   └── 2026_12_06, 10_00_00Z (+01_00 = 11_00_00), add authentication.md
+    └── 2026_12_06, 09_00_00Z (+01_00 = 10_00_00), set up project.md</desc>
   <style>
     .panel { fill: #f8fafd; stroke: #dae2ed }
     .guides { stroke: #adc0d6 }
@@ -45,10 +45,10 @@
   <rect class="panel" x=".5" y=".5" width="728" height="319" rx="14"/>
   <g class="guides" fill="none" stroke-width="1.5" stroke-linecap="round">
     <path d="M32 46V58 M32 58q0 6 6 6h4"/>
-    <path d="M58 78V122 M58 90q0 6 6 6h4 M58 122q0 6 6 6h4"/>
-    <path d="M84 142V186 M84 154q0 6 6 6h4 M84 186q0 6 6 6h4"/>
-    <path d="M110 206V250 M110 218q0 6 6 6h4 M110 250q0 6 6 6h4"/>
-    <path d="M136 270V282 M136 282q0 6 6 6h4"/>
+    <path d="M58 78V282 M58 90q0 6 6 6h4 M58 282q0 6 6 6h4"/>
+    <path d="M84 110V250 M84 122q0 6 6 6h4 M84 250q0 6 6 6h4"/>
+    <path d="M110 142V218 M110 154q0 6 6 6h4 M110 218q0 6 6 6h4"/>
+    <path d="M136 174V186 M136 186q0 6 6 6h4"/>
   </g>
   <g transform="translate(20 20)">
     <use xlink:href="#folder"/>
@@ -59,31 +59,31 @@
     <text class="directory" x="34" y="16">main/</text>
   </g>
   <g transform="translate(72 84)">
-    <use xlink:href="#file"/>
-    <text x="34" y="16">2026_12_06, 09_00_00Z (+01_00 = 10_00_00), set up project.md</text>
-  </g>
-  <g transform="translate(72 116)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="16">feature~authentication/</text>
   </g>
-  <g transform="translate(98 148)">
-    <use xlink:href="#file"/>
-    <text x="34" y="16">2026_12_06, 10_00_00Z (+01_00 = 11_00_00), add authentication.md</text>
-  </g>
-  <g transform="translate(98 180)">
+  <g transform="translate(98 116)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="16">login/</text>
+  </g>
+  <g transform="translate(124 148)">
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="16">codex~fix-validation/</text>
+  </g>
+  <g transform="translate(150 180)">
+    <use xlink:href="#file"/>
+    <text x="34" y="16">2026_12_06, 12_00_00Z (+01_00 = 13_00_00), fix login validation.md</text>
   </g>
   <g transform="translate(124 212)">
     <use xlink:href="#file"/>
     <text x="34" y="16">2026_12_06, 11_00_00Z (+01_00 = 12_00_00), build login screen.md</text>
   </g>
-  <g transform="translate(124 244)">
-    <use xlink:href="#folder"/>
-    <text class="directory" x="34" y="16">codex~fix-validation/</text>
-  </g>
-  <g transform="translate(150 276)">
+  <g transform="translate(98 244)">
     <use xlink:href="#file"/>
-    <text x="34" y="16">2026_12_06, 12_00_00Z (+01_00 = 13_00_00), fix login validation.md</text>
+    <text x="34" y="16">2026_12_06, 10_00_00Z (+01_00 = 11_00_00), add authentication.md</text>
+  </g>
+  <g transform="translate(72 276)">
+    <use xlink:href="#file"/>
+    <text x="34" y="16">2026_12_06, 09_00_00Z (+01_00 = 10_00_00), set up project.md</text>
   </g>
 </svg>

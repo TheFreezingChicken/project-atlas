@@ -14,6 +14,6 @@ Prefer editing the Project Atlas specification in the Project Atlas repository o
 
 ## SVG diagrams
 
-Sort sibling names lexicographically at every level in `assets/svg/`, independently of the order in which the specification explains them. Compare file and directory names together, case-sensitively, excluding trailing slashes and optional labels. Keep each subtree with its parent.
+In `assets/svg/`, display directories before files at every hierarchy level. Sort each group lexicographically, ignoring case, independently of the specification's presentation order. Exclude trailing slashes and optional labels from comparisons. Keep each subtree with its parent.
 
 Keep the visible rows, branch connectors, SVG titles and descriptions, and Markdown alternative text consistent with the sorted hierarchy.
