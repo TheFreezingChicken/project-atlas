@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="359" height="512" viewBox="0 0 359 512" role="img" aria-labelledby="title description">
-  <title id="title">UI organized by editor and toolbar, onboarding, settings, shared components, and the home screen</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="359" height="544" viewBox="0 0 359 544" role="img" aria-labelledby="title description">
+  <title id="title">UI with editor tools, three mandatory onboarding screens in sequence, settings, shared components, and the home screen</title>
   <desc id="description">ui/
 ├── editor/
 │   ├── toolbar/
@@ -7,8 +7,9 @@
 │   │   └── insertion.md
 │   └── canvas.md
 ├── onboarding/
-│   ├── initial-configuration.md
-│   └── welcome.md
+│   ├── 01-welcome.md
+│   ├── 02-setup.md
+│   └── 03-confirmation.md
 ├── settings/
 │   ├── account.md
 │   └── appearance.md
@@ -48,14 +49,14 @@
       <path d="M5.5 17v-4l2.7 3 2.7-3v4m4.8-4v4m-2-2 2 2 2-2" stroke="white" fill="none" stroke-width="1.4" stroke-linecap="round"/>
     </g>
   </defs>
-  <rect class="panel" x=".5" y=".5" width="358" height="511" rx="14"/>
+  <rect class="panel" x=".5" y=".5" width="358" height="543" rx="14"/>
   <g class="guides" fill="none" stroke-width="1.5" stroke-linecap="round">
-    <path d="M32 46V474 M32 58q0 6 6 6h10 M32 218q0 6 6 6h10 M32 314q0 6 6 6h10 M32 410q0 6 6 6h10 M32 474q0 6 6 6h10"/>
+    <path d="M32 46V506 M32 58q0 6 6 6h10 M32 218q0 6 6 6h10 M32 346q0 6 6 6h10 M32 442q0 6 6 6h10 M32 506q0 6 6 6h10"/>
     <path d="M64 78V186 M64 90q0 6 6 6h10 M64 186q0 6 6 6h10"/>
     <path d="M96 110V154 M96 122q0 6 6 6h10 M96 154q0 6 6 6h10"/>
-    <path d="M64 238V282 M64 250q0 6 6 6h10 M64 282q0 6 6 6h10"/>
-    <path d="M64 334V378 M64 346q0 6 6 6h10 M64 378q0 6 6 6h10"/>
-    <path d="M64 430V442 M64 442q0 6 6 6h10"/>
+    <path d="M64 238V314 M64 250q0 6 6 6h10 M64 282q0 6 6 6h10 M64 314q0 6 6 6h10"/>
+    <path d="M64 366V410 M64 378q0 6 6 6h10 M64 410q0 6 6 6h10"/>
+    <path d="M64 462V474 M64 474q0 6 6 6h10"/>
   </g>
   <g transform="translate(20 20)">
     <use xlink:href="#folder"/>
@@ -87,33 +88,37 @@
   </g>
   <g transform="translate(84 244)">
     <use xlink:href="#file"/>
-    <text x="34" y="17">initial-configuration.md</text>
+    <text x="34" y="17">01-welcome.md</text>
   </g>
   <g transform="translate(84 276)">
     <use xlink:href="#file"/>
-    <text x="34" y="17">welcome.md</text>
+    <text x="34" y="17">02-setup.md</text>
   </g>
-  <g transform="translate(52 308)">
+  <g transform="translate(84 308)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">03-confirmation.md</text>
+  </g>
+  <g transform="translate(52 340)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">settings/</text>
   </g>
-  <g transform="translate(84 340)">
+  <g transform="translate(84 372)">
     <use xlink:href="#file"/>
     <text x="34" y="17">account.md</text>
   </g>
-  <g transform="translate(84 372)">
+  <g transform="translate(84 404)">
     <use xlink:href="#file"/>
     <text x="34" y="17">appearance.md</text>
   </g>
-  <g transform="translate(52 404)">
+  <g transform="translate(52 436)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">shared/</text>
   </g>
-  <g transform="translate(84 436)">
+  <g transform="translate(84 468)">
     <use xlink:href="#file"/>
     <text x="34" y="17">color-picker.md</text>
   </g>
-  <g transform="translate(52 468)">
+  <g transform="translate(52 500)">
     <use xlink:href="#file"/>
     <text x="34" y="17">home.md</text>
   </g>

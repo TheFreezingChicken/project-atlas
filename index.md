@@ -48,23 +48,29 @@ The Project Atlas is located in the `project-atlas/` directory at the root of th
 
 The directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents generally describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially within the Application Design.
 
-Directory and file names use descriptive English names in `kebab-case`. The Development Plan adds numeric prefixes, and the Work Log defines its own branch paths and entry filenames. The leading underscore in [`_scratchpad/`](#scratchpad) is an explicit exception to `kebab-case` for that root directory alone.
+Directory and file names use descriptive English names in `kebab-case`. Numeric prefixes are optional for [fixed sequences in the Application Design](#fixed-sequences) and required for Development Plan phases. The Work Log defines its own branch paths and entry filenames. The leading underscore in [`_scratchpad/`](#scratchpad) is an explicit exception to `kebab-case` for that root directory alone.
 
 ## Application Design
 
 The `application-design/` directory describes the application from a design perspective: what it offers, how it appears, how it behaves, how its data and internal mechanisms are organized, and how its constituent parts relate to one another.
 
-The Application Design is organized by subject. Its hierarchy reflects the natural decomposition of the application into features, screens, functional areas, technical domains, and other relevant subjects.
+The Application Design is organized by subject. Its hierarchy reflects the natural decomposition of the application into features, screens, functional areas, navigation trees, technical domains, and other relevant subjects.
 
 ### Hierarchy and naming
 
-The Application Design uses descriptive, unnumbered directory and file names. Subdirectories and Markdown documents may coexist at the same level wherever this is appropriate for the subject being described. The order of sibling entries does not matter.
+The Application Design uses descriptive directory and file names, unnumbered by default. Subdirectories and Markdown documents may coexist at the same level wherever this is appropriate for the subject being described. Except for fixed sequences, the order of sibling entries carries no meaning.
 
 The default top-level structure consists of three directories:
 
 ![Application Design contains internals, overview, and ui](assets/svg/application-design.svg)
 
 Each directory describes a different perspective of the same application, as defined below. Its internal hierarchy groups related elements according to the logical abstractions appropriate to that perspective. Sibling directories may represent different kinds of abstractions, and the depth of each branch depends on the subject.
+
+#### Fixed sequences
+
+Across all three perspectives, sibling files or directories may carry sequential prefixes only when the application itself requires every step in the sequence to occur in the same order every time. If a step can be skipped, replaced, or reordered, the sequence remains unnumbered.
+
+When used, prefixes start at `01` and increase by one within the sequence. A hyphen separates the two-digit number from the descriptive name. The numbers describe the application's behavior and carry no implication about reading order, priority, or implementation order.
 
 ### Descriptive perspectives
 
@@ -150,7 +156,9 @@ UI directories commonly represent logical groupings that users recognize as cohe
 
 For example, the following hierarchy places a screen, an editing environment, a navigation area, a workflow, and shared components alongside one another.
 
-![UI organized by editor and toolbar, onboarding, settings, shared components, and the home screen](assets/svg/ui.svg)
+![UI with editor tools, three mandatory onboarding screens in sequence, settings, shared components, and the home screen](assets/svg/ui.svg)
+
+In this example, onboarding always proceeds from welcome to setup to confirmation. All three screens are mandatory, so their filenames may reflect that [fixed sequence](#fixed-sequences). If the application can bypass setup for users with saved preferences, the three filenames should remain unnumbered.
 
 The hierarchy need not mirror navigation routes, the component tree, or the source code layout. [Cross-references](#cross-references) connect descriptions across branches and levels of abstraction. For example, both `editor/toolbar/formatting.md` and `settings/appearance.md` may link to `shared/color-picker.md`. Each describes where the picker appears and what the selection affects, while the shared document describes the picker itself.
 
