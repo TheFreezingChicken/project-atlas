@@ -18,7 +18,7 @@ limitations under the License.
 
 ## Purpose
 
-The Project Atlas is a structured, continuously maintained body of knowledge about a software project. It covers what the application offers, how it is designed, how development is planned, which conventions govern the project's contents, what work has been carried out, and which questions and alternatives are under consideration.
+The Project Atlas is a structured, continuously maintained body of knowledge about a software project. It covers what the application offers, how it is designed, how development is planned, which conventions govern the project's contents, what work has been carried out, and what ideas and possibilities are being kept for future reference.
 
 The Atlas serves a distinct purpose alongside source code documentation, generated API references, and public documentation websites. It complements these resources by providing project context independently of the source code.
 
