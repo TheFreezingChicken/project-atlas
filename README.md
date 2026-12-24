@@ -9,18 +9,20 @@ The [structural specification](index.md) defines the following directories under
 - `project-atlas/application-design/overview/` — What the application offers.
 - `project-atlas/application-design/ui/` — What the user experiences.
 - `project-atlas/application-design/internals/` — How the system operates.
-- `project-atlas/project-conventions/` (optional) — Rules for organizing, naming, and formatting source code, resources, and other project files.
 - `project-atlas/development-plan/` — Numbered development phases and subphases defining the order, scope, and constraints of planned work.
 - `project-atlas/development-plan/ideas/` (optional) — Freely organized notes, alternatives, and possibilities outside the planned sequence.
 - `project-atlas/work-log/` — Changes to the project or its repository, organized by historical branch contexts and timestamps.
+- `project-atlas/project-conventions/` (optional) — Rules for organizing, naming, and formatting source code, resources, and other project files.
 
 ## Recommended Usage
 
 1. Fork this repository to maintain your own reusable version of the structural specification (optional).
 2. In each project that needs a Project Atlas, add this repository or your fork as a Git submodule to keep it linked to a shared version. 
 3. Tell your AI agents where to find `index.md` so they can read how the Project Atlas is organized and maintained.
-4. Create `project-atlas/CUSTOMIZE.md` to define project-specific customizations and exceptions to the Atlas specification (optional).
-5. Set up the Project Atlas based on the project's stage.
-   - **Existing project.** Ask your AI agent to analyze the project and populate the Atlas with what is already in place. Include any planned changes you already know about where relevant, and identify them as planned.
-   - **New project.** Before development begins, create the initial directory structure manually or ask your AI agent to generate it so the Atlas is ready for future work.
+4. Set up the Project Atlas based on the project's stage.
+   - **Existing project**
+   Ask your AI agent to analyze the project and populate the Atlas with what is already in place. Include any planned changes you already know about where relevant, and identify them as planned.
+   - **New project**
+   Before development begins, create the initial directory structure manually or ask your AI agent to generate it so the Atlas is ready for future work.
+5. Create `project-atlas/CUSTOMIZE.md` to define project-specific customizations and exceptions to the Atlas specification (optional).
 6. Have fun and build cool things! 😎

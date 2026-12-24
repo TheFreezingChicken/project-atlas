@@ -18,7 +18,7 @@ limitations under the License.
 
 ## Purpose
 
-The Project Atlas is a structured, continuously maintained body of knowledge about a software project. It covers what the application offers, how it is designed, which conventions govern the project's contents, how development is planned, which ideas are under consideration, and what work has been carried out.
+The Project Atlas is a structured, continuously maintained body of knowledge about a software project. It covers what the application offers, how it is designed, how development is planned, which ideas are under consideration, what work has been carried out, and which conventions govern the project's contents.
 
 The Atlas serves a distinct purpose alongside source code documentation, generated API references, and public documentation websites. It complements these resources by providing project context independently of the source code.
 
@@ -26,26 +26,18 @@ The Atlas serves a distinct purpose alongside source code documentation, generat
 
 The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three required directories and may also contain `project-conventions/` and `CUSTOMIZE.md`.
 
-![Project Atlas root with Application Design, optional Project Conventions, Development Plan with optional Ideas, Work Log, and optional CUSTOMIZE.md](assets/svg/project-atlas.svg)
+![Project Atlas root with Application Design, Development Plan with optional Ideas, Work Log, optional Project Conventions, and optional CUSTOMIZE.md](assets/svg/project-atlas.svg)
 
 | Directory | Purpose |
 | --- | --- |
-| `application-design/` | Describes the intended application, including its functionality, user interface, and internal technical design. |
-| `project-conventions/` | Defines the conventions governing source code, resources, and other project files. |
+| `application-design/` | Describes the currently intended application, including its functionality, user interface, and internal technical design. |
 | `development-plan/` | Defines the order, scope, and constraints of numbered development phases and subphases. The optional `ideas/` directory holds possibilities outside that sequence. |
 | `work-log/` | Records changes to the project or its repository in their historical branch contexts. |
+| `project-conventions/` | Defines the conventions governing source code, resources, and other project files. |
 
 The directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents generally describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially within the Application Design.
 
 Directory and file names use descriptive English names in `kebab-case`, subject to the numbering convention defined for the Development Plan and the branch-path and entry filename conventions defined for the Work Log.
-
-## Project-specific customizations and exceptions
-
-The optional `project-atlas/CUSTOMIZE.md` document defines customizations and exceptions for the Project Atlas itself. [Project Conventions](#project-conventions) govern the software project documented by the Atlas.
-
-The file can be used to document additions and project-specific conventions that supplement this specification, such as a recurring document type or a naming convention within a particular directory. It can also record explicit exceptions that modify, override, or waive a rule of this specification for the project.
-
-When present, `CUSTOMIZE.md` is the first reference for applying conventions and navigating the Project Atlas. Where an exception conflicts with this specification, it takes precedence within that scope. If `CUSTOMIZE.md` is absent or empty, this specification applies as written.
 
 ## Application Design
 
@@ -235,32 +227,6 @@ An unexplained gap in either direction often indicates that a proposal belongs i
 
 Where a phase calls for a temporary implementation, the temporary approach is described in the relevant Development Plan phase. The intended design defines the target for that work. The relevant Development Plan phases also provide context for design elements that are still pending.
 
-## Project Conventions
-
-The optional `project-conventions/` directory defines the rules that govern the organization, naming, formatting, and contents of the files used to build and maintain the project. These rules apply both across files and within individual files.
-
-Conventions are stated impersonally as requirements for the project, independently of when they were established or how consistently existing files follow them. For example, “Each module keeps its localized strings in a dedicated resources directory.” The requirement applies even if some modules still store strings elsewhere. Existing inconsistencies do not change the convention or establish exceptions.
-
-### Scope and organization
-
-The directory may cover as few or as many subjects as the project requires. Descriptive, unnumbered files and subdirectories may be freely combined by subject. No particular document, subdivision, or template is required.
-
-Appropriate subjects include:
-
-- Repository layout, division into modules and packages, internal module structure, dependency boundaries, and rules for creating files and modules.
-- Names of files, directories, and code elements.
-- Distribution of responsibilities across source files, classes, and functions, and the grouping and ordering of declarations within a file.
-- Code formatting, programming practices, comments, and documentation, including rules specific to a language, platform, or framework.
-- Placement and organization of resources, including images, icons, fonts, translations, and other assets.
-- Placement and organization of tests and generated files.
-- Organization and contents of configuration files, build scripts, debugging configurations, and files used by development tools.
-
-For example, a project may document only its source code and resource conventions.
-
-![Project Conventions with formatting and documentation under source-code, alongside resources.md](assets/svg/project-conventions.svg)
-
-Where the directory is absent or leaves a subject uncovered, common conventions for the project type, language, platform, and framework apply. Consistent local practice can guide the choice among applicable conventions. AI agents should follow [Applying project conventions](#applying-project-conventions).
-
 ## Development Plan
 
 The numbered entries in `development-plan/` define the intended order, scope, and constraints of development work. The sequence extends as far as implementation is reasonably anticipated, the objectives and boundaries of each phase are sufficiently clear, and its position in the sequence is meaningful. This planning horizon depends on the work rather than a fixed period of time. Later phases may be less detailed than imminent ones.
@@ -367,7 +333,7 @@ The `work-log/` directory preserves development context across tasks and session
 
 ### What qualifies for an entry
 
-A unit of work qualifies only if it changes the project's contents or structure, the repository's branch topology, or existing commit history. Project changes include edits to source code, resources, configuration, tests, and documentation, including the Application Design, Project Conventions, and Development Plan. Writing a log entry cannot itself justify an entry.
+A unit of work qualifies only if it changes the project's contents or structure, the repository's branch topology, or existing commit history. Project changes include edits to source code, resources, configuration, tests, and documentation, including the Application Design, Development Plan, and Project Conventions. Writing a log entry cannot itself justify an entry.
 
 Read-only inspections, status checks, verification runs, analysis, and discussions that leave the project and repository unchanged are excluded. For example, reviewing a design alone produces no entry. Revising the design document as a result of that review qualifies.
 
@@ -481,18 +447,52 @@ The appropriate entry point depends on the information being sought:
 | What the application offers, which problems it solves, and what prospective users can expect | `application-design/overview/` |
 | What users see, how they interact with the interface, and what observable responses occur | `application-design/ui/` |
 | How the system receives and responds to inputs or events, manages data, and communicates | `application-design/internals/` |
-| How source code, resources, configuration, build, and debugging files are organized, named, and formatted | `project-conventions/`, when present |
-| Which customizations and exceptions apply to the Atlas itself | `CUSTOMIZE.md`, when present |
 | What work is planned and in what order | Numbered entries in `development-plan/` |
 | What a phase covers, what it limits or excludes, and which decisions it defers until execution | Its numbered entry and relevant enclosing overviews |
 | Which possibilities are under consideration outside the numbered plan | `development-plan/ideas/`, when present |
 | General context for a composite development phase | Its `00-overview.md`, if present |
 | How a design element relates to its planned realization | The relevant Application Design documents and Development Plan phases together |
 | What changed in the project or repository and how to recover the context | `work-log/`, following the relevant historical branch paths and timestamps |
+| How source code, resources, configuration, build, and debugging files are organized, named, and formatted | `project-conventions/`, when present |
+| Which customizations and exceptions apply to the Atlas itself | `CUSTOMIZE.md`, when present |
 
 The Application Design's Overview is the starting point for an unfamiliar project. The Development Plan and the relevant design perspectives provide further context according to the task.
 
 The Project Atlas provides the descriptive and design context needed to interpret the project. Source code and other available implementation evidence establish which design elements are operational and how they behave.
+
+## Project Conventions
+
+The optional `project-conventions/` directory defines the rules that govern the organization, naming, formatting, and contents of the files used to build and maintain the project. These rules apply both across files and within individual files.
+
+Conventions are stated impersonally as requirements for the project, independently of when they were established or how consistently existing files follow them. For example, “Each module keeps its localized strings in a dedicated resources directory.” The requirement applies even if some modules still store strings elsewhere. Existing inconsistencies do not change the convention or establish exceptions.
+
+### Scope and organization
+
+The directory may cover as few or as many subjects as the project requires. Descriptive, unnumbered files and subdirectories may be freely combined by subject. No particular document, subdivision, or template is required.
+
+Appropriate subjects include:
+
+- Repository layout, division into modules and packages, internal module structure, dependency boundaries, and rules for creating files and modules.
+- Names of files, directories, and code elements.
+- Distribution of responsibilities across source files, classes, and functions, and the grouping and ordering of declarations within a file.
+- Code formatting, programming practices, comments, and documentation, including rules specific to a language, platform, or framework.
+- Placement and organization of resources, including images, icons, fonts, translations, and other assets.
+- Placement and organization of tests and generated files.
+- Organization and contents of configuration files, build scripts, debugging configurations, and files used by development tools.
+
+For example, a project may document only its source code and resource conventions.
+
+![Project Conventions with formatting and documentation under source-code, alongside resources.md](assets/svg/project-conventions.svg)
+
+Where the directory is absent or leaves a subject uncovered, common conventions for the project type, language, platform, and framework apply. Consistent local practice can guide the choice among applicable conventions. AI agents should follow [Applying project conventions](#applying-project-conventions).
+
+## Project-specific customizations and exceptions
+
+The optional `project-atlas/CUSTOMIZE.md` document defines customizations and exceptions for the Project Atlas itself. [Project Conventions](#project-conventions) govern the software project documented by the Atlas.
+
+The file can be used to document additions and project-specific conventions that supplement this specification, such as a recurring document type or a naming convention within a particular directory. It can also record explicit exceptions that modify, override, or waive a rule of this specification for the project.
+
+When present, `CUSTOMIZE.md` is the first reference for applying conventions and navigating the Project Atlas. Where an exception conflicts with this specification, it takes precedence within that scope. If `CUSTOMIZE.md` is absent or empty, this specification applies as written.
 
 ## Instructions for AI agents
 
