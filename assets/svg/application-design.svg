@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="280" height="160" viewBox="0 0 280 160" role="img" aria-labelledby="title description">
-  <title id="title">Application Design contains overview, ui, and internals</title>
+  <title id="title">Application Design contains internals, overview, and ui</title>
   <desc id="description">application-design/
+├── internals/
 ├── overview/
-├── ui/
-└── internals/</desc>
+└── ui/</desc>
   <style>
     .panel { fill: #f8fafd; stroke: #dae2ed }
     .guides { stroke: #adc0d6 }
@@ -41,14 +41,14 @@
   </g>
   <g transform="translate(52 52)">
     <use xlink:href="#folder"/>
-    <text class="directory" x="34" y="17">overview/</text>
+    <text class="directory" x="34" y="17">internals/</text>
   </g>
   <g transform="translate(52 84)">
     <use xlink:href="#folder"/>
-    <text class="directory" x="34" y="17">ui/</text>
+    <text class="directory" x="34" y="17">overview/</text>
   </g>
   <g transform="translate(52 116)">
     <use xlink:href="#folder"/>
-    <text class="directory" x="34" y="17">internals/</text>
+    <text class="directory" x="34" y="17">ui/</text>
   </g>
 </svg>

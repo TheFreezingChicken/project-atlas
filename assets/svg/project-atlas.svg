@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="379" height="352" viewBox="0 0 379 352" role="img" aria-labelledby="title description">
-  <title id="title">Project Atlas root with Application Design, Development Plan with optional Ideas, Work Log, optional Project Conventions, and optional CUSTOMIZE.md</title>
+  <title id="title">Project Atlas root with optional CUSTOMIZE.md, Application Design, Development Plan with optional Ideas, optional Project Conventions, and Work Log</title>
   <desc id="description">project-atlas/
+├── CUSTOMIZE.md (optional)
 ├── application-design/
+│   ├── internals/
 │   ├── overview/
-│   ├── ui/
-│   └── internals/
+│   └── ui/
 ├── development-plan/
 │   └── ideas/ (optional)
-├── work-log/
 ├── project-conventions/ (optional)
-└── CUSTOMIZE.md (optional)</desc>
+└── work-log/</desc>
   <style>
     .panel { fill: #f8fafd; stroke: #dae2ed }
     .guides { stroke: #adc0d6 }
@@ -45,43 +45,45 @@
   </defs>
   <rect class="panel" x=".5" y=".5" width="378" height="351" rx="14"/>
   <g class="guides" fill="none" stroke-width="1.5" stroke-linecap="round">
-    <path d="M32 46V314 M32 58q0 6 6 6h10 M32 186q0 6 6 6h10 M32 250q0 6 6 6h10 M32 282q0 6 6 6h10 M32 314q0 6 6 6h10"/>
-    <path d="M64 78V154 M64 90q0 6 6 6h10 M64 122q0 6 6 6h10 M64 154q0 6 6 6h10"/>
-    <path d="M64 206V218 M64 218q0 6 6 6h10"/>
+    <path d="M32 46V314 M32 58q0 6 6 6h10 M32 90q0 6 6 6h10 M32 218q0 6 6 6h10 M32 282q0 6 6 6h10 M32 314q0 6 6 6h10"/>
+    <path d="M64 110V186 M64 122q0 6 6 6h10 M64 154q0 6 6 6h10 M64 186q0 6 6 6h10"/>
+    <path d="M64 238V250 M64 250q0 6 6 6h10"/>
   </g>
   <g transform="translate(20 20)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">project-atlas/</text>
   </g>
   <g transform="translate(52 52)">
+    <use xlink:href="#file"/>
+    <text x="34" y="17">CUSTOMIZE.md</text>
+    <rect class="badge" x="154" y="2" width="68" height="20" rx="10"/>
+    <text class="optional" x="188" y="16" text-anchor="middle">optional</text>
+  </g>
+  <g transform="translate(52 84)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">application-design/</text>
   </g>
-  <g transform="translate(84 84)">
-    <use xlink:href="#folder"/>
-    <text class="directory" x="34" y="17">overview/</text>
-  </g>
   <g transform="translate(84 116)">
-    <use xlink:href="#folder"/>
-    <text class="directory" x="34" y="17">ui/</text>
-  </g>
-  <g transform="translate(84 148)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">internals/</text>
   </g>
-  <g transform="translate(52 180)">
+  <g transform="translate(84 148)">
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="17">overview/</text>
+  </g>
+  <g transform="translate(84 180)">
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="17">ui/</text>
+  </g>
+  <g transform="translate(52 212)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">development-plan/</text>
   </g>
-  <g transform="translate(84 212)">
+  <g transform="translate(84 244)">
     <use xlink:href="#folder"/>
     <text class="directory" x="34" y="17">ideas/</text>
     <rect class="badge" x="100" y="2" width="68" height="20" rx="10"/>
     <text class="optional" x="134" y="16" text-anchor="middle">optional</text>
-  </g>
-  <g transform="translate(52 244)">
-    <use xlink:href="#folder"/>
-    <text class="directory" x="34" y="17">work-log/</text>
   </g>
   <g transform="translate(52 276)">
     <use xlink:href="#folder"/>
@@ -90,9 +92,7 @@
     <text class="optional" x="260" y="16" text-anchor="middle">optional</text>
   </g>
   <g transform="translate(52 308)">
-    <use xlink:href="#file"/>
-    <text x="34" y="17">CUSTOMIZE.md</text>
-    <rect class="badge" x="154" y="2" width="68" height="20" rx="10"/>
-    <text class="optional" x="188" y="16" text-anchor="middle">optional</text>
+    <use xlink:href="#folder"/>
+    <text class="directory" x="34" y="17">work-log/</text>
   </g>
 </svg>

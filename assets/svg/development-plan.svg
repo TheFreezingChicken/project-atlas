@@ -19,8 +19,8 @@
 │       └── 02-conflict-resolution.md
 └── ideas/
     ├── collaboration/
-    │   ├── shared-workspaces.md
-    │   └── real-time-editing.md
+    │   ├── real-time-editing.md
+    │   └── shared-workspaces.md
     └── miscellaneous.md</desc>
   <style>
     .panel { fill: #f8fafd; stroke: #dae2ed }
@@ -144,11 +144,11 @@
   </g>
   <g transform="translate(116 628)">
     <use xlink:href="#file"/>
-    <text x="34" y="17">shared-workspaces.md</text>
+    <text x="34" y="17">real-time-editing.md</text>
   </g>
   <g transform="translate(116 660)">
     <use xlink:href="#file"/>
-    <text x="34" y="17">real-time-editing.md</text>
+    <text x="34" y="17">shared-workspaces.md</text>
   </g>
   <g transform="translate(84 692)">
     <use xlink:href="#file"/>

@@ -26,7 +26,7 @@ The Atlas serves a distinct purpose alongside source code documentation, generat
 
 The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three required directories and may also contain `project-conventions/` and `CUSTOMIZE.md`.
 
-![Project Atlas root with Application Design, Development Plan with optional Ideas, Work Log, optional Project Conventions, and optional CUSTOMIZE.md](assets/svg/project-atlas.svg)
+![Project Atlas root with optional CUSTOMIZE.md, Application Design, Development Plan with optional Ideas, optional Project Conventions, and Work Log](assets/svg/project-atlas.svg)
 
 | Directory | Purpose |
 | --- | --- |
@@ -51,7 +51,7 @@ The Application Design uses descriptive, unnumbered directory and file names. Su
 
 The default top-level structure consists of three directories:
 
-![Application Design contains overview, ui, and internals](assets/svg/application-design.svg)
+![Application Design contains internals, overview, and ui](assets/svg/application-design.svg)
 
 Each directory describes a different perspective of the same application, as defined below. Its internal hierarchy groups related elements according to the logical abstractions appropriate to that perspective. Sibling directories may represent different kinds of abstractions, and the depth of each branch depends on the subject.
 
@@ -139,7 +139,7 @@ UI directories commonly represent logical groupings that users recognize as cohe
 
 For example, the following hierarchy places a screen, an editing environment, a navigation area, a workflow, and shared components alongside one another.
 
-![UI organized by screen, editor and toolbar, settings, onboarding, and shared components](assets/svg/ui.svg)
+![UI organized by editor and toolbar, home screen, onboarding, settings, and shared components](assets/svg/ui.svg)
 
 The hierarchy need not mirror navigation routes, the component tree, or the source code layout. [Cross-references](#cross-references) connect descriptions across branches and levels of abstraction. For example, both `editor/toolbar/formatting.md` and `settings/appearance.md` may link to `shared/color-picker.md`. Each describes where the picker appears and what the selection affects, while the shared document describes the picker itself.
 
@@ -460,7 +460,7 @@ Appropriate subjects include:
 
 For example, a project may document only its source code and resource conventions.
 
-![Project Conventions with formatting and documentation under source-code, alongside resources.md](assets/svg/project-conventions.svg)
+![Project Conventions with resources.md and a source-code directory containing documentation.md and formatting.md](assets/svg/project-conventions.svg)
 
 Where the directory is absent or leaves a subject uncovered, common conventions for the project type, language, platform, and framework apply. Consistent local practice can guide the choice among applicable conventions. AI agents should follow [Applying project conventions](#applying-project-conventions).
 
@@ -495,18 +495,6 @@ The Application Design's Overview is the starting point for an unfamiliar projec
 The Project Atlas provides the descriptive and design context needed to interpret the project. Source code and other available implementation evidence establish which design elements are operational and how they behave.
 
 ## Instructions for AI agents
-
-### Editing the specification
-
-Read this entire file before editing the Project Atlas specification. Use the existing section hierarchy and Markdown conventions to place and format changes.
-
-Write the body of the specification in impersonal, AI-agnostic language. Use declarative statements that describe the relevant component, behavior, or rule. For example, write “Phase entries use two-digit sequential prefixes.”
-
-When a rule or procedure applies specifically to AI agents, refer to them in the third person and link to the relevant instructions. For example, write “AI agents should follow the procedure in [Recording completed requests](#recording-completed-requests) when adding or amending log entries.”
-
-Write instructions for AI agents as direct imperatives. For example, write “Prefix phase entries with two-digit sequential numbers.” Keep the two styles separate by placing all instructions addressed to AI agents within [Instructions for AI agents](#instructions-for-ai-agents).
-
-Prefer editing the Project Atlas specification in the Project Atlas repository or a clone of it (even as a submodule). When Project Atlas serves as another project's documentation framework, use [`CUSTOMIZE.md`](#project-specific-customizations-and-exceptions) for that project's changes to the Atlas itself.
 
 ### Using the Project Atlas
 
