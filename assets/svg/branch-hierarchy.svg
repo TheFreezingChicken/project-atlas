@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="729" height="320" viewBox="0 0 729 320" role="img" aria-labelledby="title description">
-  <title id="title">Recent History from main through feature~authentication, login, and codex~fix-validation, each with a timestamped entry</title>
-  <desc id="description">recent-history/
+  <title id="title">Work Log from main through feature~authentication, login, and codex~fix-validation, each with a timestamped entry</title>
+  <desc id="description">work-log/
 └── main/
     ├── 2026_12_06, 09_00_00Z (+01_00 = 10_00_00), set up project.md
     └── feature~authentication/
@@ -52,7 +52,7 @@
   </g>
   <g transform="translate(20 20)">
     <use xlink:href="#folder"/>
-    <text class="directory" x="34" y="16">recent-history/</text>
+    <text class="directory" x="34" y="16">work-log/</text>
   </g>
   <g transform="translate(46 52)">
     <use xlink:href="#folder"/>

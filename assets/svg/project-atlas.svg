@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="379" height="352" viewBox="0 0 379 352" role="img" aria-labelledby="title description">
-  <title id="title">Project Atlas root with Application Design, optional Project Conventions, Development Plan with optional Ideas, Recent History, and optional CUSTOMIZE.md</title>
+  <title id="title">Project Atlas root with Application Design, optional Project Conventions, Development Plan with optional Ideas, Work Log, and optional CUSTOMIZE.md</title>
   <desc id="description">project-atlas/
 ├── application-design/
 │   ├── overview/
@@ -8,7 +8,7 @@
 ├── project-conventions/ (optional)
 ├── development-plan/
 │   └── ideas/ (optional)
-├── recent-history/
+├── work-log/
 └── CUSTOMIZE.md (optional)</desc>
   <style>
     .panel { fill: #f8fafd; stroke: #dae2ed }
@@ -87,7 +87,7 @@
   </g>
   <g transform="translate(52 276)">
     <use xlink:href="#folder"/>
-    <text class="directory" x="34" y="17">recent-history/</text>
+    <text class="directory" x="34" y="17">work-log/</text>
   </g>
   <g transform="translate(52 308)">
     <use xlink:href="#file"/>

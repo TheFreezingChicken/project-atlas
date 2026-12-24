@@ -18,7 +18,7 @@ limitations under the License.
 
 ## Purpose
 
-The Project Atlas is a structured, continuously maintained body of knowledge about a software project. It covers what the application offers, how it is designed, which conventions govern the project's contents, how development is planned, which ideas are under consideration, and what work has recently been carried out.
+The Project Atlas is a structured, continuously maintained body of knowledge about a software project. It covers what the application offers, how it is designed, which conventions govern the project's contents, how development is planned, which ideas are under consideration, and what work has been carried out.
 
 The Atlas serves a distinct purpose alongside source code documentation, generated API references, and public documentation websites. It complements these resources by providing project context independently of the source code.
 
@@ -26,18 +26,18 @@ The Atlas serves a distinct purpose alongside source code documentation, generat
 
 The Project Atlas is located in the `project-atlas/` directory at the root of the project repository. It contains three required directories and may also contain `project-conventions/` and `CUSTOMIZE.md`.
 
-![Project Atlas root with Application Design, optional Project Conventions, Development Plan with optional Ideas, Recent History, and optional CUSTOMIZE.md](assets/svg/project-atlas.svg)
+![Project Atlas root with Application Design, optional Project Conventions, Development Plan with optional Ideas, Work Log, and optional CUSTOMIZE.md](assets/svg/project-atlas.svg)
 
 | Directory | Purpose |
 | --- | --- |
 | `application-design/` | Describes the intended application, including its functionality, user interface, and internal technical design. |
 | `project-conventions/` | Defines the conventions governing source code, resources, and other project files. |
 | `development-plan/` | Defines the order, scope, and constraints of numbered development phases and subphases. The optional `ideas/` directory holds possibilities outside that sequence. |
-| `recent-history/` | Records changes to the project or its repository in their historical branch contexts. |
+| `work-log/` | Records changes to the project or its repository in their historical branch contexts. |
 
 The directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents generally describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially within the Application Design.
 
-Directory and file names use descriptive English names in `kebab-case`, subject to the numbering convention defined for the Development Plan and the branch-path and entry filename conventions defined for the Recent History.
+Directory and file names use descriptive English names in `kebab-case`, subject to the numbering convention defined for the Development Plan and the branch-path and entry filename conventions defined for the Work Log.
 
 ## Project-specific customizations and exceptions
 
@@ -223,7 +223,7 @@ When a subject crosses multiple perspectives, each document should describe the 
 
 The Application Design is a living description of the application and must be kept up to date as the application's design evolves. Changes to functionality, interface behavior, data structures, or internal mechanisms should be reflected in the relevant design documents.
 
-The scope of the Application Design is limited to the intended design and the application's established current design. The intended design takes precedence wherever the two differ and may include functionality or technical mechanisms that are still pending. The Atlas's record of implementation history comes solely from contemporaneous entries in [Recent History](#recent-history). Descriptions of past or superseded implementations of the application are excluded from the Application Design.
+The scope of the Application Design is limited to the intended design and the application's established current design. The intended design takes precedence wherever the two differ and may include functionality or technical mechanisms that are still pending. The Atlas's record of implementation history comes solely from contemporaneous entries in the [Work Log](#work-log). Descriptions of past or superseded implementations of the application are excluded from the Application Design.
 
 During each development phase, the Application Design serves as the blueprint for implementing planned work. Established design decisions that emerge during implementation are added when they have yet to be documented.
 
@@ -361,13 +361,13 @@ The following conventions apply when navigating the numbered plan.
 
 The numeric order expresses the planned sequence of work. [Status sections](#status-sections) in terminal phases and overviews record current progress.
 
-## Recent History
+## Work Log
 
-The `recent-history/` directory preserves development context across tasks and sessions. Entries record changes as they are made or when the corresponding unit of work is complete.
+The `work-log/` directory preserves development context across tasks and sessions. Entries record changes as they are made or when the corresponding unit of work is complete.
 
 ### What qualifies for an entry
 
-A unit of work qualifies only if it changes the project's contents or structure, the repository's branch topology, or existing commit history. Project changes include edits to source code, resources, configuration, tests, and documentation, including the Application Design, Project Conventions, and Development Plan. Writing a history entry cannot itself justify an entry.
+A unit of work qualifies only if it changes the project's contents or structure, the repository's branch topology, or existing commit history. Project changes include edits to source code, resources, configuration, tests, and documentation, including the Application Design, Project Conventions, and Development Plan. Writing a log entry cannot itself justify an entry.
 
 Read-only inspections, status checks, verification runs, analysis, and discussions that leave the project and repository unchanged are excluded. For example, reviewing a design alone produces no entry. Revising the design document as a result of that review qualifies.
 
@@ -375,21 +375,21 @@ Ordinary commits and pushes that simply append or publish work on an existing br
 
 ### Branch hierarchy
 
-The history is organized into directories representing Git branches and their historical derivation relationships. A root branch is represented directly under `recent-history/`. A branch derived from another branch is represented within the directory corresponding to its parent branch.
+The Work Log is organized into directories representing Git branches and their historical derivation relationships. A root branch is represented directly under `work-log/`. A branch derived from another branch is represented within the directory corresponding to its parent branch.
 
 Each Git branch name is represented by a single directory name. Slashes within the branch name are replaced with `~`. Each other character disallowed in directory names on the project's supported filesystems is replaced with `_`. Directory boundaries represent historical branch derivation relationships.
 
 For example, `feature/login|fallback` is represented as `feature~login_fallback` when a supported filesystem disallows `|` in directory names.
 
-For example, if `feature/authentication` is derived from `main`, `login` is derived from `feature/authentication`, and `codex/fix-validation` is derived from `login`, the history may be organized as follows:
+For example, if `feature/authentication` is derived from `main`, `login` is derived from `feature/authentication`, and `codex/fix-validation` is derived from `login`, the Work Log may be organized as follows:
 
-![Recent History from main through feature~authentication, login, and codex~fix-validation, each with a timestamped entry](assets/svg/branch-hierarchy.svg)
+![Work Log from main through feature~authentication, login, and codex~fix-validation, each with a timestamped entry](assets/svg/branch-hierarchy.svg)
 
-A Recent History directory may contain both Markdown entries and subdirectories representing subsequent branch paths.
+A branch directory in the Work Log may contain both Markdown entries and subdirectories representing subsequent branch paths.
 
-Each qualifying unit of work is recorded in a brief Markdown entry under the history directory corresponding to the branch and derivation context in which that work took place.
+Each qualifying unit of work is recorded in a brief Markdown entry in the Work Log directory corresponding to the branch and derivation context in which that work took place.
 
-### History entry filenames
+### Log entry filenames
 
 Each filename begins with the entry's UTC timestamp, in the format `YYYY_MM_DD, HH_mm_ssZ`. The `Z` marks the time as UTC. By default, the timestamp records when the entry was written.
 
@@ -399,21 +399,21 @@ One or more short titles follow the local time field, with `.md` at the end of t
 
 For example:
 
-![Three timestamped Markdown filenames with local offsets and one or more titles](assets/svg/history-filenames.svg)
+![Three timestamped Markdown filenames with local offsets and one or more titles](assets/svg/work-log-filenames.svg)
 
 Sorting by filename orders entries chronologically by their UTC timestamps across all local offsets. In the unlikely event that multiple entries would have the same filename, each entry receives a distinct uppercase letter, starting with `A` and continuing in alphabetical order. This includes any existing entry with the unsuffixed filename. Either entry in a two-way collision may receive `A`. A space and the assigned letter appear immediately after the closing parenthesis, before the comma.
 
 A two-way collision produces these filenames.
 
-![Identical history filenames distinguished by A and B after the local time](assets/svg/filename-collision.svg)
+![Identical log entry filenames distinguished by A and B after the local time](assets/svg/filename-collision.svg)
 
-### History entry content
+### Log entry content
 
 Each entry records only work already performed at the time of writing. It should briefly describe what was done, its purpose if known, and any relevant changes or context that would help someone understand or resume the work. No mandatory internal heading structure or metadata schema is imposed. Entries should omit source-code diffs and session transcripts and include relevant cross-references where helpful.
 
-Descriptions of planned work belong in the [Development Plan](#development-plan). When planned work is relevant to a history entry, a reference to the corresponding Development Plan phase provides the details. An entry may briefly identify a pending task when the work recorded in that entry laid the groundwork for it.
+Descriptions of planned work belong in the [Development Plan](#development-plan). When planned work is relevant to a log entry, a reference to the corresponding Development Plan phase provides the details. An entry may briefly identify a pending task when the work recorded in that entry laid the groundwork for it.
 
-History entries are independent of Git commits. A unit of work may correspond to multiple commits, several units may be included in one commit, and work may be documented even if it does not produce a commit. No mandatory commit hash association is required. This separation allows individual work steps to remain available even when Git commits are squashed, provided the history files themselves are preserved.
+Log entries are independent of Git commits. A unit of work may correspond to multiple commits, several units may be included in one commit, and work may be documented even if it does not produce a commit. No mandatory commit hash association is required. This separation allows individual work steps to remain available even when Git commits are squashed, provided the log files themselves are preserved.
 
 ### Rebases and historical branch contexts
 
@@ -423,21 +423,21 @@ An entry for a completed rebase records the original and resulting branch contex
 
 In the example below, `authentication` initially derives from `main`. The `update imports` entry records changes to imports made in preparation for the new module layout. After the rebase, the `rebased` entry under `development/authentication/` can say “Rebased `authentication` from `main` onto `development`.”
 
-![Recent History preserves authentication entries under main and records subsequent entries under development/authentication](assets/svg/rebase.svg)
+![Work Log preserves authentication entries under main and records subsequent entries under development/authentication](assets/svg/rebase.svg)
 
-A rebase alone leaves earlier entries intact and exclusively at their original paths. Deleting a Git branch does not automatically require deleting its corresponding history.
+A rebase alone leaves earlier entries intact and exclusively at their original paths. Deleting a Git branch does not automatically require deleting its corresponding log entries.
 
 ### Maintenance and retention
 
-During ordinary development, the Recent History is maintained by appending new entries. Once written, an entry preserves the record of its original unit of work. Its content may be amended only to document work from that same unit that was originally omitted. Work performed later is recorded in a new entry. Planned work is documented in the Development Plan.
+During ordinary development, the Work Log is maintained by appending new entries. Timestamps establish chronological order. Entry age alone imposes no retention limit. Once written, an entry preserves the record of its original unit of work. Its content may be amended only to document work from that same unit that was originally omitted. Work performed later is recorded in a new entry. Planned work is documented in the Development Plan.
 
-Outside the [main branch publication rules](#publishing-to-the-main-branch), each project determines when older or irrelevant entries may be removed. AI agents should follow the procedure in [Recording completed requests](#recording-completed-requests) when adding or amending history entries.
+Outside the [main branch publication rules](#publishing-to-the-main-branch), each project determines when older or irrelevant entries may be removed. AI agents should follow the procedure in [Recording completed requests](#recording-completed-requests) when adding or amending log entries.
 
-Projects that need Recent History to persist across clones, merges, and squashes must configure their version-control rules to track history entries. Removing tracked history entries reduces their presence in the current working tree but does not by itself remove their earlier versions from Git's stored history.
+Projects that need the Work Log to persist across clones, merges, and squashes must configure their version-control rules to track log entries. Removing tracked log entries reduces their presence in the current working tree but does not by itself remove their earlier versions from Git's stored history.
 
 ### Publishing to the main branch
 
-Before a commit is pushed to the project's main branch, regardless of its name, its `recent-history/` snapshot should contain only entries documenting the work that produced the changes introduced by that commit. Entries already published in earlier commits on the main branch should be removed from the outgoing snapshot. Earlier commits retain their original entries.
+Before a commit is pushed to the project's main branch, regardless of its name, its `work-log/` snapshot should contain only entries documenting the work that produced the changes introduced by that commit. Entries already published in earlier commits on the main branch should be removed from the outgoing snapshot. Earlier commits retain their original entries.
 
 This rule applies separately to each main branch commit, including when several are pushed together. Relevance depends on the work that contributed to the result, regardless of the source branches, original commit boundaries, or method of integration. Prior publication on a different branch alone does not disqualify an entry.
 
@@ -451,7 +451,7 @@ AI agents should follow [Preparing main branch commits](#preparing-main-branch-c
 
 ### Navigation
 
-The relevant branch's history directory is the starting point for recovering recent work context. Entries are ordered by the UTC timestamps at the start of their filenames, and the most recent entries are the primary reference when work resumes. Earlier main branch commits preserve the entries published with each change. Earlier derivation paths after a rebase and related branch directories may provide additional context. The Development Plan, Application Design, and source code provide context for planned work, intended behavior, and actual implementation, respectively.
+The relevant branch directory in the Work Log is the starting point for recovering development context. Entries are ordered by the UTC timestamps at the start of their filenames, and the latest entries are the primary reference when work resumes. Earlier main branch commits preserve the entries published with each change. Earlier derivation paths after a rebase and related branch directories may provide additional context. The Development Plan, Application Design, and source code provide context for planned work, intended behavior, and actual implementation, respectively.
 
 ## Cross-references
 
@@ -466,7 +466,7 @@ Cross-references may connect:
 - Application Design documents to the Development Plan phases relevant to their realization.
 - Development Plan phases to the Project Conventions governing the affected files.
 - Ideas to related designs, phases, conventions, or other possibilities without implying that an idea has been adopted.
-- Recent History entries to relevant phases, designs, conventions, or other history entries.
+- Work Log entries to relevant phases, designs, conventions, or other log entries.
 
 Cross-references to other Project Atlas documents use descriptive Markdown links with relative paths. Links should identify the referenced subject clearly and remain valid when the Project Atlas is accessed from another environment.
 
@@ -488,7 +488,7 @@ The appropriate entry point depends on the information being sought:
 | Which possibilities are under consideration outside the numbered plan | `development-plan/ideas/`, when present |
 | General context for a composite development phase | Its `00-overview.md`, if present |
 | How a design element relates to its planned realization | The relevant Application Design documents and Development Plan phases together |
-| What changed recently in the project or repository and how to recover the context | `recent-history/`, following the relevant historical branch paths and timestamps |
+| What changed in the project or repository and how to recover the context | `work-log/`, following the relevant historical branch paths and timestamps |
 
 The Application Design's Overview is the starting point for an unfamiliar project. The Development Plan and the relevant design perspectives provide further context according to the task.
 
@@ -502,7 +502,7 @@ Read this entire file before editing the Project Atlas specification. Use the ex
 
 Write the body of the specification in impersonal, AI-agnostic language. Use declarative statements that describe the relevant component, behavior, or rule. For example, write “Phase entries use two-digit sequential prefixes.”
 
-When a rule or procedure applies specifically to AI agents, refer to them in the third person and link to the relevant instructions. For example, write “AI agents should follow the procedure in [Recording completed requests](#recording-completed-requests) when adding or amending history entries.”
+When a rule or procedure applies specifically to AI agents, refer to them in the third person and link to the relevant instructions. For example, write “AI agents should follow the procedure in [Recording completed requests](#recording-completed-requests) when adding or amending log entries.”
 
 Write instructions for AI agents as direct imperatives. For example, write “Prefix phase entries with two-digit sequential numbers.” Keep the two styles separate by placing all instructions addressed to AI agents within [Instructions for AI agents](#instructions-for-ai-agents).
 
@@ -546,7 +546,7 @@ If the requested work falls outside the scope of the current Development Plan ph
 
 ### Development context and implementation status
 
-Use the [Recent History](#recent-history) to recover recent development context across tasks and sessions. When implementation status matters, verify it using the available development and implementation evidence.
+Use the [Work Log](#work-log) to recover development context across tasks and sessions. When implementation status matters, verify it using the available development and implementation evidence.
 
 Update the [Status section](#status-sections) of each affected terminal phase document when work starts, is completed, or otherwise changes state. Update any enclosing overview whose progress summary changes as a result. Do not apply phase status requirements to Ideas.
 
@@ -554,9 +554,9 @@ Update the [Status section](#status-sections) of each affected terminal phase do
 
 Apply the [entry criteria](#what-qualifies-for-an-entry) to the actual outcome of each request. Skip the entry entirely if nothing qualifies. For a request combining changes with checks, record only the changes. Do not add entries for routine commits or pushes of work already recorded.
 
-Automatically create one Markdown entry for each qualifying unit of work in [Recent History](#recent-history). Follow the [branch hierarchy](#branch-hierarchy) and [filename conventions](#history-entry-filenames). Use the instant the change was completed for the UTC timestamp and include the system's local time and offset for that same instant.
+Automatically create one Markdown entry for each qualifying unit of work in the [Work Log](#work-log). Follow the [branch hierarchy](#branch-hierarchy) and [filename conventions](#log-entry-filenames). Use the instant the change was completed for the UTC timestamp and include the system's local time and offset for that same instant.
 
-Follow the [history entry content rules](#history-entry-content). Briefly summarize only the work already performed, including what changed, how, and its purpose if known. Refer to the relevant Development Plan phase for details of planned work. Mention a pending task in passing only if the completed work prepared for it. Omit lists of modified files, line numbers, code snippets, and diffs. Git can provide those details where changes are tracked.
+Follow the [log entry content rules](#log-entry-content). Briefly summarize only the work already performed, including what changed, how, and its purpose if known. Refer to the relevant Development Plan phase for details of planned work. Mention a pending task in passing only if the completed work prepared for it. Omit lists of modified files, line numbers, code snippets, and diffs. Git can provide those details where changes are tracked.
 
 Follow the [maintenance and retention rules](#maintenance-and-retention). Preserve the content of existing entries. Amend an entry only to add omitted work from the unit of work it originally recorded. Record work performed later in a new entry and keep descriptions of planned work in the Development Plan.
 
@@ -565,9 +565,9 @@ For a login screen redesign, an entry could say, “Moved the email and password
 ### Preparing main branch commits
 
 > [!CAUTION]
-> **Never rewrite published Git history to prepare or correct Recent History entries.** This applies to every branch, including source branches. If compliance would require replacing a published commit, **stop before pushing**, explain the conflict to the user, and ask how to proceed. Do not force-push, even with `--force-with-lease`.
+> **Never rewrite published Git history to prepare or correct Work Log entries.** This applies to every branch, including source branches. If compliance would require replacing a published commit, **stop before pushing**, explain the conflict to the user, and ask how to proceed. Do not force-push, even with `--force-with-lease`.
 
-Apply the [main branch publication rules](#publishing-to-the-main-branch) when assembling each commit destined for the main branch. Compare its changes with the preceding main branch state and inspect the entire outgoing `recent-history/` tree, including nested branch paths. Consult relevant source entries even if the integration did not carry them over automatically.
+Apply the [main branch publication rules](#publishing-to-the-main-branch) when assembling each commit destined for the main branch. Compare its changes with the preceding main branch state and inspect the entire outgoing `work-log/` tree, including nested branch paths. Consult relevant source entries even if the integration did not carry them over automatically.
 
 Exclude work already published on the main branch and work unrelated to the result. Preserve relevant intermediate steps. Where necessary, combine or split entries in the outgoing snapshot while leaving the originals intact. Do not create an entry solely for this cleanup.
 

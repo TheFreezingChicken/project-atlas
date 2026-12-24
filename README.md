@@ -1,6 +1,6 @@
 # Project Atlas
 
-This repository provides a reusable specification for creating and managing a Project Atlas, a continuously maintained body of documentation mapping a software project's functionality, design, conventions, development plan, and recent work for human developers and AI agents.
+This repository provides a reusable specification for creating and managing a Project Atlas, a continuously maintained body of documentation mapping several functional and organizational aspects of a software project, for human developers and AI agents.
 
 ## Structure in your project
 
@@ -12,7 +12,7 @@ The [structural specification](index.md) defines the following directories under
 - `project-atlas/project-conventions/` (optional) — Rules for organizing, naming, and formatting source code, resources, and other project files.
 - `project-atlas/development-plan/` — Numbered development phases and subphases defining the order, scope, and constraints of planned work.
 - `project-atlas/development-plan/ideas/` (optional) — Freely organized notes, alternatives, and possibilities outside the planned sequence.
-- `project-atlas/recent-history/` — Recent changes to the project or its repository, organized by historical branch contexts and timestamps.
+- `project-atlas/work-log/` — Changes to the project or its repository, organized by historical branch contexts and timestamps.
 
 ## Recommended Usage
 
