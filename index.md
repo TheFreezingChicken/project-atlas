@@ -68,7 +68,9 @@ Each directory describes a different perspective of the same application, as def
 
 #### Fixed sequences
 
-Across all three perspectives, sibling files or directories may carry sequential prefixes only when the application itself requires every step in the sequence to occur in the same order every time. If a step can be skipped, replaced, or reordered, the sequence remains unnumbered.
+Across all three perspectives, sibling files or directories may carry sequential prefixes when the application fixes the relative order of the steps. If a step can be replaced or reordered, the sequence remains unnumbered.
+
+An optional step may retain its position in a numbered sequence even when the application skips it. Its own documentation identifies it as optional and explains when it is skipped. The preceding step, the following step, or both may also describe the transition.
 
 When used, prefixes start at `01` and increase by one within the sequence. A hyphen separates the two-digit number from the descriptive name. The numbers describe the application's behavior and carry no implication about reading order, priority, or implementation order.
 
@@ -156,9 +158,9 @@ UI directories commonly represent logical groupings that users recognize as cohe
 
 For example, the following hierarchy places a screen, an editing environment, a navigation area, a workflow, and shared components alongside one another.
 
-![UI with editor tools, three mandatory onboarding screens in sequence, settings, shared components, and the home screen](assets/svg/ui.svg)
+![UI with editor tools, a three-step onboarding sequence with optional setup, settings, shared components, and the home screen](assets/svg/ui.svg)
 
-In this example, onboarding always proceeds from welcome to setup to confirmation. All three screens are mandatory, so their filenames may reflect that [fixed sequence](#fixed-sequences). If the application can bypass setup for users with saved preferences, the three filenames should remain unnumbered.
+In this example, `02-setup.md` explains that users with saved preferences skip setup. They go directly from welcome to confirmation. Whenever setup appears, it falls between those two screens, so all three filenames can reflect the [fixed sequence](#fixed-sequences). Confirmation keeps the prefix `03` on both paths.
 
 The hierarchy need not mirror navigation routes, the component tree, or the source code layout. [Cross-references](#cross-references) connect descriptions across branches and levels of abstraction. For example, both `editor/toolbar/formatting.md` and `settings/appearance.md` may link to `shared/color-picker.md`. Each describes where the picker appears and what the selection affects, while the shared document describes the picker itself.
 
