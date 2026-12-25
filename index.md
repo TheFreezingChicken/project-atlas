@@ -358,7 +358,7 @@ The example illustrates the independent numbering of sibling entries, the distin
 
 The numbered sequence grows as more work becomes concrete. Upcoming phases may be refined as requirements evolve.
 
-The Development Plan may be pruned as phases are completed. Retention of a completed phase is recommended only while the source code still contains temporary implementations introduced by that phase. Removal is recommended once the affected source code has reached a stable state that substantially matches the relevant Application Design.
+The Development Plan may be pruned as phases are completed. Retention of a completed phase is recommended only while the source code still contains temporary implementations introduced by that phase. When a completed phase is retained for this reason, its [Status section](#status-sections) should explicitly state why the phase remains in the plan and identify the temporary implementations still in place. Removal is recommended once the affected source code has reached a stable state that substantially matches the relevant Application Design.
 
 The following conventions apply when looking up work in the numbered plan.
 
