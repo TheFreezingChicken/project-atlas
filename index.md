@@ -154,19 +154,28 @@ References to internal mechanisms are permitted when necessary to explain observ
 
 #### Organizing interface descriptions
 
-Directories under `ui/` commonly represent logical groupings that users recognize as coherent parts of the interface. A directory may represent a screen, a navigation destination or an entire navigation area, a section of a screen, a group of shared components, or an interaction that spans several screens. Any such abstraction can group related descriptions. A single document may suffice for a simple screen.
+Directories under `ui/` commonly represent logical groupings that users recognize as coherent parts of the interface. A directory may represent a screen, a navigation destination or an entire navigation area, a section of a screen, a group of shared components, or an interaction that spans several screens. Any such abstraction can group related descriptions. A single Markdown document may describe a simple screen.
 
-For example, the following hierarchy places a screen, an editing environment, a navigation area, a workflow, and shared components alongside one another.
+The hierarchy often follows the paths users take through the interface. For example, if users reach account and appearance settings through the same settings screen, both descriptions naturally belong under `settings/`. Elements shared across destinations can be grouped outside the navigation tree under a meaningful abstraction, such as `shared/` for reusable controls or `dialogs/` for common dialogs. The hierarchy is independent of the component tree and source code layout.
 
-![UI with editor tools, onboarding with optional setup, settings, a shared color picker with closed and open SVG views, and the home screen](assets/svg/ui.svg)
+The following example shows a selection of UI documents and their associated illustrations.
+
+![UI with editor tools, onboarding with optional setup, settings, two SVG views of a shared color picker, and one SVG for the entire home screen](assets/svg/ui.svg)
 
 In this example, `02-setup.md` explains that users with saved preferences skip setup. They go directly from welcome to confirmation. Whenever setup appears, it falls between those two screens, so all three filenames can reflect the [fixed sequence](#fixed-sequences). Confirmation keeps the prefix `03` on both paths.
 
-The hierarchy need not mirror navigation routes, the component tree, or the source code layout. [Cross-references](#cross-references) connect descriptions across branches and levels of abstraction. For example, both `editor/toolbar/formatting.md` and `settings/appearance.md` may link to `shared/color-picker.md`. Each describes where the picker appears and what the selection affects, while the shared document describes the picker itself.
+[Cross-references](#cross-references) connect descriptions across branches and levels of abstraction. For example, both `editor/toolbar/formatting.md` and `settings/appearance.md` may link to `shared/color-picker.md`. Each describes where the picker appears and what the selection affects, while the shared document describes the picker itself.
 
-#### Illustrating graphical components
+#### Illustrating the interface
 
-Each graphical component should have one or more SVG illustrations alongside its textual description. The corresponding Markdown document should embed the illustrations near the relevant text using relative paths and descriptive alternative text. A single SVG may show the component's layout. Additional SVGs can show how its appearance changes in response to an interaction.
+Every visual aspect of the interface should have one or more SVG illustrations alongside its textual description. This applies at every scale, from individual controls and groups of elements to dialogs, entire screens, and complete layouts. The corresponding Markdown document should embed each illustration near the relevant text using a relative path and descriptive alternative text.
+
+SVG filenames follow the name of the corresponding Markdown document, including any numeric prefix.
+
+- **Single view**<br>
+  The SVG uses the same base name as the Markdown document. For example, `home.md` embeds `home.svg` to show the entire home screen.
+- **Multiple views**<br>
+  Each SVG uses the Markdown base name followed by a hyphen and a descriptive `kebab-case` label identifying the state or layout. For example, `color-picker.md` embeds `color-picker-closed.svg` and `color-picker-open.svg`. A screen with two layouts might use `02-setup-compact.svg` and `02-setup-wide.svg` for `02-setup.md`.
 
 For example, `shared/color-picker.md` in the hierarchy above could describe the transition between two states as follows.
 

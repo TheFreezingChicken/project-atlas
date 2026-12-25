@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="359" height="608" viewBox="0 0 359 608" role="img" aria-labelledby="title description">
-  <title id="title">UI with editor tools, onboarding with optional setup, settings, a shared color picker with closed and open SVG views, and the home screen</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="359" height="640" viewBox="0 0 359 640" role="img" aria-labelledby="title description">
+  <title id="title">UI with editor tools, onboarding with optional setup, settings, two SVG views of a shared color picker, and one SVG for the entire home screen</title>
   <desc id="description">ui/
 ├── editor/
 │   ├── toolbar/
@@ -17,7 +17,8 @@
 │   ├── color-picker-closed.svg
 │   ├── color-picker-open.svg
 │   └── color-picker.md
-└── home.md</desc>
+├── home.md
+└── home.svg</desc>
   <style>
     .panel { fill: #f8fafd; stroke: #dae2ed }
     .guides { stroke: #adc0d6 }
@@ -58,9 +59,9 @@
       <path d="M4.6 15.6h2.8v2.8H4.6zM10.6 11.4h2.8v2.8h-2.8zM16.6 15.6h2.8v2.8h-2.8z" fill="white"/>
     </g>
   </defs>
-  <rect class="panel" x=".5" y=".5" width="358" height="607" rx="14"/>
+  <rect class="panel" x=".5" y=".5" width="358" height="639" rx="14"/>
   <g class="guides" fill="none" stroke-width="1.5" stroke-linecap="round">
-    <path d="M32 46V570 M32 58q0 6 6 6h10 M32 218q0 6 6 6h10 M32 346q0 6 6 6h10 M32 442q0 6 6 6h10 M32 570q0 6 6 6h10"/>
+    <path d="M32 46V602 M32 58q0 6 6 6h10 M32 218q0 6 6 6h10 M32 346q0 6 6 6h10 M32 442q0 6 6 6h10 M32 570q0 6 6 6h10 M32 602q0 6 6 6h10"/>
     <path d="M64 78V186 M64 90q0 6 6 6h10 M64 186q0 6 6 6h10"/>
     <path d="M96 110V154 M96 122q0 6 6 6h10 M96 154q0 6 6 6h10"/>
     <path d="M64 238V314 M64 250q0 6 6 6h10 M64 282q0 6 6 6h10 M64 314q0 6 6 6h10"/>
@@ -138,5 +139,9 @@
   <g transform="translate(52 564)">
     <use xlink:href="#file"/>
     <text x="34" y="17">home.md</text>
+  </g>
+  <g transform="translate(52 596)">
+    <use xlink:href="#vector"/>
+    <text x="34" y="17">home.svg</text>
   </g>
 </svg>
