@@ -54,7 +54,7 @@ Directory and file names use descriptive English names in `kebab-case`. Numeric 
 
 The `application-design/` directory describes the application from a design perspective: what it offers, how it appears, how it behaves, how its data and internal mechanisms are organized, and how its constituent parts relate to one another.
 
-The Application Design is organized by subject. Its hierarchy reflects the natural decomposition of the application into features, screens, functional areas, screen hierarchies, technical domains, and other relevant subjects.
+The Application Design is organized by subject. Its hierarchy reflects the natural decomposition of the application into features, screens, functional areas, navigation trees, technical domains, and other relevant subjects.
 
 ### Hierarchy and naming
 
@@ -114,7 +114,7 @@ Appropriate subjects include:
 - Individual features and their distinctive characteristics.
 - User-facing rules or limitations that are relevant to understanding what a feature offers.
 
-Descriptions in `overview/` must remain independent of specific user interface arrangements and internal technical mechanisms. They should not describe individual screen layouts, links between screens, UI components, data structures, database schemas, API mechanisms, or implementation details.
+Descriptions in `overview/` must remain independent of specific user interface arrangements and internal technical mechanisms. They should not describe individual screen layouts, navigation links between screens, UI components, data structures, database schemas, API mechanisms, or implementation details.
 
 The distinction is between describing what a feature enables a user to do and describing how that feature is presented or technically realized.
 
@@ -134,7 +134,7 @@ Its documents should answer questions such as:
 - What will I see in front of me?
 - Which elements can I interact with, and how?
 - What exactly will I see happen when I perform a particular action or when a relevant event occurs?
-- How do I move between different parts of the application?
+- How do I navigate between different parts of the application?
 
 Descriptions should be written as if an observer were directly experiencing the application and describing its interface. Screens, components, user actions, and observable interface behavior are the primary subjects of the description. Documents in `ui/` describe how functionality is presented and experienced in concrete detail.
 
@@ -144,7 +144,7 @@ Appropriate subjects include:
 - Visual appearance, layouts, and user interface components.
 - Component states and visible feedback.
 - User interactions and their observable consequences.
-- How users move between pages, screens, and other interface surfaces.
+- Navigation between pages, screens, and other interface surfaces.
 - User-facing workflows and conditional interface behavior.
 - Observable interface responses to events that are not directly initiated by the user.
 
@@ -154,9 +154,9 @@ References to internal mechanisms are permitted when necessary to explain observ
 
 #### Organizing interface descriptions
 
-Directories under `ui/` commonly represent logical groupings that users recognize as coherent parts of the interface. A directory may represent a screen, a destination within a menu or an entire area of the application, a section of a screen, a group of shared components, or an interaction that spans several screens. Any such abstraction can group related descriptions. A single Markdown document may describe a simple screen or a single component.
+Directories under `ui/` commonly represent logical groupings that users recognize as coherent parts of the interface. A directory may represent a screen, a navigation destination or an entire navigation area, a section of a screen, a group of shared components, or an interaction that spans several screens. Any such abstraction can group related descriptions. A single Markdown document may describe a simple screen or a single component.
 
-The hierarchy often follows the paths users take through the interface. For example, if users reach account and appearance settings through the same settings screen, both descriptions naturally belong under `settings/`. Elements shared across destinations can be grouped outside the screen hierarchy under a meaningful abstraction, such as `shared/` for reusable controls or `dialogs/` for common dialogs. The hierarchy is independent of the component tree and source code layout.
+The hierarchy often follows the paths users take through the interface. For example, if users reach account and appearance settings through the same settings screen, both descriptions naturally belong under `settings/`. Elements shared across destinations can be grouped outside the navigation tree under a meaningful abstraction, such as `shared/` for reusable controls or `dialogs/` for common dialogs. The hierarchy is independent of the component tree and source code layout.
 
 The following example shows a selection of UI documents and their associated illustrations.
 
@@ -494,7 +494,7 @@ The relevant branch directory in `work-log/` is the starting point for recoverin
 
 The optional `project-atlas/_scratchpad/` directory holds exploratory material about any aspect of the project. The leading underscore marks the contents as provisional and places the directory first in the Atlas diagrams. Material may stay here indefinitely, even if it never leads to a decision or a development phase.
 
-The Scratchpad may contain rough notes, brainstorming, open questions, experiments, drafts, or detailed proposals. Mutually incompatible alternatives can coexist. For example, a single note might compare two menu layouts, sketch a possible naming convention, and list questions about both.
+The Scratchpad may contain rough notes, brainstorming, open questions, experiments, drafts, or detailed proposals. Mutually incompatible alternatives can coexist. For example, a single note might compare two navigation layouts, sketch a possible naming convention, and list questions about both.
 
 Internal organization is entirely free within the general Atlas naming conventions. Files and directories may coexist at any depth. Related material may be grouped by subject, and unrelated fragments may share a document. The placement of [idea timestamps](#idea-timestamps) is flexible. No template, minimum level of detail, status tracking, or review process is required.
 

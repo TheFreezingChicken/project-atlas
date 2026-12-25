@@ -14,7 +14,7 @@ Prefer editing the Project Atlas specification in the Project Atlas repository o
 
 When referring to a directory in the Atlas structure, use its literal name or relative path in inline code with a trailing slash, such as `ui/` or `application-design/internals/`. Keep section titles for references to the specification itself.
 
-In the specification and its diagrams, use the term “navigation” only in the primary heading `## Navigation guide`. Elsewhere, use “lookup” for finding information in the Atlas and context-specific terms for application behavior, such as “screen flow” or “paths through the interface”. Apply this rule to headings, prose, examples, and diagram labels.
+When describing how to find information in the Atlas, use “lookup” or an equivalent term and reserve “navigation” for the primary heading `## Navigation guide`. Use “navigation” and “navigate” freely for movement through the application interface, including in examples and diagrams.
 
 ## Markdown lists
 
