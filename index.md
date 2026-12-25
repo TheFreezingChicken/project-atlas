@@ -160,7 +160,7 @@ The hierarchy often follows the paths users take through the interface. For exam
 
 The following example shows a selection of UI documents and their associated illustrations.
 
-![UI with editor tools, onboarding with optional setup, settings, two SVG views of a shared color picker, and one SVG for the entire home screen](assets/svg/ui.svg)
+![UI with editor tools, onboarding with optional setup, settings, SVGs for two visual variants of a shared color picker, and one SVG for the entire home screen](assets/svg/ui.svg)
 
 In this example, `02-setup.md` explains that users with saved preferences skip setup. They go directly from welcome to confirmation. Whenever setup appears, it falls between those two screens, so all three filenames can reflect the [fixed sequence](#fixed-sequences). Confirmation keeps the prefix `03` on both paths.
 
@@ -172,9 +172,9 @@ Every visual aspect of the interface should have one or more SVG illustrations a
 
 SVG filenames follow the name of the corresponding Markdown document, including any numeric prefix.
 
-- **Single view**<br>
+- **Single visual variant**<br>
   The SVG uses the same base name as the Markdown document. For example, `home.md` embeds `home.svg` to show the entire home screen.
-- **Multiple views**<br>
+- **Multiple visual variants**<br>
   Each SVG uses the Markdown base name followed by a hyphen and a descriptive `kebab-case` label identifying the state or layout. For example, `color-picker.md` embeds `color-picker-closed.svg` and `color-picker-open.svg`. A screen with two layouts might use `02-setup-compact.svg` and `02-setup-wide.svg` for `02-setup.md`.
 
 For example, `shared/color-picker.md` in the hierarchy above could describe the transition between two states as follows.
