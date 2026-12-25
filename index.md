@@ -262,7 +262,7 @@ These examples demonstrate that the distinction applies equally to user-initiate
 
 When a subject crosses multiple perspectives, each document should describe the aspects relevant to its own directory and refer to other documents as necessary for additional context.
 
-### Maintenance and relationships with other Atlas sections
+### Maintenance and relationships with other Atlas documents
 
 The Application Design is a living description of the application and must be kept up to date as the application's design evolves. Changes to functionality, interface behavior, data structures, or internal mechanisms should be reflected in the relevant design documents.
 
@@ -589,7 +589,7 @@ When the user first defines project conventions, whether partially or in full, t
 
 ### Reconciling design and planned work
 
-Check for [correspondence between design and planned work](#maintenance-and-relationships-with-other-atlas-sections) when adding or revising either description. Allow the user to describe them in either order across several messages. Account for completed work, temporary measures, organizational tasks, and explicitly deferred decisions before treating a missing counterpart as a gap.
+Check for [correspondence between design and planned work](#maintenance-and-relationships-with-other-atlas-documents) when adding or revising either description. Allow the user to describe them in either order across several messages. Account for completed work, temporary measures, organizational tasks, and explicitly deferred decisions before treating a missing counterpart as a gap.
 
 If the user's intent remains unclear, ask whether they intend to supply the missing description or would prefer to keep the proposal in the [Scratchpad](#scratchpad). Do not invent the missing description or move material automatically.
 
