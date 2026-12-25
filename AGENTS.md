@@ -12,6 +12,8 @@ Write instructions for AI agents as direct imperatives. For example, write “Pr
 
 Prefer editing the Project Atlas specification in the Project Atlas repository or a clone of it (even as a submodule). When Project Atlas serves as another project's documentation framework, use [`CUSTOMIZE.md`](index.md#project-specific-customizations-and-exceptions) for that project's specific changes to the Atlas itself.
 
+When referring to a directory in the Atlas structure, use its literal name or relative path in inline code with a trailing slash, such as `ui/` or `application-design/internals/`. Keep section titles for references to the specification itself.
+
 ## Markdown lists
 
 In the specification and README, always start the description of a titled bullet on the line below its title. Use an explicit `<br>` after the title, including in lists inside table cells. Keep the title and description in the same list item.

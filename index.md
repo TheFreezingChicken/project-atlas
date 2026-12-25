@@ -46,7 +46,7 @@ The Project Atlas is located in the `project-atlas/` directory at the root of th
 | `work-log/` | Records project and repository changes in their historical branch contexts, excluding Scratchpad changes. |
 | `_scratchpad/` | Holds exploratory notes, drafts, open questions, and alternatives with timestamps for individual ideas. |
 
-The directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents generally describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially within the Application Design.
+The directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents generally describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially in `application-design/`.
 
 Directory and file names use descriptive English names in `kebab-case`. Numeric prefixes are optional for [fixed sequences in the Application Design](#fixed-sequences) and required for Development Plan phases. The Work Log defines its own branch paths and entry filenames. The leading underscore in [`_scratchpad/`](#scratchpad) is an explicit exception to `kebab-case` for that root directory alone.
 
@@ -58,7 +58,7 @@ The Application Design is organized by subject. Its hierarchy reflects the natur
 
 ### Hierarchy and naming
 
-The Application Design uses descriptive directory and file names, unnumbered by default. Subdirectories and Markdown documents may coexist at the same level wherever this is appropriate for the subject being described. Except for fixed sequences, the order of sibling entries carries no meaning.
+The `application-design/` directory uses descriptive directory and file names, unnumbered by default. Subdirectories and Markdown documents may coexist at the same level wherever this is appropriate for the subject being described. Except for fixed sequences, the order of sibling entries carries no meaning.
 
 The default top-level structure consists of three directories:
 
@@ -76,7 +76,7 @@ When used, prefixes start at `01` and increase by one within the sequence. A hyp
 
 ### Descriptive perspectives
 
-The three Application Design directories describe the same application from three complementary perspectives. Their distinction is not based solely on the subject being documented, but on the position of the observer, the level of abstraction, and the nature of the information being described.
+The three directories under `application-design/` describe the same application from three complementary perspectives. Their distinction is not based solely on the subject being documented, but on the position of the observer, the level of abstraction, and the nature of the information being described.
 
 | Directory | Perspective | Application considered as | Focus |
 | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ The perspectives do not require the literal use of first-person narration. Docum
 
 > What the application offers.
 
-The Overview describes the application from the perspective of a prospective user or customer observing it from the outside, without assuming that they have already installed, opened, or used it. Its purpose is to explain what the application offers, what users can accomplish with it, which problems it can solve, and what users can expect from using it.
+The `overview/` directory describes the application from the perspective of a prospective user or customer observing it from the outside, without assuming that they have already installed, opened, or used it. Its purpose is to explain what the application offers, what users can accomplish with it, which problems it can solve, and what users can expect from using it.
 
 Its documents should answer questions such as:
 
@@ -114,7 +114,7 @@ Appropriate subjects include:
 - Individual features and their distinctive characteristics.
 - User-facing rules or limitations that are relevant to understanding what a feature offers.
 
-The Overview must remain independent of specific user interface arrangements and internal technical mechanisms. It should not describe individual screen layouts, navigation links between screens, UI components, data structures, database schemas, API mechanisms, or implementation details.
+Descriptions in `overview/` must remain independent of specific user interface arrangements and internal technical mechanisms. They should not describe individual screen layouts, navigation links between screens, UI components, data structures, database schemas, API mechanisms, or implementation details.
 
 The distinction is between describing what a feature enables a user to do and describing how that feature is presented or technically realized.
 
@@ -126,7 +126,7 @@ The distinction is between describing what a feature enables a user to do and de
 
 > What the user experiences.
 
-The UI directory describes the application from the perspective of a user who has it directly in front of them and is observing and interacting with it. Its purpose is to explain what the application looks like, what the user encounters during its use, and what observable changes occur in response to specific interactions or other events.
+The `ui/` directory describes the application from the perspective of a user who has it directly in front of them and is observing and interacting with it. Its purpose is to explain what the application looks like, what the user encounters during its use, and what observable changes occur in response to specific interactions or other events.
 
 Its documents should answer questions such as:
 
@@ -136,7 +136,7 @@ Its documents should answer questions such as:
 - What exactly will I see happen when I perform a particular action or when a relevant event occurs?
 - How do I navigate between different parts of the application?
 
-Descriptions should be written as if an observer were directly experiencing the application and describing its interface. Screens, components, user actions, and observable interface behavior are the primary subjects of the description. Unlike the Overview, the UI perspective requires concrete details of how functionality is presented and experienced.
+Descriptions should be written as if an observer were directly experiencing the application and describing its interface. Screens, components, user actions, and observable interface behavior are the primary subjects of the description. Documents in `ui/` describe how functionality is presented and experienced in concrete detail.
 
 Appropriate subjects include:
 
@@ -148,13 +148,13 @@ Appropriate subjects include:
 - User-facing workflows and conditional interface behavior.
 - Observable interface responses to events that are not directly initiated by the user.
 
-Descriptions should be limited to what users can perceive, interact with, or understand through the interface. Internal implementation mechanisms, data processing, and other non-visible technical behavior belong to Internals.
+Descriptions should be limited to what users can perceive, interact with, or understand through the interface. Internal implementation mechanisms, data processing, and other non-visible technical behavior belong in `internals/`.
 
-References to internal mechanisms are permitted when necessary to explain observable behavior, but they should remain limited to the relevant interface consequence. Detailed explanations of those mechanisms should be provided in the corresponding Internals documents.
+References to internal mechanisms are permitted when necessary to explain observable behavior, but they should remain limited to the relevant interface consequence. Detailed explanations of those mechanisms should be provided in the corresponding documents in `internals/`.
 
 #### Organizing interface descriptions
 
-UI directories commonly represent logical groupings that users recognize as coherent parts of the interface. A directory may represent a screen, a navigation destination or an entire navigation area, a section of a screen, a group of shared components, or an interaction that spans several screens. Any such abstraction can group related descriptions. A single document may suffice for a simple screen.
+Directories under `ui/` commonly represent logical groupings that users recognize as coherent parts of the interface. A directory may represent a screen, a navigation destination or an entire navigation area, a section of a screen, a group of shared components, or an interaction that spans several screens. Any such abstraction can group related descriptions. A single document may suffice for a simple screen.
 
 For example, the following hierarchy places a screen, an editing environment, a navigation area, a workflow, and shared components alongside one another.
 
@@ -172,7 +172,7 @@ The hierarchy need not mirror navigation routes, the component tree, or the sour
 
 > How the system operates.
 
-The Internals directory describes the application from the perspective of the system itself: what inputs it receives, which events it experiences, how it interprets and processes them, what operations it performs in response, and how its internal and external components communicate. Its purpose is to explain how the application works behind the scenes, independently of the specific visual presentation of its functionality.
+The `internals/` directory describes the application from the perspective of the system itself: what inputs it receives, which events it experiences, how it interprets and processes them, what operations it performs in response, and how its internal and external components communicate. Its purpose is to explain how the application works behind the scenes, independently of the specific visual presentation of its functionality.
 
 Its documents should answer questions such as:
 
@@ -196,11 +196,11 @@ Appropriate subjects include:
 - Authentication, authorization, and session management.
 - Synchronization and other internal coordination mechanisms.
 
-Internals may contain detailed technical descriptions wherever necessary to explain the application's design. Its focus remains descriptive: defining the responsibilities, relationships, structures, and behavior of technical components rather than serving as a substitute for source code or generated code-level documentation. Descriptions of interface appearance and observable interactions belong to UI; user-oriented descriptions of capabilities and benefits belong to the Overview.
+The `internals/` directory may contain detailed technical descriptions wherever necessary to explain the application's design. Its focus remains descriptive: defining the responsibilities, relationships, structures, and behavior of technical components rather than serving as a substitute for source code or generated code-level documentation. Descriptions of interface appearance and observable interactions belong in `ui/`. User-oriented descriptions of capabilities and benefits belong in `overview/`.
 
 ### Separation of perspectives
 
-The Overview, UI, and Internals may describe the same feature from different perspectives without duplicating the full contents of one another. The appropriate destination for a piece of information is determined by the perspective of that information, not by the feature to which it belongs.
+Documents in `overview/`, `ui/`, and `internals/` may describe the same feature from different perspectives without duplicating the full contents of one another. The appropriate destination for a piece of information is determined by the perspective of that information, not by the feature to which it belongs.
 
 For example, the following descriptions illustrate how the same feature can be documented across all three perspectives. The particular behaviors are illustrative and impose no requirements on the Project Atlas.
 
@@ -208,25 +208,25 @@ For example, the following descriptions illustrate how the same feature can be d
 
 | Perspective | Description |
 | --- | --- |
-| Overview | The application allows users to create personal accounts, securely access their information, and maintain access to their personal data across multiple devices. |
-| UI | The login screen displays email and password fields and a sign-in button. Selecting the button displays a loading indicator. Failed authentication produces an explanatory error message, while successful authentication redirects the user to the home screen. |
-| Internals | Upon receiving an authentication request, the system validates the supplied credentials and forwards them to the authentication service. If authentication succeeds, the system securely stores the session credentials and updates its authentication state. Expired sessions are renewed through the token refresh mechanism. |
+| `overview/` | The application allows users to create personal accounts, securely access their information, and maintain access to their personal data across multiple devices. |
+| `ui/` | The login screen displays email and password fields and a sign-in button. Selecting the button displays a loading indicator. Failed authentication produces an explanatory error message, while successful authentication redirects the user to the home screen. |
+| `internals/` | Upon receiving an authentication request, the system validates the supplied credentials and forwards them to the authentication service. If authentication succeeds, the system securely stores the session credentials and updates its authentication state. Expired sessions are renewed through the token refresh mechanism. |
 
 #### Hierarchical note organization
 
 | Perspective | Description |
 | --- | --- |
-| Overview | Users can organize their notes into hierarchical folders, allowing them to group related information and maintain a structured personal knowledge base. Notes and folders can be reorganized as their needs evolve. |
-| UI | The notes screen presents folders and notes in a hierarchical tree. Selecting a folder expands its contents. Users can drag notes onto other folders to relocate them, and the destination folder is visually highlighted while a note is dragged over it. |
-| Internals | Each note is associated with a parent folder through a unique identifier. When a relocation request is received, the system validates the destination, updates the parent association, persists the change, and notifies the relevant state observers. Folder relocation requests are validated to prevent circular parent-child relationships. |
+| `overview/` | Users can organize their notes into hierarchical folders, allowing them to group related information and maintain a structured personal knowledge base. Notes and folders can be reorganized as their needs evolve. |
+| `ui/` | The notes screen presents folders and notes in a hierarchical tree. Selecting a folder expands its contents. Users can drag notes onto other folders to relocate them, and the destination folder is visually highlighted while a note is dragged over it. |
+| `internals/` | Each note is associated with a parent folder through a unique identifier. When a relocation request is received, the system validates the destination, updates the parent association, persists the change, and notifies the relevant state observers. Folder relocation requests are validated to prevent circular parent-child relationships. |
 
 #### Offline synchronization
 
 | Perspective | Description |
 | --- | --- |
-| Overview | The application remains usable without an internet connection. Changes made offline are automatically synchronized across devices once connectivity is restored. |
-| UI | When the device loses internet connectivity, an offline indicator appears in the application header. Editing remains available. Once connectivity is restored, the offline indicator disappears and a synchronization indicator is displayed until synchronization is complete. |
-| Internals | When connectivity is lost, the synchronization service suspends outbound requests while local modifications continue to be recorded in a persistent operation queue. Upon receiving a connectivity restoration event, the service processes the pending operations, resolves synchronization conflicts, and updates the local synchronization state. |
+| `overview/` | The application remains usable without an internet connection. Changes made offline are automatically synchronized across devices once connectivity is restored. |
+| `ui/` | When the device loses internet connectivity, an offline indicator appears in the application header. Editing remains available. Once connectivity is restored, the offline indicator disappears and a synchronization indicator is displayed until synchronization is complete. |
+| `internals/` | When connectivity is lost, the synchronization service suspends outbound requests while local modifications continue to be recorded in a persistent operation queue. Upon receiving a connectivity restoration event, the service processes the pending operations, resolves synchronization conflicts, and updates the local synchronization state. |
 
 These examples demonstrate that the distinction applies equally to user-initiated actions, externally triggered events, and persistent system characteristics.
 
@@ -256,7 +256,7 @@ The numbered entries in `development-plan/` define the intended order, scope, an
 
 A phase identifies the work eligible for implementation at that point in the sequence. It may specify which parts of the intended design are to be completed, implemented partially, simulated, prepared for later use, or left untouched. A complete design may therefore extend beyond the scope of the current phase. AI agents follow the authorization rules in [Implementation scope](#implementation-scope).
 
-A phase may identify questions to analyze and decisions to make during execution, including details of the Application Design or Project Conventions. For example, a phase may call for selecting a persistence mechanism once the preceding phases establish the application's data access requirements. The choice remains open until that point. The resulting decision belongs in the relevant Internals document. Similarly, a phase introducing localized resources may provide for defining their organization in Project Conventions.
+A phase may identify questions to analyze and decisions to make during execution, including details of the Application Design or Project Conventions. For example, a phase may call for selecting a persistence mechanism once the preceding phases establish the application's data access requirements. The choice remains open until that point. The resulting decision belongs in the relevant document in `internals/`. Similarly, a phase introducing localized resources may provide for defining their organization in `project-conventions/`.
 
 ### Hierarchy and naming
 
@@ -382,7 +382,7 @@ Ordinary commits and pushes that simply append or publish work on an existing br
 
 ### Branch hierarchy
 
-The Work Log is organized into directories representing Git branches and their historical derivation relationships. A root branch is represented directly under `work-log/`. A branch derived from another branch is represented within the directory corresponding to its parent branch.
+The `work-log/` directory contains subdirectories representing Git branches and their historical derivation relationships. A root branch is represented directly under `work-log/`. A branch derived from another branch is represented within the directory corresponding to its parent branch.
 
 Each Git branch name is represented by a single directory name. Slashes within the branch name are replaced with `~`. Each other character disallowed in directory names on the project's supported filesystems is replaced with `_`. Directory boundaries represent historical branch derivation relationships.
 
@@ -392,9 +392,9 @@ For example, if `feature/authentication` is derived from `main`, `login` is deri
 
 ![Work Log from main through feature~authentication, login, and codex~fix-validation, each with a timestamped entry](assets/svg/branch-hierarchy.svg)
 
-A branch directory in the Work Log may contain both Markdown entries and subdirectories representing subsequent branch paths.
+A branch directory in `work-log/` may contain both Markdown entries and subdirectories representing subsequent branch paths.
 
-Each qualifying unit of work is recorded in a brief Markdown entry in the Work Log directory corresponding to the branch and derivation context in which that work took place.
+Each qualifying unit of work is recorded in a brief Markdown entry under `work-log/` in the directory corresponding to the branch and derivation context in which that work took place.
 
 ### Log entry filenames
 
@@ -458,7 +458,7 @@ AI agents should follow [Preparing main branch commits](#preparing-main-branch-c
 
 ### Lookup
 
-The relevant branch directory in the Work Log is the starting point for recovering development context. Entries are ordered by the UTC timestamps at the start of their filenames, and the latest entries are the primary reference when work resumes. Earlier main branch commits preserve the entries published with each change. Earlier derivation paths after a rebase and related branch directories may provide additional context. The Development Plan, Application Design, and source code provide context for planned work, intended behavior, and actual implementation, respectively.
+The relevant branch directory in `work-log/` is the starting point for recovering development context. Entries are ordered by the UTC timestamps at the start of their filenames, and the latest entries are the primary reference when work resumes. Earlier main branch commits preserve the entries published with each change. Earlier derivation paths after a rebase and related branch directories may provide additional context. The Development Plan, Application Design, and source code provide context for planned work, intended behavior, and actual implementation, respectively.
 
 ## Scratchpad
 
@@ -470,7 +470,7 @@ Internal organization is entirely free within the general Atlas naming conventio
 
 ![Scratchpad with collaboration notes, miscellaneous thoughts, and open questions](assets/svg/scratchpad.svg)
 
-Scratchpad material carries no authority over the Application Design, Development Plan, or Project Conventions. Inclusion establishes no priority, commitment, or authorization to implement. Once a decision is made, the relevant Atlas documents describe the outcome. For example, a selected layout belongs in the UI description, its planned implementation in a development phase, and any adopted naming rule in Project Conventions. Other alternatives may remain in the Scratchpad.
+Scratchpad material carries no authority over the Application Design, Development Plan, or Project Conventions. Inclusion establishes no priority, commitment, or authorization to implement. Once a decision is made, the relevant Atlas documents describe the outcome. For example, a selected layout belongs in `application-design/ui/`, its planned implementation in `development-plan/`, and any adopted naming rule in `project-conventions/`. Other alternatives may remain in `_scratchpad/`.
 
 ### Idea timestamps
 
@@ -496,7 +496,7 @@ Cross-references may connect:
 
 - Documents within the same thematic area or development phase.
 - UI descriptions at different levels of abstraction, such as a workflow and a shared dialog used during one of its steps.
-- Different Application Design perspectives, such as a UI document referring to an authentication mechanism in the Internals.
+- Different Application Design perspectives, such as a document in `ui/` referring to an authentication mechanism described in `internals/`.
 - Development Plan phases to the Application Design documents that define the functionality being developed.
 - Application Design documents to the Development Plan phases relevant to their realization.
 - Project Conventions to the development phases in which those conventions apply.
@@ -535,7 +535,7 @@ The appropriate entry point depends on the information being sought:
 | How documents in different sections relate to one another | [Cross-references](#cross-references) in the relevant documents |
 | Which customizations and exceptions apply to the Atlas itself | `CUSTOMIZE.md`, when present |
 
-For an unfamiliar project, the starting point is `CUSTOMIZE.md` when present, followed by the Application Design's Overview. The Development Plan and the relevant design perspectives provide further context according to the task.
+For an unfamiliar project, the starting point is `CUSTOMIZE.md` when present, followed by `application-design/overview/`. The Development Plan and the relevant design perspectives provide further context according to the task.
 
 The Project Atlas provides the descriptive and design context needed to interpret the project. Source code and other available implementation evidence establish which design elements are operational and how they behave.
 
