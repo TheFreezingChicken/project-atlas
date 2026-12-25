@@ -177,7 +177,11 @@ SVG filenames follow the name of the corresponding Markdown document, including 
 - **Multiple visual variants**<br>
   Each SVG uses the Markdown base name followed by a hyphen and a descriptive `kebab-case` label identifying the state or layout. For example, `color-picker.md` embeds `color-picker-closed.svg` and `color-picker-open.svg`. The setup screen uses `02-setup-compact.svg` and `02-setup-wide.svg` for `02-setup.md`.
 
-For example, `shared/color-picker.md` in the hierarchy above could describe the transition between two states as follows.
+When only one control, marker, or other detail changes, a single illustration of the full layout usually suffices. The Markdown document for the containing screen or component should embed a separate SVG showing just the affected element in its alternative form. A second full illustration is useful when the change also affects the surrounding layout.
+
+For example, `edit-todo.md` could embed `edit-todo.svg` to show the default editing screen. If certain to-do items display a star beside the title, the same document could embed `edit-todo-starred-title.svg` where it explains the star's meaning. This illustration shows only the title and the star.
+
+For a component with two distinct states, `shared/color-picker.md` in the hierarchy above could describe the transition as follows.
 
 ```markdown
 The closed picker shows the current color. Selecting the swatch opens the palette.
