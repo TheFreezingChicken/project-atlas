@@ -158,11 +158,28 @@ Directories under `ui/` commonly represent logical groupings that users recogniz
 
 For example, the following hierarchy places a screen, an editing environment, a navigation area, a workflow, and shared components alongside one another.
 
-![UI with editor tools, a three-step onboarding sequence with optional setup, settings, shared components, and the home screen](assets/svg/ui.svg)
+![UI with editor tools, onboarding with optional setup, settings, a shared color picker with closed and open SVG views, and the home screen](assets/svg/ui.svg)
 
 In this example, `02-setup.md` explains that users with saved preferences skip setup. They go directly from welcome to confirmation. Whenever setup appears, it falls between those two screens, so all three filenames can reflect the [fixed sequence](#fixed-sequences). Confirmation keeps the prefix `03` on both paths.
 
 The hierarchy need not mirror navigation routes, the component tree, or the source code layout. [Cross-references](#cross-references) connect descriptions across branches and levels of abstraction. For example, both `editor/toolbar/formatting.md` and `settings/appearance.md` may link to `shared/color-picker.md`. Each describes where the picker appears and what the selection affects, while the shared document describes the picker itself.
+
+#### Illustrating graphical components
+
+Each graphical component should have one or more SVG illustrations alongside its textual description. The corresponding Markdown document should embed the illustrations near the relevant text using relative paths and descriptive alternative text. A single SVG may show the component's layout. Additional SVGs can show how its appearance changes in response to an interaction.
+
+For example, `shared/color-picker.md` in the hierarchy above could describe the transition between two states as follows.
+
+```markdown
+The closed picker shows the current color. Selecting the swatch opens the palette.
+
+![Closed color picker showing a blue swatch](color-picker-closed.svg)
+
+The palette highlights the current color with a check mark. Selecting another
+color updates the swatch and closes the palette.
+
+![Open palette with a check mark on blue](color-picker-open.svg)
+```
 
 ### Internals
 
