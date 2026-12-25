@@ -154,13 +154,13 @@ References to internal mechanisms are permitted when necessary to explain observ
 
 #### Organizing interface descriptions
 
-Directories under `ui/` commonly represent logical groupings that users recognize as coherent parts of the interface. A directory may represent a screen, a navigation destination or an entire navigation area, a section of a screen, a group of shared components, or an interaction that spans several screens. Any such abstraction can group related descriptions. A single Markdown document may describe a simple screen.
+Directories under `ui/` commonly represent logical groupings that users recognize as coherent parts of the interface. A directory may represent a screen, a navigation destination or an entire navigation area, a section of a screen, a group of shared components, or an interaction that spans several screens. Any such abstraction can group related descriptions. A single Markdown document may describe a simple screen or a single component.
 
 The hierarchy often follows the paths users take through the interface. For example, if users reach account and appearance settings through the same settings screen, both descriptions naturally belong under `settings/`. Elements shared across destinations can be grouped outside the navigation tree under a meaningful abstraction, such as `shared/` for reusable controls or `dialogs/` for common dialogs. The hierarchy is independent of the component tree and source code layout.
 
 The following example shows a selection of UI documents and their associated illustrations.
 
-![UI with editor tools, onboarding with optional setup, settings, SVGs for two visual variants of a shared color picker, and one SVG for the entire home screen](assets/svg/ui.svg)
+![UI hierarchy with SVG illustrations for every Markdown document, including two layouts for setup and two states of the color picker](assets/svg/ui.svg)
 
 In this example, `02-setup.md` explains that users with saved preferences skip setup. They go directly from welcome to confirmation. Whenever setup appears, it falls between those two screens, so all three filenames can reflect the [fixed sequence](#fixed-sequences). Confirmation keeps the prefix `03` on both paths.
 
@@ -175,7 +175,7 @@ SVG filenames follow the name of the corresponding Markdown document, including 
 - **Single visual variant**<br>
   The SVG uses the same base name as the Markdown document. For example, `home.md` embeds `home.svg` to show the entire home screen.
 - **Multiple visual variants**<br>
-  Each SVG uses the Markdown base name followed by a hyphen and a descriptive `kebab-case` label identifying the state or layout. For example, `color-picker.md` embeds `color-picker-closed.svg` and `color-picker-open.svg`. A screen with two layouts might use `02-setup-compact.svg` and `02-setup-wide.svg` for `02-setup.md`.
+  Each SVG uses the Markdown base name followed by a hyphen and a descriptive `kebab-case` label identifying the state or layout. For example, `color-picker.md` embeds `color-picker-closed.svg` and `color-picker-open.svg`. The setup screen uses `02-setup-compact.svg` and `02-setup-wide.svg` for `02-setup.md`.
 
 For example, `shared/color-picker.md` in the hierarchy above could describe the transition between two states as follows.
 
