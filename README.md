@@ -1,10 +1,14 @@
 # Project Atlas
 
-This repository provides a reusable specification for creating and managing a Project Atlas, a continuously maintained body of documentation mapping several functional and organizational aspects of a software project, for human developers and AI agents.
+This repository provides a reusable specification for creating and managing a
+Project Atlas, a continuously maintained body of documentation mapping several
+functional and organizational aspects of a software project, for human
+developers and AI agents.
 
 ## Structure in your project
 
-The [structural specification](index.md) defines the following directories under `project-atlas/` at the root of your project's repository.
+The [structural specification](index.md) defines the following directories under
+`project-atlas/` at the root of your project's repository.
 
 - `project-atlas/application-design/overview/`<br>
   What the application offers.
@@ -13,23 +17,35 @@ The [structural specification](index.md) defines the following directories under
 - `project-atlas/application-design/internals/`<br>
   How the system operates.
 - `project-atlas/development-plan/`<br>
-  Numbered development phases and subphases defining the order, scope, and constraints of planned work.
+  Numbered development phases and subphases defining the order, scope, and
+  constraints of planned work.
 - `project-atlas/project-conventions/` (optional)<br>
-  Rules for organizing, naming, and formatting source code, resources, and other project files.
+  Rules for organizing, naming, and formatting source code, resources, and other
+  project files.
 - `project-atlas/work-log/`<br>
-  Project and repository changes grouped by historical branch context, excluding edits to Scratchpad content.
+  Project and repository changes grouped by historical branch context, excluding
+  edits to Scratchpad content.
 - `project-atlas/_scratchpad/` (optional)<br>
-  Freely organized notes, drafts, questions, and alternatives, with timestamps alongside each idea. Explicitly rejected ideas and their reasons are kept in `_scratchpad/_scrapped/`.
+  Freely organized notes, drafts, questions, and alternatives, with timestamps
+  alongside each idea. Explicitly rejected ideas and their reasons are kept in
+  `_scratchpad/_scrapped/`.
 
 ## Recommended Usage
 
-1. Fork this repository to maintain your own reusable version of the structural specification (optional).
-2. In each project that needs a Project Atlas, add this repository or your fork as a Git submodule to keep it linked to a shared version. 
-3. Tell your AI agents where to find `index.md` so they can read how the Project Atlas is organized and maintained.
+1. Fork this repository to maintain your own reusable version of the structural
+   specification (optional).
+2. In each project that needs a Project Atlas, add this repository or your fork
+   as a Git submodule to keep it linked to a shared version.
+3. Tell your AI agents where to find `index.md` so they can read how the Project
+   Atlas is organized and maintained.
 4. Set up the Project Atlas based on the project's stage.
    - **Existing project**<br>
-     Ask your AI agent to analyze the project and populate the Atlas with what is already in place. Include any planned changes you already know about where relevant, and identify them as planned.
+     Ask your AI agent to analyze the project and populate the Atlas with what
+     is already in place. Include any planned changes you already know about
+     where relevant, and identify them as planned.
    - **New project**<br>
-     Before development begins, create the initial directory structure manually or ask your AI agent to generate it so the Atlas is ready for future work.
-5. Create `project-atlas/CUSTOMIZE.md` to define project-specific customizations and exceptions to the Atlas specification (optional).
+     Before development begins, create the initial directory structure manually
+     or ask your AI agent to generate it so the Atlas is ready for future work.
+5. Create `project-atlas/CUSTOMIZE.md` to define project-specific customizations
+   and exceptions to the Atlas specification (optional).
 6. Have fun and build cool things! 😎
