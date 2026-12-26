@@ -873,7 +873,7 @@ actual implementation, respectively.
 
 ## Scratchpad
 
-The optional `project-atlas/_scratchpad/` directory holds exploratory material
+The optional `project-atlas/_scratchpad/` directory holds draft material
 about any aspect of the project. The leading underscore distinguishes this
 material from established project documentation and places the directory first
 in the Atlas diagrams. Material may stay here indefinitely, even if it never
@@ -1041,7 +1041,7 @@ The appropriate entry point depends on the information being sought:
 | How a design element relates to its planned realization | The relevant Application Design documents and Development Plan phases together |
 | How source code, resources, configuration, build, and debugging files are organized, named, and formatted | `project-conventions/`, when present |
 | What changed in the project or repository and how to recover the context | `work-log/`, following the [branch paths and timestamps](#lookup) |
-| Where to find exploratory material and when an idea was created or revised | [Idea timestamps](#idea-timestamps) in `_scratchpad/` Markdown documents, when present |
+| Where to find draft material and when an idea was created or revised | [Idea timestamps](#idea-timestamps) in `_scratchpad/` Markdown documents, when present |
 | Why an idea was scrapped and whether it may be reconsidered | [Scrapped ideas](#scrapped-ideas) in `_scratchpad/_scrapped/` |
 | How documents in different sections relate to one another | [Cross-references](#cross-references) in the relevant documents |
 | Which customizations and exceptions apply to the Atlas itself | `CUSTOMIZE.md`, when present |
