@@ -17,7 +17,7 @@ The [structural specification](index.md) defines the following directories under
 - `project-atlas/project-conventions/` (optional)<br>
   Rules for organizing, naming, and formatting source code, resources, and other project files.
 - `project-atlas/work-log/`<br>
-  Project and repository changes grouped by historical branch context, excluding Scratchpad changes.
+  Project and repository changes grouped by historical branch context, excluding edits to Scratchpad content.
 - `project-atlas/_scratchpad/` (optional)<br>
   Freely organized notes, drafts, questions, and alternatives, with timestamps alongside each idea. Explicitly rejected ideas and their reasons are kept in `_scratchpad/_scrapped/`.
 

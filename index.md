@@ -43,7 +43,7 @@ The Project Atlas is located in the `project-atlas/` directory at the root of th
 | `application-design/` | Describes the currently intended application.<ul><li>`overview/`<br>What the application offers.</li><li>`ui/`<br>What users see and how they interact with the application.</li><li>`internals/`<br>How the system operates.</li></ul> |
 | `development-plan/` | Defines the order, scope, and constraints of numbered development phases and subphases. |
 | `project-conventions/` | Defines the conventions governing source code, resources, and other project files. |
-| `work-log/` | Records project and repository changes in their historical branch contexts, excluding Scratchpad changes. |
+| `work-log/` | Records project and repository changes in their historical branch contexts, excluding edits to Scratchpad content. |
 | `_scratchpad/` | Holds exploratory notes, drafts, open questions, and alternatives with timestamps for individual ideas. |
 
 The directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents generally describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially in `application-design/`.
@@ -404,11 +404,13 @@ The `work-log/` directory preserves development context across tasks and session
 
 A unit of work qualifies only if it changes the project's contents or structure, the repository's branch topology, or existing commit history. Project changes include edits to source code, resources, configuration, tests, and documentation such as the Application Design, Development Plan, and Project Conventions. Writing a log entry cannot itself justify an entry.
 
-Changes to the [Scratchpad](#scratchpad) are excluded from the Work Log. Each idea carries its own [timestamps](#idea-timestamps). When a task also changes other parts of the project, only the independently qualifying work is recorded. For example, adopting a proposed layout in the Application Design qualifies, while revising the exploratory note does not.
+Edits to [Scratchpad](#scratchpad) content are excluded from the Work Log. Each idea carries its own [timestamps](#idea-timestamps). When a task also changes other parts of the project, only the independently qualifying work is recorded. For example, adopting a proposed layout in the Application Design qualifies, while revising the exploratory note does not.
 
 Read-only inspections, status checks, verification runs, analysis, and discussions that leave the project and repository unchanged are excluded. For example, reviewing a design alone produces no entry. Revising the design document as a result of that review qualifies.
 
-Ordinary commits and pushes that simply append or publish work on an existing branch receive no separate entry. The underlying project change is recorded once. A Git operation qualifies in its own right when it changes which branches exist or how they relate to one another, or rewrites existing commits. Examples include creating or deleting a branch, merging divergent branches, amending a commit, and pushing a rewritten history that replaces earlier commits on the remote. Operations performed solely to integrate Scratchpad changes are subject to the same exclusion as the notes themselves.
+Ordinary commits and pushes that simply append or publish work on an existing branch receive no separate entry. The underlying project change is recorded once. A Git operation qualifies in its own right when it changes which branches exist or how they relate to one another, or rewrites existing commits. Examples include creating or deleting a branch, merging divergent branches, amending a commit, and pushing a rewritten history that replaces earlier commits on the remote.
+
+Scratchpad edits and the Git operations used to integrate them are separate units of work. A change to branch topology or a rewrite of existing commits requires its own entry even when its sole purpose is to integrate Scratchpad edits. For example, a rebase that rewrites feature commits solely to bring in updated notes is recorded in the Work Log. The entry describes the rebase and leaves out the edits to the notes.
 
 ### Branch hierarchy
 
@@ -474,7 +476,7 @@ Projects that need the Work Log to persist across clones, merges, and squashes m
 
 ### Publishing to the main branch
 
-Before a commit is pushed to the project's [main branch](#terminology), its `work-log/` snapshot should contain only entries documenting the work that produced the changes introduced by that commit. Entries already published in earlier commits on the main branch should be removed from the outgoing snapshot. Earlier commits retain their original entries. The main branch snapshot for an update devoted solely to the Scratchpad therefore contains no Work Log entries.
+Before a commit is pushed to the project's [main branch](#terminology), its `work-log/` snapshot should contain only entries documenting the work that produced the changes introduced by that commit. Entries already published in earlier commits on the main branch should be removed from the outgoing snapshot. Earlier commits retain their original entries. When the only content changes are Scratchpad edits, the snapshot retains only entries for independently qualifying repository operations associated with that commit, if any.
 
 This rule applies separately to each main branch commit, including when several are pushed together. Relevance depends on the work that contributed to the result, regardless of the source branches, original commit boundaries, or method of integration. Prior publication on a different branch alone does not disqualify an entry.
 
@@ -649,7 +651,7 @@ Update the [Status section](#status-sections) of each affected terminal phase do
 
 ### Recording completed requests
 
-Apply the [entry criteria](#what-qualifies-for-an-entry) to the actual outcome of each request. Skip the entry entirely if nothing qualifies. Exclude Scratchpad edits and Git operations performed solely to integrate them, even when the same request includes other work. Record only the qualifying changes. Do not add entries for routine commits or pushes of work already recorded.
+Apply the [entry criteria](#what-qualifies-for-an-entry) to the actual outcome of each request. Skip the entry entirely if nothing qualifies. Exclude edits to Scratchpad content. Assess each Git operation separately and record any change to branch topology or rewrite of existing commits, even if the operation solely integrates Scratchpad edits. Do not add entries for routine commits or pushes of work already recorded.
 
 Automatically create one Markdown entry for each qualifying unit of work in the [Work Log](#work-log). Follow the [branch hierarchy](#branch-hierarchy) and [filename conventions](#log-entry-filenames). Use the instant the change was completed for the UTC timestamp and include the system's local time and offset for that same instant.
 
