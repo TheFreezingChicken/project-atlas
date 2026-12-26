@@ -5,6 +5,14 @@ Project Atlas, a continuously maintained body of documentation mapping several
 functional and organizational aspects of a software project, for human
 developers and AI agents.
 
+Unlike some projects with similar goals, Project Atlas is designed to stay
+lightweight, largely AI-agnostic, and almost entirely text-based. Requests and
+suggestions to add MCP servers, complex tooling, or similar features will
+likely be declined to keep the specification simple and avoid unnecessary
+clutter in projects that use it. If you need more, you're welcome to fork this
+repository and extend it to suit your needs under the terms of the
+[Apache License 2.0](LICENSE).
+
 ## Structure in your project
 
 The [structural specification](index.md) defines the following directories under
