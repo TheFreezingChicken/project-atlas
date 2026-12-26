@@ -48,7 +48,7 @@ The Project Atlas is located in the `project-atlas/` directory at the root of th
 
 The directories use hierarchical structures composed primarily of subdirectories and Markdown documents. Subdirectories organize related information, while documents generally describe individual subjects. Other file formats may be used where a particular subject requires a more suitable representation, especially in `application-design/`.
 
-Directory and file names use descriptive English names in `kebab-case`. Numeric prefixes are optional for [fixed sequences in the Application Design](#fixed-sequences) and required for Development Plan phases. The Work Log defines its own branch paths and entry filenames. The leading underscore in [`_scratchpad/`](#scratchpad) is an explicit exception to `kebab-case` for that root directory alone.
+Directory and file names use descriptive English names in `kebab-case`. Numeric prefixes are optional for [fixed sequences in the Application Design](#fixed-sequences) and required for Development Plan phases. The Work Log defines its own branch paths and entry filenames. The leading underscores in [`_scratchpad/`](#scratchpad) and [`_scratchpad/_scrapped/`](#scrapped-ideas) are explicit exceptions to `kebab-case`.
 
 ## Application Design
 
@@ -492,13 +492,13 @@ The relevant branch directory in `work-log/` is the starting point for recoverin
 
 ## Scratchpad
 
-The optional `project-atlas/_scratchpad/` directory holds exploratory material about any aspect of the project. The leading underscore marks the contents as provisional and places the directory first in the Atlas diagrams. Material may stay here indefinitely, even if it never leads to a decision or a development phase.
+The optional `project-atlas/_scratchpad/` directory holds exploratory material about any aspect of the project. The leading underscore distinguishes this material from established project documentation and places the directory first in the Atlas diagrams. Material may stay here indefinitely, even if it never leads to a decision or a development phase.
 
 The Scratchpad may contain rough notes, brainstorming, open questions, experiments, drafts, or detailed proposals. Mutually incompatible alternatives can coexist. For example, a single note might compare two navigation layouts, sketch a possible naming convention, and list questions about both.
 
-Internal organization is entirely free within the general Atlas naming conventions. Files and directories may coexist at any depth. Related material may be grouped by subject, and unrelated fragments may share a document. The placement of [idea timestamps](#idea-timestamps) is flexible. No template, minimum level of detail, status tracking, or review process is required.
+Apart from the reserved location and decision record for [scrapped ideas](#scrapped-ideas), internal organization is free within the general Atlas naming conventions. Files and directories may coexist at any depth. Related material may be grouped by subject, and unrelated fragments may share a document. The placement of [idea timestamps](#idea-timestamps) is flexible. There is no general requirement for a template, minimum level of detail, status tracking, or review process.
 
-![Scratchpad with collaboration notes, miscellaneous thoughts, and open questions](assets/svg/scratchpad.svg)
+![Scratchpad with a scrapped online-only login proposal, collaboration notes, miscellaneous thoughts, and open questions](assets/svg/scratchpad.svg)
 
 Scratchpad material carries no authority over the Application Design, Development Plan, or Project Conventions. Inclusion establishes no priority, commitment, or authorization to implement. Once a decision is made, the relevant Atlas documents describe the outcome. For example, a selected layout belongs in `application-design/ui/`, its planned implementation in `development-plan/`, and any adopted naming rule in `project-conventions/`. Other alternatives may remain in `_scratchpad/`.
 
@@ -517,6 +517,37 @@ Could guests comment on a shared workspace without joining it?
 ```
 
 The timestamps reflect edits to the idea itself, independently of when the file is committed, moved, or merged. AI agents should follow [Maintaining the Scratchpad](#maintaining-the-scratchpad).
+
+### Scrapped ideas
+
+An idea is scrapped only when the user explicitly rejects it. Deferring a decision or choosing another proposal leaves the remaining alternatives open unless the user says otherwise.
+
+Scrapped ideas move to `_scratchpad/_scrapped/`, created when needed. The directory retains the organizational freedom of `_scratchpad/`. If a document contains several ideas, only the rejected idea moves into a separate document. The others and their timestamps remain unchanged. The move preserves the full original content, illustrations, and associated resources. Relative links are updated so that shared resources remain accessible from every document that uses them.
+
+Each scrapped idea begins with a `## Why it was scrapped` section immediately after its title. The section records the reasons for the decision and a `Scrapped` timestamp in ISO 8601 UTC. This timestamp records when the user rejected the idea. It is independent of `Created` and `Updated`, which remain unchanged by the decision.
+
+For example, `_scrapped/online-only-login.md` might begin as follows.
+
+```markdown
+# Online-only login
+
+## Why it was scrapped
+
+Scrapped: 2026-12-24T18:35:00Z
+
+Requiring a connection at every sign-in would prevent field staff from
+opening the application offline.
+
+## Original idea
+
+Created: 2026-12-06T09:30:00Z · Updated: 2026-12-08T14:15:00Z
+
+Validate credentials with the remote service at every sign-in.
+```
+
+When a single decision covers an entire directory, the directory moves as a unit. A dedicated Markdown document may hold the shared reasons and timestamp. In that case, the opening `## Why it was scrapped` section of every other Markdown document in the directory and its subdirectories links directly to the shared explanation.
+
+A rejection stands unless the user changes it. Only the user may explicitly flag an idea for future review, for example when a limitation of an external technology might change. The decision section records the condition for review. The idea remains in `_scrapped/` until the user reverses the decision. AI agents should follow [Handling scrapped ideas](#handling-scrapped-ideas).
 
 ## Cross-references
 
@@ -562,6 +593,7 @@ The appropriate entry point depends on the information being sought:
 | How source code, resources, configuration, build, and debugging files are organized, named, and formatted | `project-conventions/`, when present |
 | What changed in the project or repository and how to recover the context | `work-log/`, following the [branch paths and timestamps](#lookup) |
 | Where to find exploratory material and when an idea was created or revised | [Idea timestamps](#idea-timestamps) in `_scratchpad/` Markdown documents, when present |
+| Why an idea was scrapped and whether it may be reconsidered | [Scrapped ideas](#scrapped-ideas) in `_scratchpad/_scrapped/` |
 | How documents in different sections relate to one another | [Cross-references](#cross-references) in the relevant documents |
 | Which customizations and exceptions apply to the Atlas itself | `CUSTOMIZE.md`, when present |
 
@@ -640,6 +672,12 @@ Do not start this workflow automatically. Identify the actual main branch and cu
 1. Isolate the agreed Scratchpad changes from unrelated work and commit them separately on the agreed branch.
 2. Integrate the update into the main branch as soon as the notes are finalized, following the [main branch publication rules](#publishing-to-the-main-branch).
 3. Once integration is confirmed, rebase the current work onto the updated main branch if the user approved that step. If this would rewrite published commits, stop and discuss the consequences and alternatives with the user before proceeding.
+
+#### Handling scrapped ideas
+
+Move an idea to `_scratchpad/_scrapped/` only on the user's explicit decision. Follow [Scrapped ideas](#scrapped-ideas) when recording the decision, preserving the original material, and updating links. If the reasons are unclear, ask the user instead of inferring them. Mark an idea for future review only at the user's explicit request.
+
+Before proposing a solution, check `_scratchpad/_scrapped/` for similar ideas and read the relevant reasons, including any linked explanation. Do not revive a scrapped proposal on your own. If the user requests reconsideration or an explicitly recorded review condition is met, explain what has changed and how it affects the original reasons before proposing the idea again. Leave the decision to the user.
 
 ### Preparing main branch commits
 
