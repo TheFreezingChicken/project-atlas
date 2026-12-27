@@ -740,20 +740,27 @@ laid the groundwork for it.
 
 ### Entries in each commit
 
-On secondary branches, each commit retains existing entries and adds those
-for newly completed work. Entries accumulate across commits and integrations
-between secondary branches, regardless of how deeply the branches are nested.
+During development on secondary branches, entries accumulate across commits
+and integrations between secondary branches, regardless of how deeply the
+branches are nested.
 
-Cleanup applies only to the [main branch](#terminology). Each main branch
-commit contains only entries for the work that produced the changes it
-introduces outside `work-log/`. This includes relevant intermediate steps,
-even when their effects are no longer visible in the final changes.
+Each commit on the [main branch](#terminology) contains only entries for the
+work that produced the changes it introduces outside `work-log/`. This
+includes relevant intermediate steps, even when their effects are no longer
+visible in the final changes.
 
 Before each main branch commit is created, every entry that appeared in any
 earlier main branch commit is removed from the proposed `work-log/` snapshot.
-Earlier commits retain their entries. No separate commit is made for cleanup.
+Earlier commits retain their entries. The main branch never receives a
+separate commit solely for cleanup.
+
 A commit limited to Scratchpad edits leaves existing entries intact on a
 secondary branch and contains no entries on the main branch.
+
+When a secondary branch is ready for a squash merge into the main branch,
+its final commit may be dedicated to preparing the `work-log/` snapshot.
+The squash combines that cleanup and the project changes into a single
+main branch commit.
 
 For example, one commit on a secondary branch changes the login screen and
 another adds input validation. The second commit retains both entries. A
@@ -1223,7 +1230,7 @@ Follow the timing the user specifies for each action.
 Apply the [entry rules for each commit](#entries-in-each-commit) according to
 the destination branch. Keep entries for uncommitted work with that work.
 
-On secondary branches, preserve existing entries and add entries for new
+During development on secondary branches, preserve entries and add new ones for
 qualifying work. When integrating one secondary branch into another, retain
 the accumulated entries from both branches.
 
@@ -1242,8 +1249,13 @@ together.
    branch.
 4. Verify that the entire proposed `work-log/` snapshot is free of previously
    recorded main branch entries before committing. Leave it empty if nothing
-   qualifies. Never defer cleanup to a later commit or create a separate
-   commit for it.
+   qualifies. Never defer cleanup to a later main branch commit or create a
+   separate cleanup commit on the main branch.
+
+When preparing a squash merge into the main branch, you may commit the
+cleanup separately on the secondary branch. Include that commit in the
+squash and verify the resulting snapshot before creating the single main
+branch commit.
 
 When [undoing a commit](#undoing-a-commit) while keeping its changes, recover
 the entries for those changes before removing the commit from history.
