@@ -32,8 +32,9 @@ The [structural specification](index.md) defines the following directories under
   project files.
 - `project-atlas/work-log/`<br>
   Timestamped entries for project changes, stored directly in this directory.
-  Each commit contains only the entries for its own changes. Scratchpad edits
-  and version control operations are excluded.
+  Entries accumulate on secondary branches. Each main branch commit keeps
+  only the entries for the work it introduces. Scratchpad edits and version
+  control operations are excluded.
 - `project-atlas/_scratchpad/` (optional)<br>
   Freely organized notes, drafts, questions, and alternatives, with timestamps
   for each idea and a changelog at the end of each Markdown document. Explicitly
