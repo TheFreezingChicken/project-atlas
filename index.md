@@ -52,7 +52,7 @@ contain `project-conventions/`, `_scratchpad/`, and `CUSTOMIZE.md`.
 | `application-design/` | Describes the currently intended application.<ul><li>`overview/`<br>What the application offers.</li><li>`ui/`<br>What users see and how they interact with the application.</li><li>`internals/`<br>How the system operates.</li></ul> |
 | `development-plan/` | Defines the order, scope, and constraints of numbered development phases and subphases. |
 | `project-conventions/` | Defines the conventions governing source code, resources, and other project files. |
-| `work-log/` | Records project changes, excluding Scratchpad edits and version control operations. Each commit contains only entries for its own changes. |
+| `work-log/` | Records project changes, excluding Scratchpad edits and version control operations. Entries accumulate on secondary branches. Each main branch commit keeps only entries for the work it introduces. |
 | `_scratchpad/` | Holds notes, drafts, open questions, and alternatives with timestamps for individual ideas and a changelog in each Markdown document. |
 
 The directories use hierarchical structures composed primarily of subdirectories
@@ -740,27 +740,41 @@ laid the groundwork for it.
 
 ### Entries in each commit
 
-Each commit contains only entries for the changes it introduces outside
-`work-log/`. This rule applies when the commit is created, on every branch at
-every level of nesting, regardless of when or whether the commit is published.
+During development on secondary branches, entries accumulate across commits
+and integrations between secondary branches, regardless of how deeply the
+branches are nested.
 
-All previously committed entries, including those inherited from other
-branches, are removed from the `work-log/` snapshot as part of the next commit
-made for another purpose. No separate commit is made to record or publish
-their removal. Earlier commits retain their own entries. A commit with no
-qualifying changes, such as one limited to Scratchpad edits, contains no entries.
+Each commit on the [main branch](#terminology) contains only entries for the
+work that produced the changes it introduces outside `work-log/`. This
+includes relevant intermediate steps, even when their effects are no longer
+visible in the final changes.
 
-A commit may contain several entries. When work spans commits, each commit
-records only its own part. For example, if one commit changes the login screen
-and the next adds input validation, the second contains only the validation
-entry. Entries for changes left out of the commit remain available with the
-uncommitted work. AI agents should follow [Preparing and undoing
+Before each main branch commit is created, every entry that appeared in any
+earlier main branch commit is removed from the proposed `work-log/` snapshot.
+Earlier commits retain their entries. The main branch never receives a
+separate commit solely for cleanup.
+
+A commit limited to Scratchpad edits leaves existing entries intact on a
+secondary branch and contains no entries on the main branch.
+
+When a secondary branch is ready for a squash merge into the main branch,
+its final commit may be dedicated to preparing the `work-log/` snapshot.
+The squash combines that cleanup and the project changes into a single
+main branch commit.
+
+For example, one commit on a secondary branch changes the login screen and
+another adds input validation. The second commit retains both entries. A
+squash merge of both changes into the main branch includes both entries.
+If only the validation change is integrated, only its entry belongs in the
+main branch commit. Both entries remain on the source branch.
+
+AI agents should follow [Preparing and undoing
 commits](#preparing-and-undoing-commits).
 
 ### Undoing a commit
 
-When a commit is removed from history but its project changes are kept, its
-Work Log entries are recovered alongside those changes. They remain available
+When a commit is removed from history but its project changes are kept, the
+entries for those changes are recovered alongside them. They remain available
 for review. Only entries relevant to the work included in a subsequent commit
 may be reintroduced, in whole or in part.
 
@@ -1213,25 +1227,41 @@ Follow the timing the user specifies for each action.
 > pushing, explain the conflict to the user, and ask how to proceed. Do not
 > force-push.
 
-Apply the [entry rules for each commit](#entries-in-each-commit) before
-creating it, including when preparing several commits together.
+Apply the [entry rules for each commit](#entries-in-each-commit) according to
+the destination branch. Keep entries for uncommitted work with that work.
 
-1. Identify the changes included in the commit outside `work-log/`.
-2. Remove all previously committed entries from the proposed snapshot,
-   including any in older subdirectories.
-3. Include only entries for qualifying changes in this commit. Split an entry
-   if it also describes work left out of the commit. Preserve the remaining
-   portion with the uncommitted work.
-4. Check the entire `work-log/` snapshot against the included changes. Leave
-   it empty if nothing qualifies. Never create a commit just to record or
-   publish the removal of old entries. Include it in the next commit made for
-   another purpose.
+During development on secondary branches, preserve entries and add new ones for
+qualifying work. When integrating one secondary branch into another, retain
+the accumulated entries from both branches.
+
+Complete these steps before creating each main branch commit, including a
+squash merge. Apply them separately even when preparing several commits
+together.
+
+1. Compare the changes outside `work-log/` with the preceding main branch
+   state. Review entries from all contributing commits, including any missing
+   from the source branch's latest snapshot.
+2. Keep entries for all work that contributed to the result, including
+   intermediate steps. Split entries that also describe unrelated work,
+   leaving the source entries intact.
+3. Remove every entry already recorded in any earlier main branch commit.
+   Never discard an entry solely because it was committed on a secondary
+   branch.
+4. Verify that the entire proposed `work-log/` snapshot is free of previously
+   recorded main branch entries before committing. Leave it empty if nothing
+   qualifies. Never defer cleanup to a later main branch commit or create a
+   separate cleanup commit on the main branch.
+
+When preparing a squash merge into the main branch, you may commit the
+cleanup separately on the secondary branch. Include that commit in the
+squash and verify the resulting snapshot before creating the single main
+branch commit.
 
 When [undoing a commit](#undoing-a-commit) while keeping its changes, recover
-its entries before removing the commit from history. Preserve them with the
-retained work for review. Decide which entries or portions still apply when
-preparing a replacement commit. Do not automatically include all recovered
-entries.
+the entries for those changes before removing the commit from history.
+Leave inherited entries in place without duplicating them. Keep recovered
+entries with the retained work for review. When preparing a replacement
+commit, decide which entries or portions still apply.
 
 If the user wants to discard the work itself, follow their instructions for
 the associated entries. Ask before discarding them if the intent is unclear.
