@@ -13,6 +13,12 @@ clutter in projects that use it. If you need more, you're welcome to fork this
 repository and extend it to suit your needs under the terms of the
 [Apache License 2.0](LICENSE).
 
+## Versioning
+
+This repository follows [Semantic Versioning](https://semver.org/). All
+`0.x` releases are unstable and may introduce breaking changes. The first
+stable release will be `1.0.0`.
+
 ## Structure in your project
 
 The [structural specification](index.md) defines the following directories under
