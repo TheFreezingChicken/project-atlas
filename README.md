@@ -31,12 +31,13 @@ The [structural specification](index.md) defines the following directories under
   Rules for organizing, naming, and formatting source code, resources, and other
   project files.
 - `project-atlas/work-log/`<br>
-  Project and repository changes grouped by historical branch context, excluding
-  edits to Scratchpad content.
+  Timestamped entries for project changes, stored directly in this directory.
+  Each commit contains only the entries for its own changes. Scratchpad edits
+  and version control operations are excluded.
 - `project-atlas/_scratchpad/` (optional)<br>
   Freely organized notes, drafts, questions, and alternatives, with timestamps
-  alongside each idea. Explicitly rejected ideas and their reasons are kept in
-  `_scratchpad/_scrapped/`.
+  for each idea and a changelog at the end of each Markdown document. Explicitly
+  rejected ideas and their reasons are kept in `_scratchpad/_scrapped/`.
 
 ## Recommended Usage
 

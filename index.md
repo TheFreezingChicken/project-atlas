@@ -35,9 +35,9 @@ about the Project Atlas.
 
 | Term | Usual meaning |
 | --- | --- |
-| Project Atlas specification | The rules and conventions defined in this Markdown document (`index.md`). |
+| Project Atlas specification<br>or<br>Atlas specification | The rules and conventions defined in this Markdown document (`index.md`). |
 | Project Atlas or Atlas | The documentation maintained for the project at hand in `project-atlas/`. Depending on the context, the name may also refer to the specification itself. |
-| Main branch | The primary branch of a Git repository, whatever its name. The branch name `main` in examples is illustrative. |
+| Main branch | The primary branch of a repository, whatever its name. |
 
 ## Root structure
 
@@ -52,8 +52,8 @@ contain `project-conventions/`, `_scratchpad/`, and `CUSTOMIZE.md`.
 | `application-design/` | Describes the currently intended application.<ul><li>`overview/`<br>What the application offers.</li><li>`ui/`<br>What users see and how they interact with the application.</li><li>`internals/`<br>How the system operates.</li></ul> |
 | `development-plan/` | Defines the order, scope, and constraints of numbered development phases and subphases. |
 | `project-conventions/` | Defines the conventions governing source code, resources, and other project files. |
-| `work-log/` | Records project and repository changes in their historical branch contexts, excluding edits to Scratchpad content. |
-| `_scratchpad/` | Holds notes, drafts, open questions, and alternatives with timestamps for individual ideas. |
+| `work-log/` | Records project changes, excluding Scratchpad edits and version control operations. Each commit contains only entries for its own changes. |
+| `_scratchpad/` | Holds notes, drafts, open questions, and alternatives with timestamps for individual ideas and a changelog in each Markdown document. |
 
 The directories use hierarchical structures composed primarily of subdirectories
 and Markdown documents. Subdirectories organize related information, while
@@ -64,7 +64,7 @@ in `application-design/`.
 Directory and file names use descriptive English names in `kebab-case`. Numeric
 prefixes are optional for [fixed sequences in the Application
 Design](#fixed-sequences) and required for Development Plan phases. The Work Log
-defines its own branch paths and entry filenames. The leading underscores in
+defines its own entry filenames. The leading underscores in
 [`_scratchpad/`](#scratchpad) and [`_scratchpad/_scrapped/`](#scrapped-ideas)
 are explicit exceptions to `kebab-case`.
 
@@ -655,90 +655,34 @@ follow [Applying project conventions](#applying-project-conventions).
 ## Work Log
 
 The `work-log/` directory preserves development context across tasks and
-sessions. Entries record changes as they are made or when the corresponding unit
-of work is complete.
+sessions. Each qualifying unit of work has a brief Markdown entry directly in
+`work-log/`, with no subdirectories. Entries record changes as they are made
+or when the corresponding unit of work is complete.
 
 ### What qualifies for an entry
 
-A unit of work qualifies only if it changes the project's contents or structure,
-the repository's branch topology, or existing commit history. Project changes
-include edits to source code, resources, configuration, tests, and documentation
-such as the Application Design, Development Plan, and Project Conventions.
-Writing a log entry cannot itself justify an entry.
+Entries describe changes to the project itself, including source code,
+resources, configuration, tests, and documentation such as the Application
+Design, Development Plan, and Project Conventions.
 
-Edits to [Scratchpad](#scratchpad) content are excluded from the Work Log. Each
-idea carries its own [timestamps](#idea-timestamps). When a task also changes
-other parts of the project, only the independently qualifying work is recorded.
+Repository structure is a subject for an entry only when the work specifically
+aims to reorganize a section of the repository. For example, an entry may
+describe how a single application module was divided into several packages
+and why.
+
+Entries omit version control operations, including creating, renaming, or
+deleting branches, merging, rebasing, committing, and pushing. If resolving a
+conflict changes application behavior, only the behavior change qualifies.
+
+Edits to [Scratchpad](#scratchpad) content are excluded. Each document records
+them in its own [changelog](#document-changelog). When a task also changes other
+parts of the project, only independently qualifying work enters the Work Log.
 For example, adopting a proposed layout in the Application Design qualifies,
 while revising the original Scratchpad note does not.
 
-Read-only inspections, status checks, verification runs, analysis, and
-discussions that leave the project and repository unchanged are excluded. For
-example, reviewing a design alone produces no entry. Revising the design
-document as a result of that review qualifies.
-
-Ordinary commits and pushes that simply append or publish work on an existing
-branch receive no separate entry. The underlying project change is recorded
-once. A Git operation qualifies in its own right when it changes which branches
-exist or how they relate to one another, or rewrites existing commits. Examples
-include creating or deleting a branch, merging divergent branches, amending a
-commit, and pushing a rewritten history that replaces earlier commits on the
-remote.
-
-Scratchpad edits and the Git operations used to integrate them are separate
-units of work. A change to branch topology or a rewrite of existing commits
-requires its own entry even when its sole purpose is to integrate Scratchpad
-edits. For example, a rebase that rewrites feature commits solely to bring in
-updated notes is recorded in the Work Log. The entry describes the rebase and
-leaves out the edits to the notes.
-
-### When to include an entry
-
-Each tracked entry belongs in the first commit that can record the change it
-describes. When a commit itself completes a qualifying Git operation, it
-includes the entry for that operation. For example, a merge entry is drafted
-in the past tense on the assumption that the merge will succeed. It becomes
-part of the record when the merge commit is created.
-
-When an operation has no commit of its own, a dedicated commit on the affected
-branch should record it immediately whenever practical. For branch creation,
-this is the first commit on the new branch. For a rebase, it is the first new
-commit on the rebased branch after the rebase completes. Commits replayed
-during the rebase do not carry the entry for that rebase. If a dedicated
-commit is impractical, the entry belongs in the next new commit on the
-affected branch.
-
-A dedicated commit includes only the entry for the operation, subject to the
-[main branch publication rules](#publishing-to-the-main-branch). Committing
-the entry does not itself require another entry.
-
-### Branch hierarchy
-
-The `work-log/` directory contains subdirectories representing Git branches and
-their historical derivation relationships. A root branch is represented directly
-under `work-log/`. A branch derived from another branch is represented within
-the directory corresponding to its parent branch.
-
-Each Git branch name is represented by a single directory name. Slashes within
-the branch name are replaced with `~`. Each other character disallowed in
-directory names on the project's supported filesystems is replaced with `_`.
-Directory boundaries represent historical branch derivation relationships.
-
-For example, `feature/login|fallback` is represented as `feature~login_fallback`
-when a supported filesystem disallows `|` in directory names.
-
-For example, if `feature/authentication` is derived from `main`, `login` is
-derived from `feature/authentication`, and `codex/fix-validation` is derived
-from `login`, the Work Log may be organized as follows:
-
-![Work Log from main through feature~authentication, login, and codex~fix-validation, each with a timestamped entry](assets/svg/branch-hierarchy.svg)
-
-A branch directory in `work-log/` may contain both Markdown entries and
-subdirectories representing subsequent branch paths.
-
-Each qualifying unit of work is recorded in a brief Markdown entry under
-`work-log/` in the directory corresponding to the branch and derivation context
-in which that work took place.
+Maintaining the Work Log itself never justifies an entry. Read-only inspections,
+status checks, verification runs, analysis, and discussions that leave the
+project unchanged are also excluded.
 
 ### Log entry filenames
 
@@ -794,104 +738,42 @@ reference to the corresponding Development Plan phase provides the details. An
 entry may briefly identify a pending task when the work recorded in that entry
 laid the groundwork for it.
 
-Log entries need not correspond one-to-one with Git commits. A unit of work
-may span multiple commits, several units may be included in one commit, and
-work may be documented even if it does not produce a commit. Entries need no
-commit hash. This separation allows individual work steps to remain
-available even when Git commits are squashed, provided the log files themselves
-are preserved.
+### Entries in each commit
 
-### Rebases and historical branch contexts
+Each commit contains only entries for the changes it introduces outside
+`work-log/`. This rule applies when the commit is created, on every branch at
+every level of nesting, regardless of when or whether the commit is published.
 
-The hierarchy represents historical branch contexts in addition to the current
-Git branch topology. When a branch is rebased onto a different parent branch,
-existing entries stay at their original paths, and subsequent entries are added
-under the path corresponding to the new derivation context.
+All previously committed entries, including those inherited from other
+branches, are removed from the `work-log/` snapshot as part of the next commit
+made for another purpose. No separate commit is made to record or publish
+their removal. Earlier commits retain their own entries. A commit with no
+qualifying changes, such as one limited to Scratchpad edits, contains no entries.
 
-An entry for a completed rebase records the original and resulting branch
-contexts under the resulting branch path. A separate entry under the original
-path is appropriate only when preparation independently [qualifies for an
-entry](#what-qualifies-for-an-entry). Identifying the current parent and the
-intended target alone requires no entry.
+A commit may contain several entries. When work spans commits, each commit
+records only its own part. For example, if one commit changes the login screen
+and the next adds input validation, the second contains only the validation
+entry. Entries for changes left out of the commit remain available with the
+uncommitted work. AI agents should follow [Preparing and undoing
+commits](#preparing-and-undoing-commits).
 
-In the example below, `authentication` initially derives from `main`. The
-`update imports` entry records changes to imports made in preparation for the
-new module layout. The `rebased` entry under
-`development/authentication/` can say “Rebased `authentication` from `main` onto
-`development`.”
+### Undoing a commit
 
-![Work Log preserves authentication entries under main and records subsequent entries under development/authentication](assets/svg/rebase.svg)
+When a commit is removed from history but its project changes are kept, its
+Work Log entries are recovered alongside those changes. They remain available
+for review. Only entries relevant to the work included in a subsequent commit
+may be reintroduced, in whole or in part.
 
-A rebase alone leaves earlier entries intact and exclusively at their original
-paths. Deleting a Git branch does not automatically require deleting its
-corresponding log entries.
-
-### Maintenance and retention
-
-During ordinary development, the Work Log is maintained by appending new
-entries. Timestamps establish chronological order. Entry age alone imposes no
-retention limit. Once written, an entry preserves the record of its original
-unit of work. Its content may be amended only to document work from that same
-unit that was originally omitted. Work performed later is recorded in a new
-entry. Planned work is documented in the Development Plan.
-
-Outside the [main branch publication rules](#publishing-to-the-main-branch),
-each project determines when older or irrelevant entries may be removed. AI
-agents should follow the procedure in [Recording completed
-requests](#recording-completed-requests) when adding or amending log entries.
-
-Projects that need the Work Log to persist across clones, merges, and squashes
-must configure their version-control rules to track log entries. Removing
-tracked log entries reduces their presence in the current working tree but does
-not by itself remove their earlier versions from Git's stored history.
-
-### Publishing to the main branch
-
-Before a commit is pushed to the project's [main branch](#terminology), its
-`work-log/` snapshot should contain only entries documenting the work that
-produced the changes introduced by that commit. Entries already published in
-earlier commits on the main branch should be removed from the outgoing snapshot.
-Earlier commits retain their original entries. When the only content changes are
-Scratchpad edits, the snapshot retains only entries for independently qualifying
-repository operations associated with that commit, if any.
-
-This rule applies separately to each main branch commit, including when several
-are pushed together. Relevance depends on the work that contributed to the
-result, regardless of the source branches, original commit boundaries, or method
-of integration. Prior publication on a different branch alone does not
-disqualify an entry.
-
-The outgoing snapshot may retain, combine, or split entries to reflect the work
-included in each resulting commit. Unrelated work and discarded changes that did
-not contribute to the result are excluded. Intermediate steps that contributed
-to the result remain relevant even when their effects are no longer visible in
-the final diff. These adjustments apply only to the outgoing copies. Original
-entries in published commits remain intact.
-
-For example, a source branch may contain entries for a login fix and a settings
-redesign. A cherry-pick that brings only the login fix to the main branch should
-include the relevant login entries and omit the settings entries. If a single
-source entry covers both changes, the destination entry should describe only the
-work carried over. The source branch's entry remains intact.
-
-A squash merge may bring together a temporary implementation, its permanent
-replacement, and the removal of the temporary code. All three entries may remain
-in the resulting commit because they document successive steps toward the same
-outcome.
-
-AI agents should follow [Preparing main branch
-commits](#preparing-main-branch-commits).
+When the work itself is discarded, the user's request determines what happens
+to the corresponding entries.
 
 ### Lookup
 
-The relevant branch directory in `work-log/` is the starting point for
-recovering development context. Entries are ordered by the UTC timestamps at the
-start of their filenames, and the latest entries are the primary reference when
-work resumes. Earlier main branch commits preserve the entries published with
-each change. Earlier derivation paths after a rebase and related branch
-directories may provide additional context. The Development Plan, Application
-Design, and source code provide context for planned work, intended behavior, and
-actual implementation, respectively.
+Entries in `work-log/` are ordered by the UTC timestamps at the start of their
+filenames. For earlier work, the relevant entries are in the commits that
+introduced the changes. The Development Plan, Application Design, and source
+code provide context for planned work, intended behavior, and actual
+implementation, respectively.
 
 ## Scratchpad
 
@@ -906,11 +788,12 @@ experiments, drafts, or detailed proposals. Mutually incompatible alternatives
 can coexist. For example, a single note might compare two navigation layouts,
 sketch a possible naming convention, and list questions about both.
 
-Apart from the reserved location and decision record for [scrapped
-ideas](#scrapped-ideas), internal organization is free within the general Atlas
-naming conventions. Files and directories may coexist at any depth. Related
-material may be grouped by subject, and unrelated fragments may share a
-document. The placement of [idea timestamps](#idea-timestamps) is flexible.
+Apart from the [document changelog](#document-changelog) and the reserved
+location and decision record for [scrapped ideas](#scrapped-ideas), internal
+organization is free within the general Atlas naming conventions. Files and
+directories may coexist at any depth. Related material may be grouped by
+subject, and unrelated fragments may share a document. The placement of
+[idea timestamps](#idea-timestamps) is flexible.
 There is no general requirement for a template, minimum level of detail, status
 tracking, or review process.
 
@@ -958,6 +841,36 @@ The timestamps reflect edits to the idea itself, independently of when the file
 is committed, moved, or merged. AI agents should follow [Maintaining the
 Scratchpad](#maintaining-the-scratchpad).
 
+### Document changelog
+
+Every Scratchpad Markdown document ends with a single `## Changelog` section.
+It records the creation and each subsequent revision of an idea or draft.
+Entries are ordered by UTC timestamp, newest first and oldest last. Each
+entry briefly describes what changed in general terms. In a collection, the
+description identifies the affected idea.
+
+Each entry starts directly with a two-item list showing the instant of the
+change in [UTC and local time](#idea-timestamps). A blank line separates the
+list from the description.
+Earlier entries remain in the document across revisions and commits.
+
+For example, the document containing the shared workspaces idea above might
+end as follows.
+
+```markdown
+## Changelog
+
+- UTC: 2026-12-08T14:15:00Z
+- Local: 2026-12-08T09:15:00-05:00
+
+Narrowed the proposal to commenting without joining the workspace.
+
+- UTC: 2026-12-06T09:30:00Z
+- Local: 2026-12-06T10:30:00+01:00
+
+Proposed giving guests access to shared workspaces.
+```
+
 ### Scrapped ideas
 
 An idea is scrapped only when the user explicitly rejects it. Deferring a
@@ -966,7 +879,8 @@ unless the user says otherwise.
 
 Scrapped ideas move to `_scratchpad/_scrapped/`, created when needed. The
 directory retains the organizational freedom of `_scratchpad/`. If a document
-contains several ideas, only the rejected idea moves into a separate document.
+contains several ideas, only the rejected idea and its changelog entries move
+into a separate document.
 The others and their timestamps remain unchanged. The move preserves the full
 original content, illustrations, and associated resources. Relative links are
 updated so that shared resources remain accessible from every document that uses
@@ -1080,8 +994,9 @@ The appropriate entry point depends on the information being sought:
 | General context for a composite development phase | Its `00-overview.md`, if present |
 | How a design element relates to its planned realization | The relevant Application Design documents and Development Plan phases together |
 | How source code, resources, configuration, build, and debugging files are organized, named, and formatted | `project-conventions/`, when present |
-| What changed in the project or repository and how to recover the context | `work-log/`, following the [branch paths and timestamps](#lookup) |
+| What changed in the project and how to recover the context | `work-log/` in the [current project and earlier commits](#lookup) |
 | Where to find draft material and when an idea was created or revised | [Idea timestamps](#idea-timestamps) in `_scratchpad/` Markdown documents, when present |
+| How an idea or draft has changed over time | [Changelog](#document-changelog) at the end of its Scratchpad document |
 | Why an idea was scrapped and whether it may be reconsidered | [Scrapped ideas](#scrapped-ideas) in `_scratchpad/_scrapped/` |
 | How documents in different sections relate to one another | [Cross-references](#cross-references) in the relevant documents |
 | Which customizations and exceptions apply to the Atlas itself | `CUSTOMIZE.md`, when present |
@@ -1186,10 +1101,8 @@ authorize the requested implementation despite the discrepancy.
 ### Development context and implementation status
 
 Use the [Work Log](#work-log) to recover development context across tasks and
-sessions. If relevant entries are missing from the current log, check the
-`work-log/` snapshots in the commits that introduced the changes. Under the
-[main branch publication rules](#publishing-to-the-main-branch), later commits
-remove previously published entries from their own snapshots.
+sessions. For earlier work, check `work-log/` in the commits that introduced
+the relevant changes.
 
 When implementation status matters, verify it using the available development
 and implementation evidence.
@@ -1201,61 +1114,29 @@ enclosing overview whose progress summary changes as a result.
 ### Recording completed requests
 
 Apply the [entry criteria](#what-qualifies-for-an-entry) to the actual outcome
-of each request. Skip the entry entirely if nothing qualifies. Exclude edits to
-Scratchpad content. Assess each Git operation separately and record any change
-to branch topology or rewrite of existing commits, even if the operation solely
-integrates Scratchpad edits. Do not add entries for routine commits or pushes of
-work already recorded.
+of each request. Skip the entry entirely if nothing qualifies. Exclude
+Scratchpad edits and version control operations from both titles and
+descriptions. For a focused repository restructuring, describe which part of
+the project was reorganized and why.
 
-Apply the user's standing instructions and current request separately to
-commits and pushes, including dedicated Work Log commits and their pushes.
-Permission to commit does not imply permission to push. If the user has given
-no instructions for an action, explain what you intend to do, ask for approval,
-and wait for it before proceeding with that action.
-
-Follow the timing the user specifies for each action. If instructed to commit
-or push every change as soon as possible, perform the specified action
-automatically as soon as it is ready. For example, if the user requires
-immediate commits but has given no instructions about pushes, commit without
-waiting and ask before pushing.
-
-Follow the [entry timing rules](#when-to-include-an-entry) subject to the user's
-instructions. Prepare a draft before a qualifying Git operation. After creating
-a branch or completing a rebase, verify the resulting branch path and finalize
-the entry. Whenever practical and compatible with the user's standing
-instructions, make a dedicated commit on that branch immediately afterward.
-Leave unrelated staged and unstaged changes intact and out of the commit.
-Never insert the rebase entry into a replayed commit.
-
-When a merge will produce a merge commit, draft the entry as though the merge
-had succeeded and include it in that commit. If the attempt fails, keep the
-draft out of the log. Update it to reflect the actual result before committing
-a successful retry, or discard it if the merge is abandoned. Record any
-independently qualifying changes from failed attempts or retries in separate
-entries.
-
-Automatically create one Markdown entry for each qualifying unit of work in the
-[Work Log](#work-log). Follow the [branch hierarchy](#branch-hierarchy) and
-[filename conventions](#log-entry-filenames). Use the instant the change was
-completed for the UTC timestamp and include the system's local time and offset
-for that same instant. If the entry must be included before the operation
-finishes, use the time the entry is finalized for inclusion in the commit.
+Automatically create one Markdown entry directly in `work-log/` for each
+qualifying unit of work. Follow the [filename conventions](#log-entry-filenames).
+Use the instant the change was completed for the UTC timestamp and include the
+system's local time and offset for that same instant.
 
 Follow the [log entry content rules](#log-entry-content). Briefly summarize only
 the work already performed, including what changed, how, and its purpose if
 known. Refer to the relevant Development Plan phase for details of planned work.
 Mention a pending task in passing only if the completed work prepared for it.
-Omit lists of modified files, line numbers, code snippets, and diffs. Git can
-provide those details where changes are tracked.
-
-Follow the [maintenance and retention rules](#maintenance-and-retention).
-Preserve the content of existing entries. Amend an entry only to add omitted
-work from the unit of work it originally recorded when requested by the user.
-Record work performed later in a new entry and keep descriptions of planned work
-in the Development Plan.
+Omit lists of modified files, line numbers, code snippets, and diffs.
 
 For a login screen redesign, an entry could say, “Moved the email and password
 fields into a single column and added a visible label above each field.”
+
+Amend an existing entry only when the user requests adding omitted work from
+the same unit. Record later qualifying work separately. Follow [Preparing and
+undoing commits](#preparing-and-undoing-commits) when selecting entries for a
+commit or recovering them.
 
 ### Maintaining the Scratchpad
 
@@ -1275,6 +1156,15 @@ event. Preserve the original local time and offset for earlier events, even
 when editing on another device. If a past offset is unknown, do not infer it
 from the current device.
 
+Keep one [changelog](#document-changelog) at the end of each Scratchpad
+Markdown document. Insert each new entry immediately below `## Changelog`.
+Start with the `UTC` and `Local` list items for the same instant. Omit the
+`Created` and `Updated` labels in the changelog.
+Keep entries in descending UTC order, including after moving entries
+between documents. Briefly describe the change and identify the idea if the
+document contains several. Preserve earlier entries and their timestamps.
+When moving an idea to another document, move its changelog entries with it.
+
 When practical, propose a separate commit for Scratchpad changes, preferably on
 a dedicated branch based on the project's main branch. Discuss the changes with
 the user first. Confirm which notes are final for this update and whether the
@@ -1283,13 +1173,12 @@ not authorize implementation of the idea.
 
 Do not start this workflow automatically. Identify the actual main branch and
 current working branch, explain the proposed sequence, and obtain the user's
-approval for the Git operations before proceeding.
+approval for the version control operations before proceeding.
 
 1. Isolate the agreed Scratchpad changes from unrelated work and commit them
    separately on the agreed branch.
 2. Integrate the update into the main branch as soon as the notes are finalized,
-   following the [main branch publication
-   rules](#publishing-to-the-main-branch).
+   applying the [Work Log rules for each commit](#entries-in-each-commit).
 3. Once integration is confirmed, rebase the current work onto the updated main
    branch if the user approved that step. If this would rewrite published
    commits, stop and discuss the consequences and alternatives with the user
@@ -1310,27 +1199,43 @@ explicitly recorded review condition is met, explain what has changed and how it
 affects the original reasons before proposing the idea again. Leave the decision
 to the user.
 
-### Preparing main branch commits
+### Preparing and undoing commits
+
+Apply the user's standing instructions and current request separately to
+commits and pushes. Permission to commit does not imply permission to push.
+If the user has given no instructions for an action, explain what you intend
+to do, ask for approval, and wait for it before proceeding with that action.
+Follow the timing the user specifies for each action.
 
 > [!CAUTION]
-> **Never rewrite published Git history to prepare or correct Work Log
-> entries.** This applies to every branch, including source branches. If
-> compliance would require replacing a published commit, **stop before
-> pushing**, explain the conflict to the user, and ask how to proceed. Do not
-> force-push, even with `--force-with-lease`.
+> **Never rewrite published history to prepare or correct Work Log entries.**
+> If compliance would require replacing a published commit, stop before
+> pushing, explain the conflict to the user, and ask how to proceed. Do not
+> force-push.
 
-Apply the [main branch publication rules](#publishing-to-the-main-branch) when
-assembling each commit destined for the main branch. Compare its changes with
-the preceding main branch state and inspect the entire outgoing `work-log/`
-tree, including nested branch paths. Consult relevant source entries even if the
-integration did not carry them over automatically.
+Apply the [entry rules for each commit](#entries-in-each-commit) before
+creating it, including when preparing several commits together.
 
-Exclude work already published on the main branch and work unrelated to the
-result. Preserve relevant intermediate steps. Where necessary, combine or split
-entries in the outgoing snapshot while leaving the originals intact. Do not
-create an entry solely for this cleanup.
+1. Identify the changes included in the commit outside `work-log/`.
+2. Remove all previously committed entries from the proposed snapshot,
+   including any in older subdirectories.
+3. Include only entries for qualifying changes in this commit. Split an entry
+   if it also describes work left out of the commit. Preserve the remaining
+   portion with the uncommitted work.
+4. Check the entire `work-log/` snapshot against the included changes. Leave
+   it empty if nothing qualifies. Never create a commit just to record or
+   publish the removal of old entries. Include it in the next commit made for
+   another purpose.
 
-Before pushing, verify each outgoing main branch commit individually. A cleanup
-in a later commit leaves the earlier snapshot unchanged.
+When [undoing a commit](#undoing-a-commit) while keeping its changes, recover
+its entries before removing the commit from history. Preserve them with the
+retained work for review. Decide which entries or portions still apply when
+preparing a replacement commit. Do not automatically include all recovered
+entries.
+
+If the user wants to discard the work itself, follow their instructions for
+the associated entries. Ask before discarding them if the intent is unclear.
+
+<!-- ============================== FOOTNOTES ============================== -->
 
 [^examples]: This list provides examples and is not exhaustive.
