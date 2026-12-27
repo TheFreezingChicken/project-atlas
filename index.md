@@ -749,11 +749,11 @@ commit contains only entries for the work that produced the changes it
 introduces outside `work-log/`. This includes relevant intermediate steps,
 even when their effects are no longer visible in the final changes.
 
-Entries already included in earlier main branch commits are removed from the
-new snapshot as part of that commit. Earlier commits retain their entries.
-No separate commit is made to record or publish the removal. A commit limited
-to Scratchpad edits therefore leaves existing entries intact on a secondary
-branch and contains no entries on the main branch.
+Before each main branch commit is created, every entry that appeared in any
+earlier main branch commit is removed from the proposed `work-log/` snapshot.
+Earlier commits retain their entries. No separate commit is made for cleanup.
+A commit limited to Scratchpad edits leaves existing entries intact on a
+secondary branch and contains no entries on the main branch.
 
 For example, one commit on a secondary branch changes the login screen and
 another adds input validation. The second commit retains both entries. A
@@ -1227,8 +1227,9 @@ On secondary branches, preserve existing entries and add entries for new
 qualifying work. When integrating one secondary branch into another, retain
 the accumulated entries from both branches.
 
-For each main branch commit, including a squash merge, follow these steps
-even when preparing several commits together.
+Complete these steps before creating each main branch commit, including a
+squash merge. Apply them separately even when preparing several commits
+together.
 
 1. Compare the changes outside `work-log/` with the preceding main branch
    state. Review entries from all contributing commits, including any missing
@@ -1236,12 +1237,13 @@ even when preparing several commits together.
 2. Keep entries for all work that contributed to the result, including
    intermediate steps. Split entries that also describe unrelated work,
    leaving the source entries intact.
-3. Remove entries already included in earlier main branch commits from the
-   proposed snapshot. Never discard an entry solely because it was committed
-   on a secondary branch.
-4. Check the entire `work-log/` snapshot before committing. Leave it empty
-   if nothing qualifies. Never create a separate commit to record or publish
-   the cleanup.
+3. Remove every entry already recorded in any earlier main branch commit.
+   Never discard an entry solely because it was committed on a secondary
+   branch.
+4. Verify that the entire proposed `work-log/` snapshot is free of previously
+   recorded main branch entries before committing. Leave it empty if nothing
+   qualifies. Never defer cleanup to a later commit or create a separate
+   commit for it.
 
 When [undoing a commit](#undoing-a-commit) while keeping its changes, recover
 the entries for those changes before removing the commit from history.
